@@ -1,0 +1,183 @@
+.expense-summary {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 24px;
+
+    padding-bottom: 0px;
+}
+
+.chart-section {
+
+    flex-shrink: 0;
+}
+
+.donut-chart {
+
+    // width: 130px;
+
+    // height: 130px;
+
+        width: 175px;
+    height: 175px;
+
+
+    border-radius: 50%;
+
+    background:
+        conic-gradient(
+            #2563eb 0% 64.8%,
+            #93c5fd 64.8% 100%
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.donut-center {
+
+    width: 120px;
+
+    height: 120px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+.amount {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    color: #111827;
+
+    line-height: 1.2;
+}
+
+.label {
+
+    font-size: 10px;
+
+    color: #64748b;
+
+    line-height: 1.3;
+
+    margin-top: 4px;
+}
+
+.legend-section {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.legend-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.legend-dot {
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+}
+
+.legend-dot.dark {
+
+    background: #2563eb;
+}
+
+.legend-dot.light {
+
+    background: #93c5fd;
+}
+
+.legend-content {
+
+    flex: 1;
+}
+
+.legend-title {
+
+    font-size: 12px;
+
+    color: #334155;
+
+    margin-bottom: 4px;
+}
+
+.legend-value {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #111827;
+}
+
+.legend-percent {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #475569;
+}
+
+.summary-footer {
+
+    border-top: 1px solid #eef2f7;
+
+    padding-top: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.summary-footer i {
+
+    color: #94a3b8;
+
+    font-size: 13px;
+}
+
+.summary-footer span {
+
+    font-size: 11px;
+
+    color: #64748b;
+}

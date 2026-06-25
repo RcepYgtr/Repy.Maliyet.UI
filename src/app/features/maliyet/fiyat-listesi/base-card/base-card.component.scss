@@ -1,0 +1,87 @@
+.base-card {
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, .03);
+    height: 100%;
+}
+
+.base-card-header {
+    padding: 5px 16px;
+    background: white;
+    padding-bottom: 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.base-card-header h3 {
+
+    margin: 0;
+
+    color: #111827;
+
+    line-height: 1.3;
+}
+
+.base-card-body {
+
+    background: white;
+}
+
+
+
+
+:host {
+
+    display: block;
+
+    height: 100%;
+}
+
+.base-card {
+
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, .03);
+}
+
+.base-card-body {
+
+    flex: 1;
+}
+
+
+.list-header {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-bottom: 10px;
+
+    font-size: 11px;
+
+    color: #94a3b8;
+
+    font-weight: 500;
+}

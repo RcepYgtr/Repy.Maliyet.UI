@@ -1,0 +1,117 @@
+<div class="iwb-layout">
+
+
+    <!-- 🔼 ÜST (COLLAPSABLE) -->
+    <div class="iwb-top ">
+
+
+        <ul class="nav iwb-tabs">
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'KABIN'" (click)="onTabChanged('KABIN')">
+                    Kabin
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'BUTON'" (click)="onTabChanged('BUTON')">
+                    Buton
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'SUSPANSIYON'"
+                    (click)="onTabChanged('SUSPANSIYON')">
+                    Süspansiyon
+                </button>
+            </li>
+            <!-- <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'LKARKAS'" (click)="onTabChanged('LKARKAS')">
+                    LKarkas  
+                </button>
+            </li> -->
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'AGIRLIKSASESI'"
+                    (click)="onTabChanged('AGIRLIKSASESI')">
+                    Ağırlık Şasesi
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'MAKINESASESI'"
+                    (click)="onTabChanged('MAKINESASESI')">
+                    Makine Şasesi
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'KAPI'" (click)="onTabChanged('KAPI')">
+                    Kapı
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'MOTOR'" (click)="onTabChanged('MOTOR')">
+                    Motor
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'REGULATOR'" (click)="onTabChanged('REGULATOR')">
+                    Regulator
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'FREN'" (click)="onTabChanged('FREN')">
+                    Fren
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'HIDROLIK_TAMPON'"
+                    (click)="onTabChanged('HIDROLIK_TAMPON')">
+                    Hidrolik Tampon
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'POLIURETAN_TAMPON'"
+                    (click)="onTabChanged('POLIURETAN_TAMPON')">
+                    Poliuretan Tampon
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'TEKERLEKLI_PATEN'"
+                    (click)="onTabChanged('TEKERLEKLI_PATEN')">
+                    Tekerlekli Paten
+                </button>
+            </li>
+
+
+        </ul>
+
+    </div>
+
+
+
+
+
+    <div class="iwb-middle">
+        <div class="erp-table-wrapper">
+            <app-kabin-bom *ngIf="activeTab === 'KABIN'"></app-kabin-bom>
+            <app-suspansiyon-bom *ngIf="activeTab === 'SUSPANSIYON'"></app-suspansiyon-bom>
+            <app-makine-sasesi-bom *ngIf="activeTab === 'MAKINESASESI'"></app-makine-sasesi-bom>
+            <app-agirlik-sasesi-bom *ngIf="activeTab === 'AGIRLIKSASESI'"></app-agirlik-sasesi-bom>
+            <app-kapi-bom *ngIf="activeTab === 'KAPI'"></app-kapi-bom>
+            <app-motor-bom *ngIf="activeTab === 'MOTOR'"></app-motor-bom>
+            <app-regulator-bom *ngIf="activeTab === 'REGULATOR'"></app-regulator-bom>
+            <app-fren-bom *ngIf="activeTab === 'FREN'"></app-fren-bom>
+            <app-hidrolik-tampon-bom *ngIf="activeTab === 'HIDROLIK_TAMPON'"></app-hidrolik-tampon-bom>
+            <app-poliuretan-tampon-bom *ngIf="activeTab === 'POLIURETAN_TAMPON'"></app-poliuretan-tampon-bom>
+            <app-tekerlekli-paten-bom *ngIf="activeTab === 'TEKERLEKLI_PATEN'"></app-tekerlekli-paten-bom>
+            <app-buton-bom *ngIf="activeTab === 'BUTON'"></app-buton-bom>
+
+
+        </div>
+
+    </div>
+
+
+</div>

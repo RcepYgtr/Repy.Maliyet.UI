@@ -1,0 +1,28 @@
+<div class="kpi-card">
+
+    <div
+        class="kpi-card__icon"
+        [style.color]="card.iconColor"
+        [style.background]="card.iconBackground">
+
+        <i [class]="card.icon"></i>
+
+    </div>
+
+    <div class="kpi-card__content">
+
+        <div class="kpi-card__title">
+            {{ card.title }}
+        </div>
+
+        <div class="kpi-card__value">
+            {{ card.value }}
+        </div>
+
+        <div class="kpi-card__description">
+            {{ card.description }}
+        </div>
+
+    </div>
+
+</div>

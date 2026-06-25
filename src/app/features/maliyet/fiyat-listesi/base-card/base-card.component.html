@@ -1,0 +1,35 @@
+<div class="base-card">
+
+    @if(title){
+
+    <div class="base-card-header">
+
+        <h3 [style.font-size.px]="titleSize" [style.font-weight]="titleWeight">
+
+            {{ title }}
+
+        </h3>
+
+        @if(titleInfo){
+        <div class="list-header">
+
+            <span>
+                {{titleInfo}}
+            </span>
+
+        </div>
+
+        }
+
+
+    </div>
+
+    }
+
+    <div class="base-card-body" [style.padding.px]="padding">
+
+        <ng-content></ng-content>
+
+    </div>
+
+</div>

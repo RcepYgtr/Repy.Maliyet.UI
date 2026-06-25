@@ -1,0 +1,116 @@
+<div class="iwb-layout">
+
+
+    <!-- 🔼 ÜST (COLLAPSABLE) -->
+    <div class="iwb-top ">
+
+
+        <ul class="nav iwb-tabs">
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'KABIN'" (click)="onTabChanged('KABIN')">
+                    Kabin Maliyeti
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'BUTON'" (click)="onTabChanged('BUTON')">
+                    Buton Maliyeti
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'SUSPANSIYON'"
+                    (click)="onTabChanged('SUSPANSIYON')">
+                    Süspansiyon Maliyeti
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'LKARKAS'" (click)="onTabChanged('LKARKAS')">
+                    LKarkas Maliyeti
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'AGIRLIKSASESI'"
+                    (click)="onTabChanged('AGIRLIKSASESI')">
+                    Ağırlık Şasesi Maliyeti
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'MAKINESASESI'"
+                    (click)="onTabChanged('MAKINESASESI')">
+                    Makine Şasesi Maliyeti
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'KAPI'" (click)="onTabChanged('KAPI')">
+                    Kapı Maliyeti
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'MOTOR'" (click)="onTabChanged('MOTOR')">
+                    Motor Maliyeti
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'REGULATOR'" (click)="onTabChanged('REGULATOR')">
+                    Regülatör Maliyeti
+                </button>
+            </li>
+
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'FREN'" (click)="onTabChanged('FREN')">
+                    Fren Maliyeti
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'HIDROLIK_TAMPON'"
+                    (click)="onTabChanged('HIDROLIK_TAMPON')">
+                    Hidrolik Tampon Maliyeti
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'POLIURETAN_TAMPON'"
+                    (click)="onTabChanged('POLIURETAN_TAMPON')">
+                    Poliuretan Tampon Maliyeti
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'TEKERLEKLI_PATEN'"
+                    (click)="onTabChanged('TEKERLEKLI_PATEN')">
+                    Tekerlekli Paten Maliyeti
+                </button>
+            </li>
+
+        </ul>
+
+    </div>
+
+
+
+
+
+    <div class="iwb-middle">
+        <div class="erp-table-wrapper">
+            <app-kabin-maliyet *ngIf="activeTab === 'KABIN'"></app-kabin-maliyet>
+            <app-buton-maliyet *ngIf="activeTab === 'BUTON'"></app-buton-maliyet>
+            <app-suspansiyon-maliyet *ngIf="activeTab === 'SUSPANSIYON'"></app-suspansiyon-maliyet>
+            <app-makine-sasesi-maliyet *ngIf="activeTab === 'MAKINESASESI'"></app-makine-sasesi-maliyet>
+            <app-agirlik-sasesi-maliyet *ngIf="activeTab === 'AGIRLIKSASESI'"></app-agirlik-sasesi-maliyet>
+            <app-kapi-maliyet *ngIf="activeTab === 'KAPI'"></app-kapi-maliyet>
+            <app-motor-maliyet *ngIf="activeTab === 'MOTOR'"></app-motor-maliyet>
+            <app-regulator-maliyet *ngIf="activeTab === 'REGULATOR'"></app-regulator-maliyet>
+            <app-fren-maliyet *ngIf="activeTab === 'FREN'"></app-fren-maliyet>
+            <app-hidrolik-tampon-maliyet *ngIf="activeTab === 'HIDROLIK_TAMPON'"></app-hidrolik-tampon-maliyet>
+            <app-poliuretan-tampon-maliyet *ngIf="activeTab === 'POLIURETAN_TAMPON'"></app-poliuretan-tampon-maliyet>
+            <app-tekerlekli-paten-maliyet *ngIf="activeTab === 'TEKERLEKLI_PATEN'"></app-tekerlekli-paten-maliyet>
+        </div>
+
+    </div>
+
+
+</div>

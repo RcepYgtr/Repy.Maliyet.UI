@@ -1,0 +1,51 @@
+
+
+
+
+
+///////////////////////////NOTLAR CARTI
+
+
+.notes-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.note-item {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+}
+
+.bullet {
+
+    width: 4px;
+
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #334155;
+
+    margin-top: 7px;
+
+    flex-shrink: 0;
+}
+
+.note-text {
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    color: #475569;
+
+    font-weight: 500;
+}
