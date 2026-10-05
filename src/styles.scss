@@ -5,7 +5,23 @@
 .form-control:focus {
   box-shadow: none;
 }
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
 
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #c4cfdd;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #9eacbf;
+}
 
 
 .toast-card {

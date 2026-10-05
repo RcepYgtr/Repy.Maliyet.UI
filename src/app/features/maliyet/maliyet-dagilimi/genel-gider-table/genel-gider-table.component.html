@@ -1,0 +1,90 @@
+<app-base-card title="Genel Giderler" [titleSize]="13">
+
+    <div class="movement-table">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th style="min-width: 200px;">Gider Adı</th>
+                    <th style="min-width: 115px;text-align: center;">Tutar</th>
+                    <th></th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let item of items; let i=index">
+
+
+                    <td>{{item.ad}}</td>
+
+                    <!-- <td>
+                       {{formatMoney(item.tutar)}}  
+                    </td> -->
+
+
+                    <td class="editable-cell" style="border-left: 1px solid #eef2f7 !important;">
+
+                        <ng-container
+                            *ngIf="editingCell?.row === i && editingCell?.field === 'tutar'; else tutarTemplate">
+
+                            <input #editInput class="inline-input" [(ngModel)]="item.tutar"
+                                (click)="$event.stopPropagation()" (keydown.enter)="stopEdit()">
+
+                        </ng-container>
+
+                        <ng-template #tutarTemplate>
+
+                            <span class="inline-value" style="display: block;"
+                                (click)="startEdit(i,'tutar',$event)">
+
+                                <div style="display: flex;justify-content: space-between;">
+                                    {{formatMoney(item?.tutar)}} <i
+                                        class="bi bi-pencil-square editable-icon"></i>
+                                </div>
+
+                            </span>
+
+                        </ng-template>
+
+                    </td>
+
+
+                    <!-- <td>
+                        {{item.dagitimTipi}}
+                    </td> -->
+
+                   
+                    <td>
+                        <i class="bi bi-three-dots-vertical"></i>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+            <tfoot>
+
+                <tr class="table-total">
+
+                    <td >
+                        Toplam
+                    </td>
+
+                     <td style="font-size: 12px; font-weight: 600; color: brown;"> {{formatMoney(getTotalAmount())}}</td>
+                     <td></td>
+
+                </tr>
+
+            </tfoot>
+
+        </table>
+
+    </div>
+
+
+
+</app-base-card>

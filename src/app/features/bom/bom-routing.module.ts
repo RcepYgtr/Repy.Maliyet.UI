@@ -14,6 +14,9 @@ import { HidrolikTamponBomDetailComponent } from './bom-list/hidrolik-tampon-bom
 import { PoliuretanTamponBomDetailComponent } from './bom-list/poliuretan-tampon-bom/poliuretan-tampon-bom-detail/poliuretan-tampon-bom-detail.component';
 import { TekerlekliPatenBomDetailComponent } from './bom-list/tekerlekli-paten-bom/tekerlekli-paten-bom-detail/tekerlekli-paten-bom-detail.component';
 import { ButonBomDetailComponent } from './bom-list/buton-bom/buton-bom-detail/buton-bom-detail.component';
+import { KasnakBomDetailComponent } from './bom-list/kasnak-bom/kasnak-bom-detail/kasnak-bom-detail.component';
+import { RayMastariBomComponent } from './bom-list/ray-mastari-bom/ray-mastari-bom.component';
+import { RayMastariBomDetailComponent } from './bom-list/ray-mastari-bom/ray-mastari-bom-detail/ray-mastari-bom-detail.component';
 
 
 const routes: Routes = [
@@ -43,6 +46,8 @@ const routes: Routes = [
       { path: 'poliuretan-tampon-bom-detay/:id', component: PoliuretanTamponBomDetailComponent },
       { path: 'tekerlekli-paten-bom-detay/:id', component: TekerlekliPatenBomDetailComponent },
       { path: 'buton-bom-detay/:id', component: ButonBomDetailComponent },
+      { path: 'kasnak-bom-detay/:id', component: KasnakBomDetailComponent },
+      { path: 'ray-mastari-bom-detay/:id', component: RayMastariBomDetailComponent },
     ]
   }
 ];

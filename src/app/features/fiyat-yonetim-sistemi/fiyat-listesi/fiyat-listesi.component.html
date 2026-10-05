@@ -1,0 +1,2038 @@
+<div class="pricing-page">
+
+
+
+
+
+    <!-- =========================================================
+         CONTENT
+    ========================================================== -->
+
+    <main class="main-content">
+
+
+
+
+
+        <!-- =====================================================
+             BODY
+        ====================================================== -->
+
+        <div class="page-body">
+
+
+            <!-- =================================================
+                 KPI
+            ================================================== -->
+
+            <section class="kpi-grid">
+
+                @for (
+                card of kpiCards;
+                track card.title
+                ) {
+
+                <article class="kpi-card">
+
+                    <div class="kpi-icon">
+                        <i [class]="card.icon"></i>
+                    </div>
+
+
+                    <div class="kpi-content">
+
+                        <span class="kpi-title">
+                            {{ card.title }}
+                        </span>
+
+
+                        <div class="kpi-value-line">
+
+                            <strong>
+                                {{ card.value }}
+                            </strong>
+
+                            @if (card.change) {
+
+                            <span class="kpi-change">
+                                <i class="bi bi-arrow-up"></i>
+                                {{ card.change }}
+                            </span>
+
+                            }
+
+                        </div>
+
+
+                        <span class="kpi-description">
+                            {{ card.description }}
+                        </span>
+
+                    </div>
+
+                </article>
+
+                }
+
+            </section>
+
+
+
+            <!-- =================================================
+                 TOPLU FİYAT İŞLEMLERİ
+            ================================================== -->
+
+            <section class="bulk-card">
+
+                <div class="bulk-card-heading">
+
+                    <div class="bulk-title-icon">
+                        <i class="bi bi-percent"></i>
+                    </div>
+
+                    <strong>
+                        Toplu Fiyat İşlemleri
+                    </strong>
+
+                    <span>
+                        Ürünlere toplu zam, indirim veya güncelleme uygulayın.
+                    </span>
+
+                </div>
+
+
+                <div class="bulk-form">
+
+
+                    <!-- SCOPE -->
+
+                    <div class="bulk-section scope-section">
+
+                        <label>
+                            Uygulama Kapsamı
+                            <i class="bi bi-info-circle"></i>
+                        </label>
+
+
+                        <div class="scope-options">
+
+                            <button type="button" class="scope-option" [class.active]="bulkScope === 'all'"
+                                (click)="setBulkScope('all')">
+
+                                <span class="radio-dot"></span>
+
+                                Tüm Ürünler
+
+                            </button>
+
+
+                            <button type="button" class="scope-option" [class.active]="bulkScope === 'filtered'"
+                                (click)="setBulkScope('filtered')">
+
+                                <span class="radio-dot"></span>
+
+                                Filtrelenenler
+
+                            </button>
+
+
+                            <button type="button" class="scope-option" [class.active]="bulkScope === 'selected'"
+                                (click)="setBulkScope('selected')">
+
+                                <span class="radio-dot"></span>
+
+                                Seçili Satırlar
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SELECTED COUNT -->
+
+                    <div class="selected-count">
+
+                        <span>
+                            Seçili:
+                        </span>
+
+                        <strong>
+                            {{ selectedCount }} ürün
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- TYPE -->
+
+                    <div class="bulk-section">
+
+                        <label>
+                            İşlem Türü
+                        </label>
+
+
+                        <div class="operation-buttons">
+
+                            <button class="operation-btn increase" [class.active]="bulkOperation === 'increase'"
+                                (click)="setBulkOperation('increase')">
+                                <i class="bi bi-arrow-up"></i>
+                                Zam
+                            </button>
+
+
+                            <button class="operation-btn discount" [class.active]="bulkOperation === 'discount'"
+                                (click)="setBulkOperation('discount')">
+                                <i class="bi bi-arrow-down"></i>
+                                İndirim
+                            </button>
+
+
+                            <button class="operation-btn update" [class.active]="bulkOperation === 'update'"
+                                (click)="setBulkOperation('update')">
+                                <i class="bi bi-pencil"></i>
+                                Güncelle
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- RATE -->
+
+                    <div class="bulk-section rate-section">
+
+                        <label>
+                            Zam Oranı (%)
+                        </label>
+
+                        <div class="number-input">
+
+                            <input type="number" [(ngModel)]="bulkRate" />
+
+                            <span>%</span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- TARGETS -->
+
+                    <div class="bulk-section target-section">
+
+                        <label>
+                            Uygulanacak Fiyatlar
+                        </label>
+
+
+                        <div class="target-grid">
+
+                            <label class="bulk-checkbox">
+
+                                <input type="checkbox" [(ngModel)]="applyDomestic" />
+
+                                <span></span>
+
+                                İç Satış
+
+                            </label>
+
+
+                            <label class="bulk-checkbox">
+
+                                <input type="checkbox" [(ngModel)]="applyExport" />
+
+                                <span></span>
+
+                                Dış Ticaret
+
+                            </label>
+
+
+                            <label class="bulk-checkbox">
+
+                                <input type="checkbox" [(ngModel)]="applyLiftGrossOnline" />
+
+                                <span></span>
+
+                                LiftGross Online
+
+                            </label>
+
+
+                            <label class="bulk-checkbox">
+
+                                <input type="checkbox" [(ngModel)]="applyLiftGrossMarket" />
+
+                                <span></span>
+
+                                LiftGross Market
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ROUND -->
+
+                    <div class="bulk-section rounding-section">
+
+                        <label>
+                            Yuvarlama
+                        </label>
+
+
+                        <select [(ngModel)]="rounding">
+
+                            <option [ngValue]="1">
+                                Yuvarlama Yok
+                            </option>
+
+                            <option [ngValue]="10">
+                                En Yakın 10 TL
+                            </option>
+
+                            <option [ngValue]="50">
+                                En Yakın 50 TL
+                            </option>
+
+                            <option [ngValue]="100">
+                                En Yakın 100 TL
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- ACTION -->
+
+                    <div class="bulk-actions">
+
+                        <button type="button" class="bulk-preview" (click)="previewBulkOperation()">
+
+                            <i class="bi bi-eye"></i>
+
+                            Önizle
+
+                        </button>
+
+
+                        <button type="button" class="bulk-apply" (click)="applyBulkOperation()">
+
+                            <i class="bi bi-lightning-charge"></i>
+
+                            Uygula
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 PRODUCT TABLE
+            ================================================== -->
+
+            <section class="price-panel">
+
+
+                <!-- HEADER -->
+
+<!-- =================================================
+     PRODUCT TABLE HEADER
+================================================== -->
+
+<div class="price-panel-header">
+
+    <!-- ÜST SATIR -->
+    <div class="price-panel-top">
+
+        <!-- TITLE -->
+        <div class="panel-title">
+
+            <div class="panel-title-icon">
+                <i class="bi bi-box"></i>
+            </div>
+
+            <strong>
+                Ürün Fiyat Listesi
+            </strong>
+
+            <span>
+                ({{ filteredProducts.length }} ürün)
+            </span>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+        <div class="product-actions">
+
+            <!-- EXCEL IMPORT -->
+            <button
+                type="button"
+                class="action-btn action-btn-default"
+                (click)="excelFileInput.click()">
+
+                <i class="bi bi-file-earmark-arrow-up"></i>
+
+                <span>
+                    Excel İçe Aktar
+                </span>
+
+            </button>
+
+
+            <!-- HIDDEN INPUT -->
+            <input
+                #excelFileInput
+                type="file"
+                hidden
+                accept=".xlsx,.xls"
+                (change)="importExcel($event)" />
+
+
+            <!-- EXCEL EXPORT -->
+            <button
+                type="button"
+                class="action-btn action-btn-default"
+                (click)="exportExcel()">
+
+                <i class="bi bi-file-earmark-excel"></i>
+
+                <span>
+                    Excel Dışa Aktar
+                </span>
+
+            </button>
+
+
+            <div class="action-divider"></div>
+
+
+            <!-- NEW PRODUCT -->
+            <button
+                type="button"
+                class="action-btn action-btn-primary"
+                (click)="createProduct()">
+
+                <i class="bi bi-plus-lg"></i>
+
+                <span>
+                    Yeni Ürün
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ALT SATIR / FILTER -->
+    <div class="price-panel-toolbar">
+
+        <div class="table-search">
+
+            <i class="bi bi-search"></i>
+
+            <input
+                type="text"
+                [(ngModel)]="tableSearch"
+                placeholder="Stok kodu veya ürün adı ara..." />
+
+        </div>
+
+
+        <div class="table-toolbar-right">
+
+            <select [(ngModel)]="selectedCategory">
+
+                <option value="">
+                    Tüm Kategoriler
+                </option>
+
+                @for (
+                    item of categories;
+                    track item
+                ) {
+
+                    <option [value]="item">
+                        {{ item }}
+                    </option>
+
+                }
+
+            </select>
+
+
+            <select [(ngModel)]="selectedType">
+
+                <option value="">
+                    Tüm Tipler
+                </option>
+
+                @for (
+                    item of productTypes;
+                    track item
+                ) {
+
+                    <option [value]="item">
+                        {{ item }}
+                    </option>
+
+                }
+
+            </select>
+
+
+            <select [(ngModel)]="selectedStatus">
+
+                <option value="">
+                    Tüm Durumlar
+                </option>
+
+                <option value="Aktif">
+                    Aktif
+                </option>
+
+                <option value="Pasif">
+                    Pasif
+                </option>
+
+                <option value="Taslak">
+                    Taslak
+                </option>
+
+            </select>
+
+
+            <button
+                type="button"
+                class="table-icon-btn"
+                title="Görünüm">
+
+                <i class="bi bi-layout-three-columns"></i>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="columns-btn">
+
+                <i class="bi bi-columns-gap"></i>
+
+                Sütunlar
+
+            </button>
+
+
+            <button
+                type="button"
+                class="table-icon-btn"
+                title="Tablo Ayarları">
+
+                <i class="bi bi-gear"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+                <div class="table-and-summary">
+
+
+                    <!-- =================================================
+                         TABLE AREA
+                    ================================================== -->
+
+                    <div class="table-area" style="overflow: overlay; height: 540px;">
+
+                        <div class="table-wrapper">
+
+                            <table class="price-table">
+
+                                <thead>
+
+                                    <tr class="group-row">
+
+                                        <th rowspan="2" class="select-column">
+
+                                            <input type="checkbox" (change)="toggleAllVisible()" />
+
+                                        </th>
+
+
+                                        <th rowspan="2"></th>
+
+                                        <th rowspan="2">
+                                            Stok Kodu
+                                        </th>
+
+                                        <th rowspan="2">
+                                            Ürün Adı
+                                        </th>
+
+                                        <th rowspan="2">
+                                            Tip
+                                        </th>
+
+                                        <th rowspan="2" class="number">
+                                            Standart<br>
+                                            Maliyet
+                                        </th>
+
+
+                                        <th colspan="4" class="domestic-header">
+                                            <i class="bi bi-building"></i>
+                                            İç Satış Fiyatları
+                                            <small>(TL)</small>
+                                        </th>
+
+
+                                        <th colspan="3" class="export-header">
+                                            <i class="bi bi-globe2"></i>
+                                            Dış Ticaret Fiyatları
+                                        </th>
+
+
+                                        <th colspan="2" class="liftgross-header">
+                                            <i class="bi bi-shop"></i>
+                                            LiftGross
+                                        </th>
+
+
+                                        <th rowspan="2" class="number">
+                                            İç İndirim<br>
+                                            (%)
+                                        </th>
+
+                                        <th rowspan="2" class="number">
+                                            Dış Ticaret<br>
+                                            İndirim (%)
+                                        </th>
+
+                                        <th rowspan="2" class="number">
+                                            Kâr Marjı<br>
+                                            (%)
+                                        </th>
+
+                                        <th rowspan="2" class="price-freshness-header">
+                                            Fiyat Güncelliği
+                                        </th>
+
+                                        <th rowspan="2">
+                                            Son Güncelleme
+                                        </th>
+
+                                    </tr>
+
+
+                                    <tr class="sub-row">
+
+                                        <th class="domestic-sub">
+                                            Peşin
+                                        </th>
+
+                                        <th class="domestic-sub">
+                                            3 Ay
+                                        </th>
+
+                                        <th class="domestic-sub">
+                                            6 Ay
+                                        </th>
+
+                                        <th class="domestic-sub">
+                                            12 Ay
+                                        </th>
+
+
+                                        <th class="export-sub">
+                                            USD
+                                        </th>
+
+                                        <th class="export-sub">
+                                            EUR
+                                        </th>
+
+                                        <th class="export-sub">
+                                            TL
+                                        </th>
+
+
+                                        <th class="liftgross-sub">
+                                            Online
+                                        </th>
+
+                                        <th class="liftgross-sub">
+                                            Market
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+
+                                <tbody>
+
+                                    @for (
+                                    product of filteredProducts;
+                                    track product.id
+                                    ) {
+
+                                    <!-- =============================================
+                                         PRODUCT ROW
+                                    ============================================== -->
+
+                                    <tr class="product-row" [class.selected-row]="selectedProduct?.id === product.id"
+                                        (click)="selectProduct(product)">
+
+                                        <td class="select-column" (click)="$event.stopPropagation()">
+
+                                            <input type="checkbox" [checked]="isSelected(product)"
+                                                (change)="toggleProductSelection(product, $event)" />
+
+                                        </td>
+
+
+                                        <td class="tree-column">
+
+                                            <button type="button" class="tree-toggle"
+                                                (click)="toggleTree(product, $event)">
+
+                                                <i class="bi" [class.bi-chevron-right]="!isExpanded(product)"
+                                                    [class.bi-chevron-down]="isExpanded(product)"></i>
+
+                                            </button>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <span class="stock-code">
+                                                {{ product.stockCode }}
+                                            </span>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <strong class="product-name">
+                                                {{ product.name }}
+                                            </strong>
+
+                                            <span class="product-description">
+                                                {{ product.description }}
+                                            </span>
+
+                                        </td>
+
+
+                                        <td class="type-cell">
+                                            {{ product.type }}
+                                        </td>
+
+
+                                        <td class="number standard-cost">
+                                            {{ money(product.standardCost) }}
+                                        </td>
+
+
+                                        <!-- DOMESTIC -->
+
+                                        <td class="number domestic-price">
+                                            {{ money(product.cashPrice) }}
+                                        </td>
+
+                                        <td class="number domestic-price">
+                                            {{ money(product.price3Month) }}
+                                        </td>
+
+                                        <td class="number domestic-price">
+                                            {{ money(product.price6Month) }}
+                                        </td>
+
+                                        <td class="number domestic-price">
+                                            {{ money(product.price12Month) }}
+                                        </td>
+
+
+                                        <!-- EXPORT -->
+
+                                        <td class="number export-price">
+                                            {{ usd(product.exportUsdPrice) }}
+                                        </td>
+
+                                        <td class="number export-price">
+                                            {{ eur(product.exportEurPrice) }}
+                                        </td>
+
+                                        <td class="number export-price">
+                                            {{ money(product.exportTryPrice) }}
+                                        </td>
+
+
+                                        <!-- LIFTGROSS -->
+
+                                        <td class="number liftgross-price">
+                                            {{ money(product.liftGrossOnlinePrice) }}
+                                        </td>
+
+                                        <td class="number liftgross-price">
+                                            {{ money(product.liftGrossMarketPrice) }}
+                                        </td>
+
+
+                                        <!-- DISCOUNT -->
+
+                                        <td class="number">
+
+                                            <span class="discount-pill domestic">
+                                                {{ product.domesticDiscount }}
+                                            </span>
+
+                                        </td>
+
+
+                                        <td class="number">
+
+                                            <span class="discount-pill export">
+                                                {{ product.exportDiscount }}
+                                            </span>
+
+                                        </td>
+
+
+                                        <td class="number margin-value">
+
+                                            {{
+                                            percentage(
+                                            getDomesticMargin(product)
+                                            )
+                                            }}
+
+                                        </td>
+
+
+                                        <td class="price-freshness-cell">
+
+                                            <span class="freshness-badge" [ngClass]="
+      'freshness-' +
+      getPriceFreshness(product)
+    " [title]="
+      getPriceFreshnessDescription(product)
+    ">
+
+                                                <i class="freshness-dot"></i>
+
+                                                {{
+                                                getPriceFreshnessLabel(product)
+                                                }}
+
+                                            </span>
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="updated-date">
+                                                {{ product.updatedDate }}
+                                            </div>
+
+                                            <div class="updated-time">
+                                                {{ product.updatedTime }}
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+
+
+                                    <!-- =============================================
+                                         TREE DETAIL
+                                    ============================================== -->
+
+                                    @if (isExpanded(product)) {
+
+                                    <tr class="detail-row">
+
+                                        <td colspan="20" class="detail-cell">
+
+                                            <!-- DETAIL HEADER -->
+
+                                            <div class="detail-header">
+
+                                                <div class="detail-product">
+
+                                                    <div class="detail-product-icon">
+                                                        <i class="bi bi-building"></i>
+                                                    </div>
+
+
+                                                    <div>
+
+                                                        <div class="detail-product-title">
+
+                                                            <strong>
+                                                                {{ product.stockCode }}
+                                                            </strong>
+
+                                                            <b>
+                                                                {{ product.name }}
+                                                            </b>
+
+                                                        </div>
+
+
+                                                        <div class="detail-product-meta">
+
+                                                            <span>
+                                                                {{ product.description }}
+                                                            </span>
+
+                                                            <span class="meta-divider">
+                                                                |
+                                                            </span>
+
+                                                            <span>
+                                                                {{ product.type }}
+                                                            </span>
+
+                                                            <span class="meta-divider">
+                                                                |
+                                                            </span>
+
+                                                            <span>
+                                                                Kategori:
+                                                                {{ product.category }}
+                                                            </span>
+
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+
+
+                                                <div class="detail-header-right">
+
+                                                    <span class="detail-status">
+                                                        {{ product.status }}
+                                                    </span>
+
+
+                                                    <div class="detail-update">
+
+                                                        <span>
+                                                            Son Güncelleme:
+                                                            {{ product.updatedDate }}
+                                                            {{ product.updatedTime }}
+                                                        </span>
+
+                                                        <span>
+                                                            Güncelleyen:
+                                                            {{ product.updatedBy }}
+                                                        </span>
+
+                                                    </div>
+
+
+                                                    <button class="detail-header-btn" (click)="copyProduct(product)">
+                                                        <i class="bi bi-copy"></i>
+                                                        Bu Ürünü Kopyala
+                                                    </button>
+
+
+                                                    <div class="detail-save-actions">
+
+                                                        @if (hasUnsavedChanges(product)) {
+
+                                                        <span class="unsaved-badge">
+                                                            <i class="bi bi-circle-fill"></i>
+                                                            Kaydedilmemiş değişiklikler
+                                                        </span>
+
+                                                        }
+
+
+                                                        <button type="button" class="detail-cancel-btn"
+                                                            [disabled]="!hasUnsavedChanges(product)"
+                                                            (click)="cancelChanges(product)">
+                                                            <i class="bi bi-arrow-counterclockwise"></i>
+                                                            Vazgeç
+                                                        </button>
+
+
+                                                        <button type="button" class="detail-save-btn"
+                                                            [disabled]="!hasUnsavedChanges(product)"
+                                                            (click)="saveChanges(product)">
+                                                            <i class="bi bi-check2"></i>
+                                                            Kaydet
+                                                        </button>
+
+                                                    </div>
+
+
+
+
+                                                    <button class="detail-header-btn"
+                                                        (click)="showPriceHistory(product)">
+                                                        <i class="bi bi-clock-history"></i>
+                                                        Fiyat Geçmişi
+                                                    </button>
+
+
+                                                    <button class="detail-close" (click)="toggleTree(product, $event)">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </button>
+
+                                                </div>
+
+                                            </div>
+
+
+
+                                            <!-- DETAIL CARDS -->
+
+                                            <div class="detail-grid">
+
+
+                                                <!-- =================================
+                                                     VADE
+                                                ================================== -->
+
+                                                <section class="detail-card terms-card">
+
+                                                    <div class="detail-card-title purple">
+
+                                                        <i class="bi bi-calendar3"></i>
+
+                                                        <strong>
+                                                            Vade ve Vade Oranları
+                                                        </strong>
+
+                                                    </div>
+
+
+                                                    <div class="term-tabs">
+
+                                                        <button class="active">
+                                                            Ürüne Özel
+                                                        </button>
+
+                                                        <button>
+                                                            Ürün Grubuna Özel
+                                                        </button>
+
+                                                    </div>
+
+
+                                                    <div class="term-table">
+
+                                                        <div class="term-table-head">
+
+                                                            <span>
+                                                                Vade
+                                                            </span>
+
+                                                            <span>
+                                                                Birim
+                                                            </span>
+
+                                                            <span>
+                                                                Oran (%)
+                                                            </span>
+
+                                                            <span>
+                                                                Satış Fiyatı
+                                                            </span>
+
+                                                            <span></span>
+
+                                                        </div>
+
+
+                                                        @for (
+                                                        term of getSortedTerms(product);
+                                                        track term.id
+                                                        ) {
+
+                                                        <div class="term-table-row">
+
+
+                                                            <!-- ==========================================
+             VADE DEĞERİ
+        =========================================== -->
+
+                                                            @if (term.isCash) {
+
+                                                            <strong class="cash-term">
+
+                                                                Peşin
+
+                                                            </strong>
+
+                                                            } @else {
+
+                                                            <input type="number" class="term-value-input" min="1"
+                                                                [(ngModel)]="term.termValue" (ngModelChange)="
+                    onTermValueChanged(term)
+                " />
+
+                                                            }
+
+
+                                                            <!-- ==========================================
+             VADE BİRİMİ
+        =========================================== -->
+
+                                                            @if (term.isCash) {
+
+                                                            <span class="cash-unit">
+                                                                -
+                                                            </span>
+
+                                                            } @else {
+
+                                                            <select class="term-unit-select" [(ngModel)]="term.termUnit"
+                                                                (ngModelChange)="
+                    onTermUnitChanged(term)
+                ">
+
+                                                                <option value="Day">
+                                                                    Gün
+                                                                </option>
+
+                                                                <option value="Month">
+                                                                    Ay
+                                                                </option>
+
+                                                            </select>
+
+                                                            }
+
+
+                                                            <!-- ==========================================
+             ORAN
+        =========================================== -->
+
+                                                            @if (term.isCash) {
+
+                                                            <div class="cash-rate">
+
+                                                                %0
+
+                                                            </div>
+
+                                                            } @else {
+
+                                                            <div class="term-rate-input">
+
+                                                                <input type="number" min="0" step="0.1"
+                                                                    [(ngModel)]="term.rate" (ngModelChange)="
+                        updateTermPrice(
+                            product,
+                            term
+                        )
+                    " />
+
+                                                                <span>
+                                                                    %
+                                                                </span>
+
+                                                            </div>
+
+                                                            }
+
+
+                                                            <!-- ==========================================
+             FİYAT
+        =========================================== -->
+
+                                                            <strong class="term-price">
+
+                                                                {{
+                                                                money(
+                                                                term.price
+                                                                )
+                                                                }}
+
+                                                            </strong>
+
+
+                                                            <!-- ==========================================
+             DELETE
+        =========================================== -->
+
+                                                            @if (!term.isCash) {
+
+                                                            <button type="button" class="term-delete" (click)="
+                    removeTerm(
+                        product,
+                        term.id
+                    )
+                ">
+
+                                                                <i class="bi bi-trash"></i>
+
+                                                            </button>
+
+                                                            } @else {
+
+                                                            <span></span>
+
+                                                            }
+
+                                                        </div>
+
+                                                        }
+
+                                                    </div>
+
+
+                                                    <button type="button" class="add-term-btn"
+                                                        (click)="addTerm(product)">
+
+                                                        <i class="bi bi-plus-lg"></i>
+
+                                                        Yeni Vade Ekle
+
+                                                    </button>
+
+
+
+                                                </section>
+
+
+
+                                                <!-- =================================
+                                                     DOMESTIC
+                                                ================================== -->
+
+                                                <section class="detail-card domestic-rule-card">
+
+                                                    <div class="detail-card-title blue">
+
+                                                        <i class="bi bi-house-door-fill"></i>
+
+                                                        <strong>
+                                                            İç Satış Kuralları
+                                                        </strong>
+
+                                                    </div>
+
+
+                                                    <div class="form-field">
+
+                                                        <label>
+                                                            İç Satış İndirim Oranı (%)
+                                                        </label>
+
+
+                                                        <div class="inline-number-input">
+
+                                                            <input type="number"
+                                                                [(ngModel)]="product.domesticDiscount" />
+
+                                                            <span>%</span>
+
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <div class="form-field">
+
+                                                        <label>
+                                                            Fiyatlandırma Kuralı
+                                                        </label>
+
+                                                        <select>
+
+                                                            <option>
+                                                                Standart Kural
+                                                            </option>
+
+                                                            <option>
+                                                                Bayi Kuralı
+                                                            </option>
+
+                                                            <option>
+                                                                Proje Kuralı
+                                                            </option>
+
+                                                        </select>
+
+                                                    </div>
+
+
+                                                    <div class="form-field">
+
+                                                        <label>
+                                                            Min. Satış Fiyatı (TL)
+                                                        </label>
+
+                                                        <div class="readonly-price">
+                                                            {{ money(product.standardCost + 3000) }}
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <label class="toggle-row">
+
+                                                        <span class="switch active">
+                                                            <span></span>
+                                                        </span>
+
+                                                        Kampanya Fiyatı Aktif
+
+                                                    </label>
+
+
+                                                    <label class="toggle-row">
+
+                                                        <span class="switch">
+                                                            <span></span>
+                                                        </span>
+
+                                                        Fiyatları Otomatik Güncelle
+
+                                                    </label>
+
+                                                </section>
+
+
+
+                                                <!-- =================================
+                                                     EXPORT
+                                                ================================== -->
+
+                                                <section class="detail-card export-rule-card">
+
+                                                    <div class="detail-card-title green">
+
+                                                        <i class="bi bi-globe2"></i>
+
+                                                        <strong>
+                                                            Dış Ticaret Kuralları
+                                                        </strong>
+
+                                                    </div>
+
+
+                                                    <div class="form-field">
+
+                                                        <label>
+                                                            Dış Ticaret İndirim Oranı (%)
+                                                        </label>
+
+
+                                                        <div class="inline-number-input">
+
+                                                            <input type="number" [(ngModel)]="product.exportDiscount" />
+
+                                                            <span>%</span>
+
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <div class="form-field">
+
+                                                        <label>
+                                                            Fiyatlandırma Para Birimi
+                                                        </label>
+
+                                                        <select>
+
+                                                            <option>
+                                                                USD 
+                                                            </option>
+
+                                                            <option>
+                                                                EUR
+                                                            </option>
+
+                                                            <option>
+                                                                TL
+                                                            </option>
+
+                                                        </select>
+
+                                                    </div>
+
+
+                                                    <div class="form-field">
+
+                                                        <label>
+                                                            Incoterms
+                                                        </label>
+
+                                                        <select>
+
+                                                            <option>
+                                                                FOB
+                                                            </option>
+
+                                                            <option>
+                                                                EXW
+                                                            </option>
+
+                                                        </select>
+
+                                                    </div>
+
+
+                                                    <div class="form-field">
+
+                                                        <label>
+                                                            Min. Satış Fiyatı (USD)
+                                                        </label>
+
+                                                        <div class="readonly-price">
+                                                            {{ usd(3000) }}
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <label class="toggle-row">
+
+                                                        <span class="switch active">
+                                                            <span></span>
+                                                        </span>
+
+                                                        Döviz Bazlı Fiyatlandırma
+
+                                                    </label>
+
+
+                                                    <label class="toggle-row">
+
+                                                        <span class="switch active">
+                                                            <span></span>
+                                                        </span>
+
+                                                        Kur Otomatik Güncellenir
+
+                                                    </label>
+
+                                                </section>
+
+
+
+                                                <!-- =================================
+                                                     LIFTGROSS
+                                                ================================== -->
+
+                                                <section class="detail-card liftgross-rule-card">
+
+                                                    <div class="detail-card-title purple">
+
+                                                        <i class="bi bi-shop"></i>
+
+                                                        <strong>
+                                                            LiftGross Fiyatları
+                                                        </strong>
+
+                                                    </div>
+
+
+                                                    <div class="liftgross-comparison">
+
+
+                                                        <!-- ONLINE -->
+
+                                                        <div class="liftgross-channel">
+
+                                                            <div class="liftgross-channel-title">
+
+                                                                <i class="bi bi-display"></i>
+
+                                                                Online
+
+                                                            </div>
+
+
+                                                            <div class="liftgross-row">
+
+                                                                <span>
+                                                                    Satış Fiyatı
+                                                                </span>
+
+                                                                <strong>
+                                                                    {{ money(product.liftGrossOnlinePrice) }}
+                                                                </strong>
+
+                                                            </div>
+
+
+                                                            <div class="liftgross-row">
+
+                                                                <span>
+                                                                    İndirim Oranı
+                                                                </span>
+
+                                                                <div class="small-input">
+
+                                                                    <input type="number"
+                                                                        [(ngModel)]="product.liftGrossOnlineDiscount" />
+
+                                                                    <span>%</span>
+
+                                                                </div>
+
+                                                            </div>
+
+
+                                                            <div class="liftgross-row">
+
+                                                                <span>
+                                                                    Net Fiyat
+                                                                </span>
+
+                                                                <strong>
+                                                                    {{
+                                                                    money(
+                                                                    getLiftGrossOnlineNet(product)
+                                                                    )
+                                                                    }}
+                                                                </strong>
+
+                                                            </div>
+
+
+                                                            <div class="liftgross-row">
+
+                                                                <span>
+                                                                    Kâr Marjı
+                                                                </span>
+
+                                                                <strong class="positive">
+
+                                                                    {{
+                                                                    percentage(
+                                                                    getLiftGrossOnlineMargin(product)
+                                                                    )
+                                                                    }}
+
+                                                                </strong>
+
+                                                            </div>
+
+                                                        </div>
+
+
+
+                                                        <!-- MARKET -->
+
+                                                        <div class="liftgross-channel">
+
+                                                            <div class="liftgross-channel-title">
+
+                                                                <i class="bi bi-shop-window"></i>
+
+                                                                Market
+
+                                                            </div>
+
+
+                                                            <div class="liftgross-row">
+
+                                                                <span>
+                                                                    Satış Fiyatı
+                                                                </span>
+
+                                                                <strong>
+                                                                    {{ money(product.liftGrossMarketPrice) }}
+                                                                </strong>
+
+                                                            </div>
+
+
+                                                            <div class="liftgross-row">
+
+                                                                <span>
+                                                                    İndirim Oranı
+                                                                </span>
+
+                                                                <div class="small-input">
+
+                                                                    <input type="number"
+                                                                        [(ngModel)]="product.liftGrossMarketDiscount" />
+
+                                                                    <span>%</span>
+
+                                                                </div>
+
+                                                            </div>
+
+
+                                                            <div class="liftgross-row">
+
+                                                                <span>
+                                                                    Net Fiyat
+                                                                </span>
+
+                                                                <strong>
+                                                                    {{
+                                                                    money(
+                                                                    getLiftGrossMarketNet(product)
+                                                                    )
+                                                                    }}
+                                                                </strong>
+
+                                                            </div>
+
+
+                                                            <div class="liftgross-row">
+
+                                                                <span>
+                                                                    Kâr Marjı
+                                                                </span>
+
+                                                                <strong class="positive">
+
+                                                                    {{
+                                                                    percentage(
+                                                                    getLiftGrossMarketMargin(product)
+                                                                    )
+                                                                    }}
+
+                                                                </strong>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+
+                                                </section>
+
+
+
+                                                <!-- =================================
+                                                     PROFITABILITY
+                                                ================================== -->
+
+                                                <section class="detail-card profit-card">
+
+                                                    <div class="detail-card-title orange">
+
+                                                        <i class="bi bi-bar-chart-fill"></i>
+
+                                                        <strong>
+                                                            Kârlılık Analizi
+                                                        </strong>
+
+                                                    </div>
+
+
+                                                    <div class="target-margin">
+
+                                                        <span>
+                                                            Hedef Kâr Marjı (%)
+                                                        </span>
+
+
+                                                        <div class="small-input">
+
+                                                            <input type="number" [(ngModel)]="product.targetMargin" />
+
+                                                            <span>%</span>
+
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <div class="margin-list">
+
+                                                        <div class="margin-list-title">
+                                                            Gerçekleşen Kâr Marjı
+                                                        </div>
+
+
+                                                        <div class="margin-item good">
+
+                                                            <span>
+                                                                <i></i>
+                                                                İç Satış (Peşin)
+                                                            </span>
+
+                                                            <strong>
+                                                                {{
+                                                                percentage(
+                                                                getDomesticMargin(product)
+                                                                )
+                                                                }}
+                                                            </strong>
+
+                                                        </div>
+
+
+                                                        <div class="margin-item warning">
+
+                                                            <span>
+                                                                <i></i>
+                                                                İç Satış (12 Ay)
+                                                            </span>
+
+                                                            <strong>
+                                                                {{
+                                                                percentage(
+                                                                calculateMargin(
+                                                                product.standardCost,
+                                                                product.price12Month
+                                                                )
+                                                                )
+                                                                }}
+                                                            </strong>
+
+                                                        </div>
+
+
+                                                        <div class="margin-item danger">
+
+                                                            <span>
+                                                                <i></i>
+                                                                Dış Ticaret (USD)
+                                                            </span>
+
+                                                            <strong>
+                                                                {{
+                                                                percentage(
+                                                                getExportUsdMargin(product)
+                                                                )
+                                                                }}
+                                                            </strong>
+
+                                                        </div>
+
+
+                                                        <div class="margin-item good">
+
+                                                            <span>
+                                                                <i></i>
+                                                                LiftGross Online
+                                                            </span>
+
+                                                            <strong>
+                                                                {{
+                                                                percentage(
+                                                                getLiftGrossOnlineMargin(product)
+                                                                )
+                                                                }}
+                                                            </strong>
+
+                                                        </div>
+
+
+                                                        <div class="margin-item info">
+
+                                                            <span>
+                                                                <i></i>
+                                                                LiftGross Market
+                                                            </span>
+
+                                                            <strong>
+                                                                {{
+                                                                percentage(
+                                                                getLiftGrossMarketMargin(product)
+                                                                )
+                                                                }}
+                                                            </strong>
+
+                                                        </div>
+
+                                                    </div>
+
+                                                </section>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+                                    }
+
+                                    }
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         RIGHT SUMMARY
+                    ================================================== -->
+
+                    <aside class="summary-panel">
+
+                        @if (selectedProduct) {
+
+                        <div class="summary-title">
+
+                            <i class="bi bi-list-ul"></i>
+
+                            <strong>
+                                Seçili Ürün Özeti
+                            </strong>
+
+
+                        </div>
+
+
+                        <div class="summary-details">
+
+                            <div>
+                                <span>Stok Kodu</span>
+                                <strong>
+                                    {{ selectedProduct.stockCode }}
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Ürün Adı</span>
+                                <strong>
+                                    {{ selectedProduct.name }}
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Tip</span>
+                                <strong>
+                                    {{ selectedProduct.type }}
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Standart Maliyet</span>
+                                <strong>
+                                    {{ money(selectedProduct.standardCost) }}
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- RECOMMENDED -->
+
+                        <div class="recommended-card">
+
+                            <div class="recommended-icon">
+                                <i class="bi bi-lightbulb"></i>
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Önerilen Satış Fiyatı (Peşin)
+                                </span>
+
+                                <strong>
+                                    {{ money(selectedProduct.cashPrice) }}
+                                </strong>
+
+                                <small>
+                                    Hedef marjınıza göre hesaplandı
+                                </small>
+
+                            </div>
+
+
+                            <button>
+                                <i class="bi bi-gear"></i>
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- APPLIED DISCOUNTS -->
+
+                        <div class="summary-section">
+
+                            <div class="summary-section-title green">
+
+                                <i class="bi bi-tags-fill"></i>
+
+                                Uygulanan İndirimler
+
+                            </div>
+
+
+                            <div class="summary-discount-row">
+
+                                <span>
+                                    <i class="dot green"></i>
+                                    İç Satış İndirimi
+                                </span>
+
+                                <strong>
+                                    %{{ selectedProduct.domesticDiscount }}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-discount-row">
+
+                                <span>
+                                    <i class="dot orange"></i>
+                                    Dış Ticaret İndirimi
+                                </span>
+
+                                <strong>
+                                    %{{ selectedProduct.exportDiscount }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- HISTORY -->
+
+                        <div class="summary-section history">
+
+                            <div class="history-title">
+
+                                <strong>
+                                    <i class="bi bi-clock-history"></i>
+                                    Son Fiyat Değişiklikleri
+                                </strong>
+
+                                <button>
+                                    Tümünü Gör
+                                </button>
+
+                            </div>
+
+
+                            <div class="history-item">
+
+                                <div class="history-avatar">
+                                    AD
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Ayşe Demir
+                                    </strong>
+
+                                    <span>
+                                        11.06.2024 10:22
+                                    </span>
+
+                                    <small>
+                                        %8 zam uygulandı
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="history-item">
+
+                                <div class="history-avatar">
+                                    MK
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Mehmet Kaya
+                                    </strong>
+
+                                    <span>
+                                        06.06.2024 16:18
+                                    </span>
+
+                                    <small>
+                                        Dış ticaret indirimi %4 oldu
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="history-item">
+
+                                <div class="history-avatar">
+                                    SK
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Selin Kara
+                                    </strong>
+
+                                    <span>
+                                        28.05.2024 09:41
+                                    </span>
+
+                                    <small>
+                                        LiftGross fiyatı güncellendi
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        }
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>

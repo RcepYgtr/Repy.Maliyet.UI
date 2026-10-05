@@ -14,8 +14,6 @@ import { AgirlikSasesiMaliyetComponent } from './maliyet-list/agirlik-sasesi-mal
 import { KapiMaliyetComponent } from './maliyet-list/kapi-maliyet/kapi-maliyet.component';
 
 import { BaseChartDirective } from 'ng2-charts';
-import { MaliyetGrafikComponent } from './maliyet-grafik/maliyet-grafik.component';
-import { KabinMaliyetGrafikComponent } from './maliyet-grafik/kabin-maliyet-grafik/kabin-maliyet-grafik.component';
 import { MotorMaliyetComponent } from './maliyet-list/motor-maliyet/motor-maliyet.component';
 import { FrenMaliyetComponent } from './maliyet-list/fren-maliyet/fren-maliyet.component';
 import { RegulatorMaliyetComponent } from './maliyet-list/regulator-maliyet/regulator-maliyet.component';
@@ -23,24 +21,17 @@ import { HidrolikTamponMaliyetComponent } from './maliyet-list/hidrolik-tampon-m
 import { PoliuretanTamponMaliyetComponent } from './maliyet-list/poliuretan-tampon-maliyet/poliuretan-tampon-maliyet.component';
 import { TekerlekliPatenMaliyetComponent } from './maliyet-list/tekerlekli-paten-maliyet/tekerlekli-paten-maliyet.component';
 import { ButonMaliyetComponent } from './maliyet-list/buton-maliyet/buton-maliyet.component';
-import { FiyatListesiComponent } from './fiyat-listesi/fiyat-listesi.component';
-import { KpiCardComponent } from './fiyat-listesi/kpi-card/kpi-card.component';
-import { PageHeaderComponent } from './fiyat-listesi/page-header/page-header.component';
-import { FilterPanelComponent } from './fiyat-listesi/filter-panel/filter-panel.component';
-import { BaseCardComponent } from './fiyat-listesi/base-card/base-card.component';
-import { FiyatBilgileriComponent } from './fiyat-listesi/mini-detail-panel/fiyat-bilgileri/fiyat-bilgileri.component';
-import { MiniDetailPanelComponent } from './fiyat-listesi/mini-detail-panel/mini-detail-panel.component';
-import { UrunDetayComponent } from './fiyat-listesi/mini-detail-panel/urun-detay/urun-detay.component';
-import { GiderHavuzlariVeDagitimAnahtarlariComponent } from './gider-havuzlari-ve-dagitim-anahtarlari/gider-havuzlari-ve-dagitim-anahtarlari.component';
-import { SabitGiderHavuzuComponent } from './gider-havuzlari-ve-dagitim-anahtarlari/sabit-gider-havuzu/sabit-gider-havuzu.component';
-import { DegiskenGiderHavuzuComponent } from './gider-havuzlari-ve-dagitim-anahtarlari/degisken-gider-havuzu/degisken-gider-havuzu.component';
-import { HeaderKpiCardComponent } from './gider-havuzlari-ve-dagitim-anahtarlari/header-kpi-card/header-kpi-card.component';
-import { ActionHeaderPageComponent } from './gider-havuzlari-ve-dagitim-anahtarlari/action-header-page/action-header-page.component';
-import { GrupBazliDagitimAnahtariComponent } from './gider-havuzlari-ve-dagitim-anahtarlari/grup-bazli-dagitim-anahtari/grup-bazli-dagitim-anahtari.component';
-import { DetailPanelComponent } from './gider-havuzlari-ve-dagitim-anahtarlari/detail-panel/detail-panel.component';
-import { DagitimKurallariComponent } from './gider-havuzlari-ve-dagitim-anahtarlari/detail-panel/dagitim-kurallari/dagitim-kurallari.component';
-import { GiderDagitimOzetiComponent } from './gider-havuzlari-ve-dagitim-anahtarlari/detail-panel/gider-dagitim-ozeti/gider-dagitim-ozeti.component';
-import { NotlarComponent } from './gider-havuzlari-ve-dagitim-anahtarlari/detail-panel/notlar/notlar.component';
+import { MaliyetDagilimiComponent } from './maliyet-dagilimi/maliyet-dagilimi.component';
+import { EnerjiGiderTableComponent } from './maliyet-dagilimi/enerji-gider-table/enerji-gider-table.component';
+import { HeaderKpiComponent } from './maliyet-dagilimi/header-kpi/header-kpi.component';
+import { ResultTableComponent } from './maliyet-dagilimi/result-table/result-table.component';
+import { GorselAnalizComponent } from './maliyet-dagilimi/gorsel-analiz/gorsel-analiz.component';
+import { GenelGiderTableComponent } from './maliyet-dagilimi/genel-gider-table/genel-gider-table.component';
+import { RayMastariMaliyetComponent } from './maliyet-list/ray-mastari-maliyet/ray-mastari-maliyet.component';
+import { KasnakMaliyetComponent } from './maliyet-list/kasnak-maliyet/kasnak-maliyet.component';
+import { AylikMaliyetVeSatisPlanlamaComponent } from './aylik-maliyet-ve-satis-planlama/aylik-maliyet-ve-satis-planlama.component';
+import { AylikPlanVeKarlilikTablosuComponent } from './aylik-maliyet-ve-satis-planlama/aylik-plan-ve-karlilik-tablosu/aylik-plan-ve-karlilik-tablosu.component';
+import { AylikGiderTablosuComponent } from './aylik-maliyet-ve-satis-planlama/aylik-gider-tablosu/aylik-gider-tablosu.component';
 
 @NgModule({
   declarations: [
@@ -51,10 +42,6 @@ import { NotlarComponent } from './gider-havuzlari-ve-dagitim-anahtarlari/detail
     SuspansiyonMaliyetComponent,
     MakineSasesiMaliyetComponent,
     KapiMaliyetComponent,
-
-    MaliyetGrafikComponent,
-    KabinMaliyetGrafikComponent,
-    
     MotorMaliyetComponent,
     FrenMaliyetComponent,
     RegulatorMaliyetComponent,
@@ -62,24 +49,17 @@ import { NotlarComponent } from './gider-havuzlari-ve-dagitim-anahtarlari/detail
     PoliuretanTamponMaliyetComponent,
     TekerlekliPatenMaliyetComponent,
     ButonMaliyetComponent,
-    FiyatListesiComponent,
-    KpiCardComponent,
-    PageHeaderComponent,
-    FilterPanelComponent,
-    BaseCardComponent,
-    FiyatBilgileriComponent,
-    MiniDetailPanelComponent,
-    UrunDetayComponent,
-    GiderHavuzlariVeDagitimAnahtarlariComponent,
-    SabitGiderHavuzuComponent,
-    DegiskenGiderHavuzuComponent,
-    HeaderKpiCardComponent,
-    ActionHeaderPageComponent,
-    GrupBazliDagitimAnahtariComponent,
-    DetailPanelComponent,
-    DagitimKurallariComponent,
-    GiderDagitimOzetiComponent,
-    NotlarComponent
+    MaliyetDagilimiComponent,
+    EnerjiGiderTableComponent,
+    HeaderKpiComponent,
+    ResultTableComponent,
+    GorselAnalizComponent,
+    GenelGiderTableComponent,
+    RayMastariMaliyetComponent,
+    KasnakMaliyetComponent,
+    AylikMaliyetVeSatisPlanlamaComponent,
+    AylikPlanVeKarlilikTablosuComponent,
+    AylikGiderTablosuComponent
   ],
   imports: [
     CommonModule,

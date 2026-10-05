@@ -20,6 +20,7 @@ import { BomMaterialSelectDialogComponent } from './dialogs/bom-material-select-
 import { PersonelSelectDialogComponent } from './dialogs/personel-select-dialog/personel-select-dialog.component';
 import { RadioComponent } from './ui/form-control/base/base-radio';
 import { CostMaterialDetailDialogComponent } from './dialogs/cost-material-detail-dialog/cost-material-detail-dialog.component';
+import { BaseCardComponent } from './ui/base/base-card/base-card.component';
 @NgModule({
 
   declarations: [
@@ -40,6 +41,7 @@ import { CostMaterialDetailDialogComponent } from './dialogs/cost-material-detai
     CostMaterialDetailDialogComponent,
     RadioComponent,
     CostMaterialDetailDialogComponent,
+    BaseCardComponent
   ],
   imports: [
     CommonModule,
@@ -61,6 +63,7 @@ import { CostMaterialDetailDialogComponent } from './dialogs/cost-material-detai
     BaseAutoCompleteDropdownComponent,
     BasePageTabbarComponent,
     RadioComponent,
+    BaseCardComponent
 
     
   ],

@@ -1,0 +1,161 @@
+<app-base-card title="Görsel Analiz" [titleSize]="13">
+
+
+    <div class="chart-grid">
+
+        <!-- Ciro -->
+        <div class="chart-card">
+
+            <h4>Ciro Dağılımı (Ürün Gruplarına Göre)</h4>
+
+            <div class="chart-content">
+
+                <div class="chart-circle">
+                    <canvas #ciroChart></canvas>
+                </div>
+                <div class="chart-legend">
+
+                    <div class="legend-item" *ngFor="let item of grafikData; let i=index">
+
+                        <span class="color" [style.background]="colors[i]">
+                        </span>
+
+                        <span>{{item.label}}</span>
+
+                        <strong>%{{item.oran | number:'1.2-2'}}</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Gider -->
+        <div class="chart-card">
+
+            <h4>Gider Dağılımı</h4>
+
+            <div class="chart-content">
+
+                <div class="chart-circle">
+
+                    <canvas #giderChart></canvas>
+
+                </div>
+
+                <div class="chart-legend">
+
+                    <div class="legend-item">
+
+                        <span class="color blue"></span>
+
+                        <span>Genel Gider</span>
+
+                        <strong>
+
+                            %{{ (toplamGenel / toplamGider * 100) | number:'1.2-2' }}
+
+                        </strong>
+
+                    </div>
+
+                    <div class="legend-item">
+
+                        <span class="color green"></span>
+                        <span>Enerji Gideri</span>
+
+                        <strong>
+
+                            %{{ (toplamEnerji / toplamGider * 100) | number:'1.2-2' }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="chart-footer">
+
+                <span>Toplam Gider</span>
+
+                <strong>
+
+                    {{ toplamGider | number:'1.2-2' }} ₺
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- İşçilik -->
+
+        <div class="chart-card">
+
+            <h4>İşçilik Dağılımı</h4>
+
+            <div class="chart-content">
+
+                <div class="chart-circle">
+
+                    <canvas #iscilikChart></canvas>
+
+                </div>
+
+                <div class="chart-legend">
+
+                    <div class="legend-item">
+
+                        <span class="color blue"></span>
+
+                        <span>İşçilik Giderleri</span>
+
+                        <strong>
+
+                            %{{ (toplamIscilik / toplamIscilikGideri * 100) | number:'1.2-2' }}
+
+                        </strong>
+
+                    </div>
+
+                    <div class="legend-item">
+
+                        <span class="color gray"></span>
+
+                        <span>Diğer</span>
+
+                        <strong>
+
+                            %{{ (toplamDiger / toplamIscilikGideri * 100) | number:'1.2-2' }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="chart-footer">
+
+                <span>Toplam İşçilik</span>
+
+                <strong>
+
+                    {{ toplamIscilik | number:'1.2-2' }} ₺
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</app-base-card>

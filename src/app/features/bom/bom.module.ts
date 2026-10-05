@@ -31,6 +31,10 @@ import { TekerlekliPatenBomComponent } from './bom-list/tekerlekli-paten-bom/tek
 import { TekerlekliPatenBomDetailComponent } from './bom-list/tekerlekli-paten-bom/tekerlekli-paten-bom-detail/tekerlekli-paten-bom-detail.component';
 import { ButonBomComponent } from './bom-list/buton-bom/buton-bom.component';
 import { ButonBomDetailComponent } from './bom-list/buton-bom/buton-bom-detail/buton-bom-detail.component';
+import { KasnakBomComponent } from './bom-list/kasnak-bom/kasnak-bom.component';
+import { KasnakBomDetailComponent } from './bom-list/kasnak-bom/kasnak-bom-detail/kasnak-bom-detail.component';
+import { RayMastariBomComponent } from './bom-list/ray-mastari-bom/ray-mastari-bom.component';
+import { RayMastariBomDetailComponent } from './bom-list/ray-mastari-bom/ray-mastari-bom-detail/ray-mastari-bom-detail.component';
 
 
 @NgModule({
@@ -65,6 +69,10 @@ import { ButonBomDetailComponent } from './bom-list/buton-bom/buton-bom-detail/b
     TekerlekliPatenBomDetailComponent,
     ButonBomComponent,
     ButonBomDetailComponent,
+    KasnakBomComponent,
+    KasnakBomDetailComponent,
+    RayMastariBomComponent,
+    RayMastariBomDetailComponent,
   ],
   imports: [
     CommonModule,

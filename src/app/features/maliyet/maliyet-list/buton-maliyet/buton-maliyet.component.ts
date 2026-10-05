@@ -23,8 +23,8 @@ export class ButonMaliyetComponent implements OnInit {
   private firstLoadDone = false;
   constructor(
     private fb: FormBuilder,
-    private costService:ButonCostService,
-    private typeService:ButonTypeService,
+    private costService: ButonCostService,
+    private typeService: ButonTypeService,
     private dimensionService: DimentionService,
     private ngbModal: NgbModal
   ) {
@@ -66,7 +66,24 @@ export class ButonMaliyetComponent implements OnInit {
     { width: 60, headerName: "Boy", field: "boy", valueFormatter: (p: any) => !p.value || p.value == 0 ? '-' : p.value },
     { width: 60, field: 'length', headerName: 'Uzunluk', editable: true, valueParser: (p: any) => Number(p.newValue) || 0, valueFormatter: (p: any) => !p.value || p.value == 0 ? '-' : p.value },
     { width: 80, field: 'thickness', headerName: 'Kalınlık', editable: true },
-    { width: 60, field: 'quantity', headerName: 'Adet', editable: true, valueParser: (p: any) => Number(p.newValue) || 0, valueFormatter: (p: any) => !p.value || p.value == 0 ? '-' : p.value },
+    {
+      width: 60,
+      field: 'quantity',
+      headerName: 'Adet',
+      editable: true,
+      valueParser: (p: any) => Number(p.newValue) || 0,
+      valueFormatter: (p: any) => {
+
+        // 🔥 Formülle hesaplandıysa "-" göster
+        if (p.data?.isFormulaQuantity)
+          return '-';
+
+        if (!p.value || p.value == 0)
+          return '-';
+
+        return p.value;
+      }
+    },
     {
       width: 60, field: 'amount', headerName: 'Miktar', editable: true, valueFormatter: (p: any) => {
         if (!p.value || p.value == 0) return '-';
@@ -103,6 +120,7 @@ export class ButonMaliyetComponent implements OnInit {
     return this.fb.group({
       butonTypeId: [null],
       typeCode: [null],
+      floorCount: [2],
     });
   }
 
@@ -125,7 +143,7 @@ export class ButonMaliyetComponent implements OnInit {
 
         this.form.patchValue({
           butonTypeId: first.id,
-          typeCode: first.code
+          typeCode: first.code,
         }, { emitEvent: false });
 
         this.applyTypeConfig(first.code);
@@ -212,6 +230,7 @@ export class ButonMaliyetComponent implements OnInit {
     const start = Date.now();
 
     try {
+      console.log(payload);
       const res: any = await this.costService.calculate(payload);
 
       const elapsed = Date.now() - start;
@@ -248,6 +267,7 @@ export class ButonMaliyetComponent implements OnInit {
       width: f.dimension?.width,
       depth: f.dimension?.depth,
       height: f.dimension?.height,
+      floorCount: f.floorCount,
     };
 
 

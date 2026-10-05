@@ -29,16 +29,17 @@ export const SIDEBAR_GROUPS: SidebarGroup[] = [
         title: 'Maliyet',
         icon: 'fa-solid fa-elevator',
         cards: [
-            { title: 'Stok Listesi', icon: '/system.png', href: '/features/stock', roles: ['Admin','Satın Alma','Kullanıcı','Satış/Pazarlama']},
-            { title: 'Stok Grupları', icon: '/system.png', href: '/features/stock-group', roles: ['Admin']},
-            { title: 'Ürün Ağaçları', icon: '/system.png', href: '/features/bom', roles: ['Admin','Satış/Pazarlama']},
-            { title: 'Maliyet Hesabı', icon: '/system.png', href: '/features/maliyet', roles: ['Admin','Satış/Pazarlama']},
-            { title: 'Personeller', icon: '/system.png', href: '/features/personel', roles: ['Admin','Muhasebe']},
-            { title: 'İşçilik Parametreleri', icon: '/system.png', href: '/features/labor', roles: ['Admin','Satış/Pazarlama']},
-            { title: 'Yönetim', icon: '/system.png', href: '/features/yonetim', roles: ['Admin']},
+            { title: 'Stok Listesi', icon: '/system.png', href: '/features/stock', roles: ['Admin','Stok Yönetimi', 'Satın Alma'] },
+            { title: 'Stok Grupları', icon: '/system.png', href: '/features/stock-group', roles: ['Admin'] },
+            { title: 'Ürün Ağaçları', icon: '/system.png', href: '/features/bom', roles: ['Admin'] },
+            { title: 'Maliyet Hesabı', icon: '/system.png', href: '/features/maliyet', roles: ['Admin'] },
+            { title: 'Personeller', icon: '/system.png', href: '/features/personel', roles: ['Admin'] },
+            { title: 'İşçilik Parametreleri', icon: '/system.png', href: '/features/labor', roles: ['Admin'] },
+            { title: 'Yönetim', icon: '/system.png', href: '/features/yonetim', roles: ['Admin'] },
             // { title: 'Maliyet Grafik', icon: '/system.png', href: '/features/maliyet/grafik', roles: ['Admin','Satış/Pazarlama']},
-            { title: 'Fiyat Listesi', icon: '/system.png', href: '/features/maliyet/fiyat-listesi', roles: ['Admin','Satış/Pazarlama']},
-            { title: 'Dağıtım Anahtarları', icon: '/system.png', href: '/features/maliyet/dagitim-anahtari', roles: ['Admin','Satış/Pazarlama','Muhasebe']},
+            // { title: 'Fiyat Listesi', icon: '/system.png', href: '/features/maliyet/fiyat-listesi', roles: ['Admin'] },
+            { title: 'Aylık Maliyet ve Satış Planlama', icon: '/system.png', href: '/features/maliyet/aylık-maliyet-ve-satis-planlama', roles: ['Admin','Muhasebe','Satış Planlama'] },
+            { title: 'Fiyat Listesi', icon: '/system.png', href: '/features/fiyat-yonetim-sistemi/fiyat-listesi', roles: ['Admin','Muhasebe','Satış/Pazarlama',] },
         ]
     },
 
@@ -148,27 +149,27 @@ export class SidebarComponent {
 
     //groups = SIDEBAR_GROUPS;
 
-get activeGroup() {
-  const group = this.menu.find(g => g.id === this.activeGroupid);
+    get activeGroup() {
+        const group = this.menu.find(g => g.id === this.activeGroupid);
 
-  if (!group) return null;
+        if (!group) return null;
 
-  return {
-    ...group,
-    cards: group.cards.filter(card => {
-      if (!card.roles) return true; // herkese açık
-      return card.roles.some(r => this.authService.hasRole(r));
-    })
-  };
-}
-
-
+        return {
+            ...group,
+            cards: group.cards.filter(card => {
+                if (!card.roles) return true; // herkese açık
+                return card.roles.some(r => this.authService.hasRole(r));
+            })
+        };
+    }
 
 
 
 
 
-    constructor(private router: Router, private tabService: TabService, public layout: LayoutService,private authService:AuthService) { }
+
+
+    constructor(private router: Router, private tabService: TabService, public layout: LayoutService, private authService: AuthService) { }
     private readonly LS_PREFIX = 'repy_erp_';
     ngOnInit(): void {
         this.activeMenu = this.menu;
@@ -304,17 +305,7 @@ get activeGroup() {
         return true;
     }
 
-    // 🔹 Recursive olarak menüde item bul
-    private findMenuItemByHref(menu: any[], href: string): any | null {
-        for (const item of menu) {
-            if (item.href === href) return item;
-            if (item.submenu?.length > 0) {
-                const found = this.findMenuItemByHref(item.submenu, href);
-                if (found) return found;
-            }
-        }
-        return null;
-    }
+
 
     // 🔹 Parent menüleri açık hale getir
     private expandParents(menu: any[], href: string): boolean {

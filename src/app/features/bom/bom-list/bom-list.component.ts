@@ -15,6 +15,8 @@ export type BomTabKey =
   | 'HIDROLIK_TAMPON'
   | 'POLIURETAN_TAMPON'
   | 'TEKERLEKLI_PATEN'
+  | 'KASNAK'
+  | 'RAY_MASTARI'
   | 'KAPI';
 @Component({
   selector: 'app-bom-list',

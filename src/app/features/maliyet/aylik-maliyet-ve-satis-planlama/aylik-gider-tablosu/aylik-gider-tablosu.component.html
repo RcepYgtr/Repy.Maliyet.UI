@@ -1,0 +1,630 @@
+
+<!-- ====================================================== -->
+<!-- DEĞİŞKEN GİDERLER MODAL -->
+<!-- ====================================================== -->
+
+<div
+    class="expense-modal-backdrop"
+    *ngIf="isModalOpen"
+    (click)="closeModal()">
+
+    <div
+        class="expense-modal"
+        (click)="$event.stopPropagation()">
+
+
+        <!-- ====================================================== -->
+        <!-- HEADER -->
+        <!-- ====================================================== -->
+
+        <div class="expense-modal-header">
+
+            <div class="modal-heading">
+
+                <div class="modal-heading-icon">
+
+                    <i class="bi bi-arrow-left-right"></i>
+
+                </div>
+
+
+                <div class="modal-heading-text">
+
+                    <h2>
+                        Değişken Giderler
+                    </h2>
+
+                    <p>
+                        Genel gider ve enerji giderlerini görüntüleyin
+                        ve güncelleyin.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="modal-close"
+                title="Kapat"
+                (click)="closeModal()">
+
+                <i class="bi bi-x-lg"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- ====================================================== -->
+        <!-- TOOLBAR -->
+        <!-- ====================================================== -->
+
+        <div class="expense-modal-toolbar">
+
+            <div class="modal-search">
+
+                <i class="bi bi-search"></i>
+
+                <input
+                    type="text"
+                    [(ngModel)]="searchText"
+                    placeholder="Gider adı veya kodu ara..." />
+
+            </div>
+
+
+            <div class="toolbar-right">
+
+                <select
+                    class="month-select">
+
+                    <option value="2026-09">
+                        Eylül 2026
+                    </option>
+
+                    <option value="2026-08">
+                        Ağustos 2026
+                    </option>
+
+                    <option value="2026-07">
+                        Temmuz 2026
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    class="add-expense-btn">
+
+                    <i class="bi bi-plus-lg"></i>
+
+                    Yeni Gider
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ====================================================== -->
+        <!-- BODY -->
+        <!-- ====================================================== -->
+
+        <div class="expense-modal-body">
+
+
+            <!-- ================================================== -->
+            <!-- GENEL GİDERLER -->
+            <!-- ================================================== -->
+
+            <div class="expense-section">
+
+
+                <!-- HEADER -->
+
+                <div class="expense-section-header">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon general">
+
+                            <i class="bi bi-wallet2"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Genel Giderler
+                            </h3>
+
+                            <p>
+                                Genel yönetim ve operasyon giderleri
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="section-total">
+
+                        <span>
+                            Toplam Genel Gider
+                        </span>
+
+                        <strong>
+
+                            {{
+                                formatMoney(
+                                    getTotalGenelGiderAmount()
+                                )
+                            }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="expense-table-wrapper">
+
+                    <table style="width: 100%;">
+
+                        <thead>
+
+                            <tr>
+
+
+                                <th>
+                                    Gider Adı
+                                </th>
+
+                                <th
+                                    style="
+                                        width: 180px;
+                                        text-align: right;
+                                    ">
+
+                                    Tutar
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr
+                                *ngFor="
+                                    let item of filteredGenelGiderler;
+                                    let i = index
+                                ">
+
+
+
+
+                                <td>
+
+                                    <div class="expense-name">
+
+                                        <span
+                                            class="
+                                                expense-dot
+                                                general-dot
+                                            ">
+                                        </span>
+
+                                        {{ item.ad }}
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- ================================= -->
+                                <!-- TUTAR -->
+                                <!-- ================================= -->
+
+<td
+    class="editable-cell amount-cell"
+    (click)="$event.stopPropagation()">
+
+    <ng-container
+        *ngIf="
+            isEditing(
+                'genel',
+                i
+            );
+            else genelTutarTemplate
+        ">
+
+        <div class="money-edit">
+
+            <input
+                #editInput
+                class="money-input"
+                type="number"
+                min="0"
+                step="0.01"
+                [(ngModel)]="item.tutar"
+                (click)="$event.stopPropagation()"
+                (blur)="stopEdit()"
+                (keydown.enter)="stopEdit()" />
+
+            <span class="money-currency">
+                ₺
+            </span>
+
+        </div>
+
+    </ng-container>
+
+
+    <ng-template #genelTutarTemplate>
+
+        <button
+            type="button"
+            class="money-display"
+            (click)="
+                startEdit(
+                    'genel',
+                    i,
+                    $event
+                )
+            ">
+
+            <span>
+                {{ formatMoney(item.tutar) }}
+            </span>
+
+            <i class="bi bi-pencil-square"></i>
+
+        </button>
+
+    </ng-template>
+
+</td>
+                            </tr>
+
+
+                            <tr
+                                *ngIf="
+                                    filteredGenelGiderler.length === 0
+                                ">
+
+                                <td
+                                    colspan="3"
+                                    style="
+                                        text-align: center;
+                                        padding: 30px;
+                                        color: #94a3b8;
+                                    ">
+
+                                    Genel gider bulunamadı.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================== -->
+            <!-- ENERJİ GİDERLERİ -->
+            <!-- ================================================== -->
+
+            <div class="expense-section">
+
+
+                <!-- HEADER -->
+
+                <div class="expense-section-header">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon energy">
+
+                            <i class="bi bi-lightning-charge"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Enerji Giderleri
+                            </h3>
+
+                            <p>
+                                Elektrik, doğalgaz, su ve enerji giderleri
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="section-total">
+
+                        <span>
+                            Toplam Enerji Gideri
+                        </span>
+
+                        <strong>
+
+                            {{
+                                formatMoney(
+                                    getTotalEnerjiGiderAmount()
+                                )
+                            }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="expense-table-wrapper">
+
+                    <table style="width: 100%;">
+
+                        <thead>
+
+                            <tr>
+
+                              
+
+                              
+
+                                <th>
+                                    Gider Adı
+                                </th>
+
+                                <th
+                                    style="
+                                        width: 180px;
+                                        text-align: right;
+                                    ">
+
+                                    Tutar
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr
+                                *ngFor="
+                                    let item of filteredEnerjiGiderleri;
+                                    let i = index
+                                ">
+
+                               
+
+
+
+                                <td>
+
+                                    <div class="expense-name">
+
+                                        <span
+                                            class="
+                                                expense-dot
+                                                energy-dot
+                                            ">
+                                        </span>
+
+                                        {{ item.ad }}
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- ================================= -->
+                                <!-- TUTAR -->
+                                <!-- ================================= -->
+
+                                <td
+                                    class="editable-cell"
+                                    style="
+                                        text-align: right;
+                                        border-left:
+                                            1px solid #eef2f7 !important;
+                                    "
+                                    (click)="$event.stopPropagation()">
+
+
+                                    <!-- EDIT MOD -->
+
+                                    <ng-container
+                                        *ngIf="
+                                            isEditing(
+                                                'enerji',
+                                                i
+                                            );
+                                            else enerjiTutarTemplate
+                                        ">
+
+                                        <div class="money-edit">
+
+                                            <input
+                                                #editInput
+                                                class="money-input"
+                                                type="number"
+                                                min="0"
+                                                step="0.01"
+                                                [(ngModel)]="item.tutar"
+                                                (click)="$event.stopPropagation()"
+                                                (blur)="stopEdit()"
+                                                (keydown.enter)="stopEdit()" />
+
+
+                                            <span class="money-currency">
+                                                ₺
+                                            </span>
+
+                                        </div>
+
+                                    </ng-container>
+
+
+                                    <!-- NORMAL MOD -->
+
+                                    <ng-template #enerjiTutarTemplate>
+
+                                        <button
+                                            type="button"
+                                            class="money-display"
+                                            (click)="
+                                                startEdit(
+                                                    'enerji',
+                                                    i,
+                                                    $event
+                                                )
+                                            ">
+
+                                            <span class="money-text">
+
+                                                {{
+                                                    formatMoney(
+                                                        item.tutar
+                                                    )
+                                                }}
+
+                                            </span>
+
+
+                                            <i
+                                                class="
+                                                    bi
+                                                    bi-pencil-square
+                                                    editable-icon
+                                                ">
+                                            </i>
+
+                                        </button>
+
+                                    </ng-template>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr
+                                *ngIf="
+                                    filteredEnerjiGiderleri.length === 0
+                                ">
+
+                                <td
+                                    colspan="4"
+                                    style="
+                                        text-align: center;
+                                        padding: 30px;
+                                        color: #94a3b8;
+                                    ">
+
+                                    Enerji gideri bulunamadı.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ====================================================== -->
+        <!-- FOOTER -->
+        <!-- ====================================================== -->
+
+        <div class="expense-modal-footer">
+
+            <div class="modal-grand-total">
+
+                <div class="grand-total-icon">
+
+                    <i class="bi bi-calculator"></i>
+
+                </div>
+
+
+                <div class="grand-total-content">
+
+                    <span>
+                        Toplam Değişken Gider
+                    </span>
+
+                    <small>
+                        Genel gider + enerji gideri
+                    </small>
+
+                </div>
+
+
+                <strong>
+
+                    {{
+                        formatMoney(
+                            getTotalGiderAmount()
+                        )
+                    }}
+
+                </strong>
+
+            </div>
+
+
+            <div class="footer-actions">
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    (click)="closeModal()">
+
+                    <i class="bi bi-x-lg"></i>
+
+                    Kapat
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

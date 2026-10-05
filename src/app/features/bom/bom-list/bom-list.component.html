@@ -83,7 +83,20 @@
                     Tekerlekli Paten
                 </button>
             </li>
+            <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'KASNAK'"
+                    (click)="onTabChanged('KASNAK')">
+                    Kasnak
+                </button>
+            </li>
 
+
+                <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'RAY_MASTARI'"
+                    (click)="onTabChanged('RAY_MASTARI')">
+                    Ray Mastarı
+                </button>
+            </li>
 
         </ul>
 
@@ -107,6 +120,8 @@
             <app-poliuretan-tampon-bom *ngIf="activeTab === 'POLIURETAN_TAMPON'"></app-poliuretan-tampon-bom>
             <app-tekerlekli-paten-bom *ngIf="activeTab === 'TEKERLEKLI_PATEN'"></app-tekerlekli-paten-bom>
             <app-buton-bom *ngIf="activeTab === 'BUTON'"></app-buton-bom>
+            <app-kasnak-bom *ngIf="activeTab === 'KASNAK'"></app-kasnak-bom>
+            <app-ray-mastari-bom *ngIf="activeTab === 'RAY_MASTARI'"></app-ray-mastari-bom>
 
 
         </div>

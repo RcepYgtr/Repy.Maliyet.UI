@@ -15,6 +15,8 @@ export type MaliyetTabKey =
   | 'HIDROLIK_TAMPON'
   | 'POLIURETAN_TAMPON'
   | 'TEKERLEKLI_PATEN'
+  |'KASNAK'
+  |'RAY_MASTARI'
   | 'KAPI';
 @Component({
   selector: 'app-maliyet-list',

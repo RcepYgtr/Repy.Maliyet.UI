@@ -1,0 +1,111 @@
+<div class="page-container">
+
+    <div class="page-header">
+
+        <div class="page-header-left">
+
+            <h1>Giderler ve Gider Dağıtımları</h1>
+
+            <p>
+                Tüm gider havuzlarını yönetin, dağıtım anahtarlarını belirleyin ve maliyet hesaplamalarını
+                gerçekleştirin.
+            </p>
+
+        </div>
+
+        <div class="page-header-right">
+
+            <div class="header-input-group">
+
+                <label>Yıllık Şirket Cirosu</label>
+                <input type="text" [(ngModel)]="yillikCiro" (input)="formatCurrency($event, 'ciro')" placeholder="0 ₺">
+
+            </div>
+
+            <div class="header-input-group">
+
+                <label>Ortalama Personel Maaşı</label>
+
+                <input type="text" [(ngModel)]="ortalamaPersonelMaasi" (input)="formatCurrency($event, 'maas')"
+                    placeholder="0 ₺">
+
+            </div>
+
+
+            <button class="header-btn success">
+
+                <i class="bi bi-file-earmark-excel"></i>
+
+                Raporu İndir
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="content-layout">
+
+
+        <div class="content-left">
+
+            <div class="gider-havuzlari">
+                <div class="kpi-grid">
+
+                    <app-header-kpi *ngFor="let card of cards" [card]="card">
+                    </app-header-kpi>
+
+                </div>
+                <app-result-table [items]="giderDagitimlari.giderDagitimlari" (rowSaved)="hesaplaGiderDagilimlari()"/>
+
+                <app-gorsel-analiz [items]="gorselAnalizData"/>
+
+            </div>
+
+
+        </div>
+
+        <div class="content-right">
+
+
+            <app-genel-gider-table [items]="giderler?.genelGiderler" />
+            <app-enerji-gider-table [items]="giderler?.enerjiGiderleri" />
+
+        </div>
+
+    </div>
+
+    
+</div>
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

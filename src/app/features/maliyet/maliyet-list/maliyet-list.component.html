@@ -86,6 +86,20 @@
                 </button>
             </li>
 
+              <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'KASNAK'"
+                    (click)="onTabChanged('KASNAK')">
+                    Kasnak Maliyeti
+                </button>
+            </li>
+
+              <li class="nav-item">
+                <button class="nav-link" [class.active]="activeTab === 'RAY_MASTARI'"
+                    (click)="onTabChanged('RAY_MASTARI')">
+                    Ray Mastarı Maliyeti
+                </button>
+            </li>
+
         </ul>
 
     </div>
@@ -108,6 +122,8 @@
             <app-hidrolik-tampon-maliyet *ngIf="activeTab === 'HIDROLIK_TAMPON'"></app-hidrolik-tampon-maliyet>
             <app-poliuretan-tampon-maliyet *ngIf="activeTab === 'POLIURETAN_TAMPON'"></app-poliuretan-tampon-maliyet>
             <app-tekerlekli-paten-maliyet *ngIf="activeTab === 'TEKERLEKLI_PATEN'"></app-tekerlekli-paten-maliyet>
+            <app-kasnak-maliyet *ngIf="activeTab === 'KASNAK'"></app-kasnak-maliyet>
+            <app-ray-mastari-maliyet *ngIf="activeTab === 'RAY_MASTARI'"></app-ray-mastari-maliyet>
         </div>
 
     </div>

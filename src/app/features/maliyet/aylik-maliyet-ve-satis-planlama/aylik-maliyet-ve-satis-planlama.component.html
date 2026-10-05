@@ -1,0 +1,126 @@
+<div class="page-container">
+
+    <div class="page-header">
+
+        <div class="page-header-left">
+
+            <h1>
+                Aylık Maliyet ve Satış Planlama
+            </h1>
+
+            <p>
+                Tüm gider havuzlarını yönetin,
+                dağıtım anahtarlarını belirleyin ve
+                maliyet hesaplamalarını gerçekleştirin.
+            </p>
+
+        </div>
+
+
+        <div class="page-header-right">
+
+
+            <!-- YILLIK CİRO -->
+
+            <div class="header-input-group" [class.role-restricted]="!canView(['Admin', 'Muhasebe'])">
+
+                <label>
+                    Aylık Şirket Cirosu
+                </label>
+
+                <input type="text" [value]="yillikCiro" (input)="formatCurrency($event, 'ciro')"
+                    placeholder="aylikCiro" />
+
+            </div>
+
+
+            <div class="header-input-group" [class.role-restricted]="!canView(['Admin', 'Muhasebe'])">
+
+                <label>
+                    Ortalama Personel Maaşı
+                </label>
+
+                <input type="text" [value]="ortalamaPersonelMaasi" (input)="formatCurrency($event, 'maas')"
+                    placeholder="Ortalama personel maaşı" />
+
+            </div>
+
+
+
+
+
+            <!-- YENİLE -->
+
+            <!-- <button style="width: 135px;"
+                type="button"
+                class="header-btn"
+                [disabled]="loading"
+                (click)="yenile()">
+
+                <i
+                    class="bi"
+                    [ngClass]="
+                        loading
+                            ? 'bi-arrow-repeat'
+                            : ''
+                    ">
+                </i>
+
+                {{ loading ? 'Hesaplanıyor...' : '' }}
+
+            </button> -->
+
+
+            <div class="header-input-group" [class.role-restricted]="!canView(['Admin', 'Muhasebe'])">
+
+                <button type="button" class="header-btn success">
+
+                    <i class="bi bi-file-earmark-excel"></i>
+
+                    Raporu İndir
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- KPI -->
+
+    <div style="
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:16px;
+    margin-bottom:5px;
+  ">
+
+        <div *ngFor="let card of cards" class="kpi-role-wrapper" [class.role-restricted]="!canView(['Admin', 'Satış/Pazarlama'])">
+
+            <app-header-kpi [card]="card">
+            </app-header-kpi>
+
+        </div>
+
+    </div>
+
+
+    <div class="content-layout">
+
+        <div class="content-left">
+
+            <div class="gider-havuzlari">
+
+                <app-aylik-plan-ve-karlilik-tablosu [items]="getPlanVeKarlilik" (rowSaved)="hesaplaGiderDagilimlari()">
+                </app-aylik-plan-ve-karlilik-tablosu>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,221 @@
+<app-base-card title="" [titleSize]="13">
+    <div class="page-header">
+
+        <div class="page-header-left">
+
+            <h1>
+                Ürünler ve Gider Dağılım Tablosu
+
+            </h1>
+
+
+        </div>
+
+        <div class="page-header-right">
+
+            <button *ngFor="let action of actions" class="header-btn" [ngClass]="action.variant">
+
+                <i [class]="action.icon"></i>
+
+                {{ action.label }}
+
+            </button>
+
+        </div>
+
+    </div>
+    <div class="movement-table">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>#</th>
+                    <th style="width: 70px;text-align: center;">Ürün Kodu</th>
+                    <th >Ürün Adı</th>
+                    <th style="width: 50px;text-align: center;">Satış Adedi</th>
+                    <th style="width: 90px;text-align: center;">Birim Satış Fiyatı</th>
+                    <th style="width: 110px;text-align: center;">Yıllık Ürün Cirosu</th>
+                    <th style="width: 50px;text-align: center;">Ciro Oranı</th>
+                    <th style="width: 90px;text-align: center;">Dağıtılacak Gider</th>
+                    <th style="width: 80px;text-align: center; ">Ürüne Düşen Gider</th>
+                    <th style="width: 50px;text-align: center;">Çalışan Sayısı</th>
+                    <!-- <th style="width: 50px;text-align: center;">İşçilik Oranı</th> -->
+                    <th style="width: 90px;text-align: center; ">Ürüne Düşen İşçilik</th>
+                    <th style="width: 90px;text-align: center;">Malzeme Maliyeti</th>
+                    <th style="width: 80px;text-align: center;">Urun Maliyeti</th>
+                    <th style="width: 80px;text-align: center;">Yeni Urun Maliyeti</th>
+                    <th></th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let item of items; let i=index">
+
+                    <td>{{i+1}}</td>
+
+                    <td>{{item.kod}}</td>
+
+                    <td>{{item.ad}}</td>
+
+                    <td class="editable-cell" style="border-left: 1px solid #eef2f7 !important;">
+
+                        <ng-container
+                            *ngIf="editingCell?.row === i && editingCell?.field === 'satisAdedi'; else adetTemplate">
+
+                            <input #editInput class="inline-input" [(ngModel)]="item.satisAdedi" (blur)="stopEdit()"
+                                style="max-width: 80px;" (click)="$event.stopPropagation()"
+                                (keydown.enter)="stopEdit()">
+
+                        </ng-container>
+
+                        <ng-template #adetTemplate>
+
+                            <span class="inline-value" style="display: block;"
+                                (click)="startEdit(i,'satisAdedi',$event)">
+
+                                <div style="display: flex;justify-content: space-between;">
+
+                                    {{item.satisAdedi}} <i class="bi bi-pencil-square editable-icon"></i>
+                                </div>
+
+                            </span>
+
+                        </ng-template>
+
+                    </td>
+
+
+
+                    <td class="editable-cell" style="border-left: 1px solid #eef2f7 !important;">
+
+                        <ng-container
+                            *ngIf="editingCell?.row === i && editingCell?.field === 'birimSatisFiyati'; else satisTemplate">
+
+                            <input #editInput class="inline-input" [(ngModel)]="item.birimSatisFiyati"
+                                (click)="$event.stopPropagation()" (keydown.enter)="stopEdit()">
+
+                        </ng-container>
+
+                        <ng-template #satisTemplate>
+
+                            <span class="inline-value" style="display: block;"
+                                (click)="startEdit(i,'birimSatisFiyati',$event)">
+
+                                <div style="display: flex;justify-content: space-between;">
+                                    {{formatMoney(item?.birimSatisFiyati)}} <i
+                                        class="bi bi-pencil-square editable-icon"></i>
+                                </div>
+
+                            </span>
+
+                        </ng-template>
+
+                    </td>
+
+                    <td style="border-left: 1px solid #eef2f7 !important;">
+                        {{formatMoney(item?.yillikUrunCirosu)}}
+                    </td>
+                    <td>
+                        %{{ item?.ciroOrani | number:'1.2-2' }}
+                    </td>
+                    <td>
+                        {{formatMoney(item?.dagitilacakGider)}}
+                    </td>
+                    <td style="font-weight: 600;">
+                        {{formatMoney(item?.uruneDusenGider +item?.alanBazliUruneDusenGider)}}
+                    </td>
+                    
+
+                    <td class="editable-cell" style="border-left: 1px solid #eef2f7 !important;">
+
+                        <ng-container
+                            *ngIf="editingCell?.row === i && editingCell?.field === 'calisanSayisi'; else calisanSayisiTemplate">
+
+                            <input #editInput class="inline-input" [(ngModel)]="item.calisanSayisi"
+                                (click)="$event.stopPropagation()" (keydown.enter)="stopEdit()">
+
+                        </ng-container>
+
+                        <ng-template #calisanSayisiTemplate>
+
+                            <span class="inline-value" style="display: block;"
+                                (click)="startEdit(i,'calisanSayisi',$event)">
+
+                                <div style="display: flex;justify-content: space-between;">
+
+                                    {{item.calisanSayisi}} <i class="bi bi-pencil-square editable-icon"></i>
+                                </div>
+
+                            </span>
+
+                        </ng-template>
+
+                    </td>
+
+                    <!-- <td style="border-left: 1px solid #eef2f7 !important; ">
+                        %{{ item?.iscilikOrani | number:'1.2-2' }}
+                    </td> -->
+                    <td style="font-weight: 600;">
+                        {{formatMoney(item?.uruneDusenIscilikGideri)}}
+                    </td>
+                    <td style="font-weight: 600;">
+                        {{formatMoney(item?.malzemeMaliyeti)}}
+                    </td>
+                    <td style="color: rgb(80, 7, 7); font-weight: 700;">
+                        {{ formatMoney(item?.toplamUrunMaliyeti+item?.alanBazliUruneDusenGider) }}
+                    </td>
+
+                    <td [style.color]="
+                        item?.yeniToplamUrunMaliyeti > item?.toplamUrunMaliyeti
+                            ? 'green'
+                            : item?.yeniToplamUrunMaliyeti < item?.toplamUrunMaliyeti
+                                ? 'red'
+                                : 'rgb(3,3,3)'
+                    " style="font-weight: 700;">
+                                        {{ formatMoney(item?.yeniToplamUrunMaliyeti) }}
+                    </td>
+
+                    <td>
+                        <i class="bi bi-three-dots-vertical"></i>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+            <tfoot>
+
+                <tr class="table-total">
+
+                    <td colspan="2">
+                        Toplam
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td ></td>
+                    <td style="font-size: 12px; font-weight: 600; color: brown;">%{{getTotalCiroOrani()|
+                        number:'1.0-2'}}</td>
+                    <td style="font-size: 12px; font-weight: 600; color: brown;">{{formatMoney(getTotalAmount())}}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2"></td>
+
+                </tr>
+
+            </tfoot>
+
+        </table>
+
+    </div>
+
+
+
+</app-base-card>

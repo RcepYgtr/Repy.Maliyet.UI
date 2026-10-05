@@ -11,7 +11,7 @@ export class StockToolbarStateService {
     ctx: StockToolbarState = {
         pagination: {
             page: 1,
-            pageSize: 1000,
+            pageSize: 100000,
             totalPages: 1,
             totalCount: 0
         },

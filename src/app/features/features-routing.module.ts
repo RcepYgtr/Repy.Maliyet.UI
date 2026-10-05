@@ -9,6 +9,7 @@ const routes: Routes = [
    { path: 'labor', loadChildren: () => import('./labor/labor.module').then(m => m.LaborModule) },
    { path: 'stock-group', loadChildren: () => import('./stock-group/stock-group.module').then(m => m.StockGroupModule) },
    { path: 'yonetim', loadChildren: () => import('./yonetim/yonetim.module').then(m => m.YonetimModule) },
+   { path: 'fiyat-yonetim-sistemi', loadChildren: () => import('./fiyat-yonetim-sistemi/fiyat-yonetim-sistemi.module').then(m => m.FiyatYonetimSistemiModule) },
 
     // { path: '**', redirectTo: '' }
 ];

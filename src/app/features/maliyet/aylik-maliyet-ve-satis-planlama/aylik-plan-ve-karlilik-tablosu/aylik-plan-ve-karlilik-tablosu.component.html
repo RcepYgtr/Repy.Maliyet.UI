@@ -1,0 +1,1885 @@
+<app-base-card title="" [titleSize]="13">
+
+    <!-- ===================================================== -->
+    <!-- HEADER -->
+    <!-- ===================================================== -->
+
+    <div class="page-header">
+
+        <div class="table-toolbar">
+
+            <div class="table-title">
+
+                <i class="bi bi-graph-up-arrow"></i>
+
+                <div>
+
+                    <h3>
+                        Ürün Bazlı Aylık Plan ve Kârlılık
+                    </h3>
+
+                    <span>
+                        Satış hedeflerini, maliyetleri ve
+                        kârlılığı aylık olarak takip edin.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-actions">
+
+                <div class="search-box">
+
+                    <i class="bi bi-search"></i>
+
+                    <input type="text" placeholder="Ürün adı veya kodu ara...">
+
+                </div>
+
+
+                <button type="button" class="toolbar-btn variable-cost-btn" (click)="openDegiskenGiderModal()" [class.role-restricted]="!canView(['Admin', 'Muhasebe'])">
+
+                    <i class="bi bi-arrow-left-right"></i>
+
+                    Değişken Giderler
+
+                </button>
+                <!-- MODAL COMPONENT -->
+                <app-aylik-gider-tablosu #giderModal [genelGiderler]="giderler?.genelGiderler"
+                    [enerjiGiderleri]="giderler?.enerjiGiderleri"> </app-aylik-gider-tablosu>
+
+                <button type="button" class="toolbar-btn">
+
+                    <i class="bi bi-funnel"></i>
+
+                    Filtrele
+
+                </button>
+
+
+                <button type="button" class="toolbar-btn" (click)="yenile()">
+
+                    <i class="bi bi-arrow-clockwise"></i>
+
+                    Yenile
+
+                </button>
+
+
+                <button type="button" class="toolbar-icon-btn">
+
+                    <i class="bi bi-three-dots-vertical"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- TABLE -->
+    <!-- ===================================================== -->
+
+    <div class="movement-table plan" [class.focus-mode]="expandedRowIndex !== null"
+        [class.role-restricted]="!canView(['Admin', 'Satış/Pazarlama'])">
+
+        <table>
+
+            <!-- ================================================= -->
+            <!-- HEADER -->
+            <!-- ================================================= -->
+
+            <thead>
+
+                <tr>
+
+                    <th class="tree-column">
+                    </th>
+
+
+
+                    <th style="
+                            width:70px;
+                            text-align:center;
+                        ">
+                        Ürün Kodu
+                    </th>
+
+                    <th>
+                        Ürün Adı
+                    </th>
+
+                    <th style="
+                            width:75px;
+                            text-align:center;
+                        ">
+                        Beklenen
+                        <br>
+                        Satış
+                    </th>
+
+                    <th style="
+                            width:75px;
+                            text-align:center;
+                        ">
+                        Gerçekleşen
+                        <br>
+                        Satış
+                    </th>
+
+                    <th style="
+                            width:100px;
+                            text-align:center;
+                        ">
+                        Satış Fiyatı
+                    </th>
+
+                    <th style="
+                            width:100px;
+                            text-align:center;
+                        ">
+                        Std. Maliyet
+                    </th>
+                    <th style="
+                            width:100px;
+                            text-align:center;
+                        ">
+                        Std. Dengelenmiş Maliyet
+                    </th>
+
+                    <th style="
+                            width:100px;
+                            text-align:center;
+                        ">
+                        Birim Katkı
+                    </th>
+                    <th style="
+                            width:80px;
+                            text-align:center;
+                        ">
+                        Başabaş (Adet)
+                    </th>
+
+                    <th style="
+                            width:70px;
+                            text-align:center;
+                        ">
+                        Durum
+                    </th>
+
+                    <th style="width:35px;">
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <!-- ================================================= -->
+            <!-- BODY -->
+            <!-- ================================================= -->
+
+            <tbody>
+
+                <ng-container *ngFor="let item of items;let i = index                    ">
+
+                    <!-- ========================================== -->
+                    <!-- ANA ÜRÜN SATIRI -->
+                    <!-- ========================================== -->
+
+                    <tr class="product-row" [class.expanded-product-row]="isExpanded(i) "
+                        [class.blurred-row]="  expandedRowIndex !== null  &&  expandedRowIndex !== i ">
+
+
+                        <!-- TREE -->
+
+                        <td class="tree-toggle-cell">
+
+                            <button type="button" class="tree-toggle-btn" (click)="
+                                    toggleRow(
+                                        i,
+                                        $event
+                                    )
+                                ">
+
+                                <i class="bi" [ngClass]="
+                                        isExpanded(i)
+                                            ? 'bi-chevron-down'
+                                            : 'bi-chevron-right'
+                                    ">
+                                </i>
+
+                            </button>
+
+                        </td>
+
+
+                        <!-- ÜRÜN KODU -->
+
+                        <td class="product-code">
+
+                            {{ item.kod }}
+
+                        </td>
+
+
+                        <!-- ÜRÜN ADI -->
+
+                        <td class="product-name">
+
+                            {{ item.ad }}
+
+                        </td>
+
+
+                        <!-- ====================================== -->
+                        <!-- BEKLENEN SATIŞ -->
+                        <!-- ====================================== -->
+
+                        <td class="editable-cell" (click)="$event.stopPropagation()">
+
+                            <ng-container *ngIf="
+                                    editingCell?.row === i
+                                    &&
+                                    editingCell?.field
+                                        ===
+                                        'beklenenSatisAdedi';
+                                    else beklenenTemplate
+                                ">
+
+                                <input #editInput class="inline-input" type="number" min="0" [(ngModel)]="
+                                        item.beklenenSatisAdedi
+                                    " (blur)="stopEdit()" (click)="
+                                        $event.stopPropagation()
+                                    " (keydown.enter)="
+                                        stopEdit()
+                                    " style="max-width:70px;">
+
+                            </ng-container>
+
+
+                            <ng-template #beklenenTemplate>
+
+                                <span class="inline-value" (click)="
+                                        startEdit(
+                                            i,
+                                            'beklenenSatisAdedi',
+                                            $event
+                                        )
+                                    ">
+
+                                    <div class="editable-content">
+
+                                        <strong>
+
+                                            {{
+                                            item
+                                            .beklenenSatisAdedi
+                                            }}
+
+                                        </strong>
+
+                                        <i class="
+                                                bi
+                                                bi-pencil-square
+                                                editable-icon
+                                            ">
+                                        </i>
+
+                                    </div>
+
+                                </span>
+
+                            </ng-template>
+
+                        </td>
+
+
+                        <!-- ====================================== -->
+                        <!-- GERÇEKLEŞEN SATIŞ -->
+                        <!-- ====================================== -->
+
+                        <td class="
+                                editable-cell
+                                actual-sales
+                            " (click)="$event.stopPropagation()">
+
+                            <ng-container *ngIf="
+                                    editingCell?.row === i
+                                    &&
+                                    editingCell?.field
+                                        ===
+                                        'gerceklesenSatisAdedi';
+                                    else gerceklesenTemplate
+                                ">
+
+                                <input #editInput class="inline-input" type="number" min="0" [(ngModel)]="
+                                        item
+                                            .gerceklesenSatisAdedi
+                                    " (blur)="stopEdit()" (click)="
+                                        $event.stopPropagation()
+                                    " (keydown.enter)="
+                                        stopEdit()
+                                    " style="max-width:70px;">
+
+                            </ng-container>
+
+
+                            <ng-template #gerceklesenTemplate>
+
+                                <span class="inline-value" (click)="
+                                        startEdit(
+                                            i,
+                                            'gerceklesenSatisAdedi',
+                                            $event
+                                        )
+                                    ">
+
+                                    <div class="editable-content">
+
+                                        <strong>
+
+                                            {{
+                                            item
+                                            .gerceklesenSatisAdedi
+                                            }}
+
+                                        </strong>
+
+                                        <i class="
+                                                bi
+                                                bi-pencil-square
+                                                editable-icon
+                                            ">
+                                        </i>
+
+                                    </div>
+
+                                </span>
+
+                            </ng-template>
+
+                        </td>
+
+
+                        <!-- ====================================== -->
+                        <!-- SATIŞ FİYATI -->
+                        <!-- ====================================== -->
+
+                        <td class="editable-cell" (click)="$event.stopPropagation()">
+
+                            <ng-container *ngIf="
+                                    editingCell?.row === i
+                                    &&
+                                    editingCell?.field
+                                        ===
+                                        'birimSatisFiyati';
+                                    else satisFiyatiTemplate
+                                ">
+
+                                <input #editInput class="inline-input" type="number" min="0" [(ngModel)]="
+                                        item.birimSatisFiyati
+                                    " (blur)="stopEdit()" (click)="
+                                        $event.stopPropagation()
+                                    " (keydown.enter)="
+                                        stopEdit()
+                                    ">
+
+                            </ng-container>
+
+
+                            <ng-template #satisFiyatiTemplate>
+
+                                <span class="inline-value" (click)="
+                                        startEdit(
+                                            i,
+                                            'birimSatisFiyati',
+                                            $event
+                                        )
+                                    ">
+
+                                    <div class="editable-content">
+
+                                        {{
+                                        formatMoney(
+                                        item
+                                        .birimSatisFiyati
+                                        )
+                                        }}
+
+                                        <i class="
+                                                bi
+                                                bi-pencil-square
+                                                editable-icon
+                                            ">
+                                        </i>
+
+                                    </div>
+
+                                </span>
+
+                            </ng-template>
+
+                        </td>
+
+
+                        <!-- ====================================== -->
+                        <!-- STANDART MALİYET -->
+                        <!-- ====================================== -->
+
+                        <td class="
+                                money-cell
+                                standard-cost
+                            ">
+
+                            {{
+                            formatMoney(
+                            item.standartMaliyet
+                            )
+                            }}
+
+                        </td>
+
+                        <td class="
+                                money-cell
+                                standard-cost
+                            ">
+
+                            {{
+                            formatMoney(
+                            item.dengelenmisStandartMaliyet
+                            )
+                            }}
+
+                        </td>
+
+
+                        <!-- ====================================== -->
+                        <!-- BİRİM KATKI -->
+                        <!-- ====================================== -->
+
+                        <td class="money-cell" [ngClass]="
+                                item.birimKatki >= 0
+                                    ? 'positive-value'
+                                    : 'negative-value'
+                            ">
+
+                            {{
+                            formatMoney(
+                            item.birimKatki
+                            )
+                            }}
+
+                        </td>
+
+                        <td>
+                            {{item.basabasAdedi}}
+                        </td>
+
+                        <!-- ====================================== -->
+                        <!-- DURUM -->
+                        <!-- ====================================== -->
+
+                        <td class="center-cell">
+
+                            <span class="status-badge" [ngClass]="
+                                    getDurumClass(item)
+                                ">
+
+                                {{ item.durum }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- ====================================== -->
+                        <!-- MENU -->
+                        <!-- ====================================== -->
+
+                        <td class="center-cell">
+
+                            <button type="button" class="row-menu-btn" (click)="
+                                    $event.stopPropagation()
+                                ">
+
+                                <i class="
+                                        bi
+                                        bi-three-dots-vertical
+                                    ">
+                                </i>
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- ========================================== -->
+                    <!-- TREE DETAIL -->
+                    <!-- ========================================== -->
+
+                    <tr *ngIf="isExpanded(i)" class="tree-detail-row">
+
+                        <td colspan="13" class="tree-detail-cell">
+
+                            <div class="
+                                    tree-detail-wrapper
+                                ">
+
+                                <div class="tree-guide">
+                                </div>
+
+
+                                <!-- ================================= -->
+                                <!-- DETAIL CARDS -->
+                                <!-- ================================= -->
+
+                                <div class="detail-grid">
+
+
+                                    <!-- ===================================================== -->
+                                    <!-- SATIŞ PLANI VE SAPMA -->
+                                    <!-- ===================================================== -->
+
+                                    <div class="detail-card">
+
+                                        <div class="detail-card-header">
+
+                                            <div class="detail-icon blue">
+                                                <i class="bi bi-graph-up-arrow"></i>
+                                            </div>
+
+                                            <span>
+                                                Satış Planı ve Sapma
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="detail-card-body">
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Beklenen Satış
+                                                </span>
+
+                                                <strong>
+                                                    {{ item.beklenenSatisAdedi }}
+                                                    Adet
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Gerçekleşen Satış
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.gerceklesenSatisAdedi >= item.beklenenSatisAdedi
+                            ? 'success-text'
+                            : 'warning-text'
+                    ">
+
+                                                    {{ item.gerceklesenSatisAdedi }}
+                                                    Adet
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Satış Sapması
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.satisAdediSapmasi >= 0
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    {{
+                                                    item.satisAdediSapmasi > 0
+                                                    ? '+'
+                                                    : ''
+                                                    }}
+
+                                                    {{ item.satisAdediSapmasi }}
+
+                                                    Adet
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Satış Sapma Oranı
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.satisSapmaOrani >= 0
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    {{
+                                                    item.satisSapmaOrani > 0
+                                                    ? '+'
+                                                    : ''
+                                                    }}
+
+                                                    %{{
+                                                    item.satisSapmaOrani
+                                                    | number:'1.0-1'
+                                                    }}
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-separator"></div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Hedef Gerçekleşme
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.hedefGerceklesmeOrani >= 80
+                            ? 'success-text'
+                            : 'warning-text'
+                    ">
+
+                                                    %{{
+                                                    item.hedefGerceklesmeOrani
+                                                    | number:'1.0-1'
+                                                    }}
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Kalan Satış
+                                                </span>
+
+                                                <strong>
+                                                    {{ item.kalanSatisAdedi }}
+                                                    Adet
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Gerçekleşen Ciro
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.gerceklesenCiro
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line important-line">
+
+                                                <span>
+                                                    Ciro Oranı
+                                                </span>
+
+                                                <strong>
+                                                    %{{
+                                                    item.ciroOrani
+                                                    | number:'1.0-2'
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+
+                                    <!-- ===================================================== -->
+                                    <!-- PLANLANAN MALİYET -->
+                                    <!-- ===================================================== -->
+
+                                    <div class="detail-card">
+
+                                        <div class="detail-card-header">
+
+                                            <div class="detail-icon purple">
+                                                <i class="bi bi-stack"></i>
+                                            </div>
+
+                                            <span>
+                                                Planlanan Maliyet
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="detail-card-body">
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Malzeme Maliyeti
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.malzemeMaliyeti
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Planlanan İşçilik / Adet
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.iscilikMaliyeti
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Diğer Değişken
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.digerDegiskenMaliyet
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line important-line">
+
+                                                <span>
+                                                    Değişken Maliyet
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.degiskenMaliyet
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-separator"></div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Ciro Bazlı Gider / Adet
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.uruneDusenGider
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Alan Bazlı Gider / Adet
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.alanBazliUruneDusenGider
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Standart Gider / Adet
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.standartGiderAdet
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line important-line">
+
+                                                <span>
+                                                    Standart Maliyet
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.standartMaliyet
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Dengelenmiş Maliyet
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.dengelenmisStandartMaliyet
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+
+                                    <!-- ===================================================== -->
+                                    <!-- GERÇEKLEŞEN MALİYET -->
+                                    <!-- ===================================================== -->
+
+                                    <div class="detail-card">
+
+                                        <div class="detail-card-header">
+
+                                            <div class="detail-icon orange">
+                                                <i class="bi bi-activity"></i>
+                                            </div>
+
+                                            <span>
+                                                Gerçekleşen Maliyet Etkisi
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="detail-card-body">
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Gerçekleşen İşçilik / Adet
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.gerceklesenIscilikMaliyeti
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Gerçekleşen Sabit Gider / Adet
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.gerceklesenSabitGiderAdet
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line important-line">
+
+                                                <span>
+                                                    Gerçekleşen Birim Maliyet
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.gerceklesenBirimMaliyet
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-separator"></div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Birim Maliyet Sapması
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.birimMaliyetSapmasi <= 0
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    {{
+                                                    formatMoney(
+                                                    item.birimMaliyetSapmasi
+                                                    )
+                                                    }}
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Maliyet Sapma Oranı
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.birimMaliyetSapmaOrani <= 0
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    {{
+                                                    item.birimMaliyetSapmaOrani > 0
+                                                    ? '+'
+                                                    : ''
+                                                    }}
+
+                                                    %{{
+                                                    item.birimMaliyetSapmaOrani
+                                                    | number:'1.0-1'
+                                                    }}
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line result-line">
+
+                                                <span>
+                                                    Gerçekleşen Birim Kâr
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.gerceklesenBirimKar >= 0
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    {{
+                                                    formatMoney(
+                                                    item.gerceklesenBirimKar
+                                                    )
+                                                    }}
+
+                                                </strong>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+
+                                    <!-- ===================================================== -->
+                                    <!-- KATKI VE SONUÇ -->
+                                    <!-- ===================================================== -->
+
+                                    <div class="detail-card">
+
+                                        <div class="detail-card-header">
+
+                                            <div class="detail-icon green">
+                                                <i class="bi bi-bar-chart-line"></i>
+                                            </div>
+
+                                            <span>
+                                                Katkı ve Sonuç Analizi
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="detail-card-body">
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Satış Fiyatı
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.birimSatisFiyati
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Birim Katkı
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.birimKatki >= 0
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    {{
+                                                    formatMoney(
+                                                    item.birimKatki
+                                                    )
+                                                    }}
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Katkı Marjı
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.katkiMarji >= 0
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    %{{
+                                                    item.katkiMarji
+                                                    | number:'1.0-1'
+                                                    }}
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-separator"></div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Planlanan Toplam Katkı
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.planlananToplamKatki
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Gerçekleşen Toplam Katkı
+                                                </span>
+
+                                                <strong>
+                                                    {{
+                                                    formatMoney(
+                                                    item.toplamKatki
+                                                    )
+                                                    }}
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Katkı Sapması
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.katkiSapmasi >= 0
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    {{
+                                                    formatMoney(
+                                                    item.katkiSapmasi
+                                                    )
+                                                    }}
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-separator"></div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Planlanan Sonuç
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.planlananAylikSonuc >= 0
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    {{
+                                                    formatMoney(
+                                                    item.planlananAylikSonuc
+                                                    )
+                                                    }}
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line result-line">
+
+                                                <span>
+                                                    Gerçekleşen Sonuç
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.aylikSonuc >= 0
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    {{
+                                                    formatMoney(
+                                                    item.aylikSonuc
+                                                    )
+                                                    }}
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Sonuç Sapması
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.sonucSapmasi >= 0
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    {{
+                                                    formatMoney(
+                                                    item.sonucSapmasi
+                                                    )
+                                                    }}
+
+                                                </strong>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+
+                                    <!-- ===================================================== -->
+                                    <!-- BAŞABAŞ -->
+                                    <!-- ===================================================== -->
+
+                                    <div class="detail-card">
+
+                                        <div class="detail-card-header">
+
+                                            <div class="detail-icon orange">
+                                                <i class="bi bi-bullseye"></i>
+                                            </div>
+
+                                            <span>
+                                                Başabaş ve Hacim Analizi
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="detail-card-body">
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Başabaş Adedi
+                                                </span>
+
+                                                <strong class="big-value">
+                                                    {{ item.basabasAdedi }}
+                                                    Adet
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Gerçekleşen Satış
+                                                </span>
+
+                                                <strong>
+                                                    {{ item.gerceklesenSatisAdedi }}
+                                                    Adet
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Başabaş Farkı
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.basabasFarki >= 0
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    {{
+                                                    item.basabasFarki >= 0
+                                                    ? '+'
+                                                    : ''
+                                                    }}
+
+                                                    {{ item.basabasFarki }}
+
+                                                    Adet
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="detail-line important-line">
+
+                                                <span>
+                                                    Gider Karşılama
+                                                </span>
+
+                                                <strong [ngClass]="
+                        item.giderKarsilamaOrani >= 100
+                            ? 'success-text'
+                            : 'danger-text'
+                    ">
+
+                                                    %{{
+                                                    item.giderKarsilamaOrani
+                                                    | number:'1.0-1'
+                                                    }}
+
+                                                </strong>
+
+                                            </div>
+
+
+                                            <div class="coverage-progress">
+
+                                                <div class="coverage-progress-bar" [ngClass]="
+                        getGiderKarsilamaClass(item)
+                    " [style.width.%]="
+                        item.giderKarsilamaOrani >= 100
+                            ? 100
+                            : item.giderKarsilamaOrani < 0
+                                ? 0
+                                : item.giderKarsilamaOrani
+                    ">
+                                                </div>
+
+                                            </div>
+
+
+                                            <div class="detail-line">
+
+                                                <span>
+                                                    Finansal Durum
+                                                </span>
+
+                                                <span class="status-badge" [ngClass]="
+                        getDurumClass(item)
+                    ">
+
+                                                    {{ item.durum }}
+
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ================================= -->
+                                <!-- GİDER DAĞITIM DETAYLARI -->
+                                <!-- ================================= -->
+
+                                <div class="distribution-grid">
+
+                                    <div class="distribution-item">
+
+                                        <span>
+                                            Ciro Bazlı Gider / Adet
+                                        </span>
+
+                                        <strong>
+                                            {{
+                                            formatMoney(
+                                            item.uruneDusenGider
+                                            )
+                                            }}
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="distribution-item">
+
+                                        <span>
+                                            Alan Bazlı Gider / Adet
+                                        </span>
+
+                                        <strong>
+                                            {{
+                                            formatMoney(
+                                            item.alanBazliUruneDusenGider
+                                            )
+                                            }}
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="distribution-item">
+
+                                        <span>
+                                            Standart Gider / Adet
+                                        </span>
+
+                                        <strong>
+                                            {{
+                                            formatMoney(
+                                            item.standartGiderAdet
+                                            )
+                                            }}
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="distribution-item">
+
+                                        <span>
+                                            Toplam Sabit Gider
+                                        </span>
+
+                                        <strong>
+                                            {{
+                                            formatMoney(
+                                            item.toplamSabitGider
+                                            )
+                                            }}
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="distribution-item">
+
+                                        <span>
+                                            Ciro Oranı
+                                        </span>
+
+                                        <strong>
+                                            %{{
+                                            item.ciroOrani
+                                            | number:'1.0-2'
+                                            }}
+                                        </strong>
+
+                                    </div>
+
+
+                                    <div class="distribution-item">
+
+                                        <span>
+                                            Alan
+                                        </span>
+
+                                        <!-- <strong>
+                                            {{
+                                            item.alan
+                                            | number:'1.0-2'
+                                            }}
+                                            m²
+                                        </strong> -->
+
+
+                        <td class="editable-cell" (click)="$event.stopPropagation()" style="width: 90px;">
+
+                            <ng-container *ngIf="
+                                    editingCell?.row === i
+                                    &&
+                                    editingCell?.field
+                                        ===
+                                        'alan';
+                                    else alanTemplate
+                                ">
+
+                                <input #editInput class="inline-input" type="number" min="0" [(ngModel)]="
+                                        item.alan
+                                    " (blur)="stopEdit()" (click)="
+                                        $event.stopPropagation()
+                                    " (keydown.enter)="
+                                        stopEdit()
+                                    ">
+
+                            </ng-container>
+
+
+                            <ng-template #alanTemplate>
+
+                                <span class="inline-value" (click)="
+                                        startEdit(
+                                            i,
+                                            'alan',
+                                            $event
+                                        )
+                                    ">
+
+                                    <div class="editable-content">
+
+                                        <strong>
+
+                                            {{
+                                            item.alan
+                                            | number:'1.0-2'
+                                            }}
+                                            m²
+
+                                        </strong>
+
+                                        <i class="
+                                                bi
+                                                bi-pencil-square
+                                                editable-icon
+                                            ">
+                                        </i>
+
+                                    </div>
+
+                                </span>
+
+                            </ng-template>
+
+                        </td>
+
+
+
+
+
+    </div>
+
+
+    <div class="distribution-item">
+
+        <span>
+            Çalışan Sayısı
+        </span>
+
+        <!-- <strong>
+                                            {{ item.calisanSayisi }}
+                                        </strong> -->
+
+        <td class="editable-cell" (click)="$event.stopPropagation()" style="width: 90px;">
+
+            <ng-container *ngIf="
+                                    editingCell?.row === i
+                                    &&
+                                    editingCell?.field
+                                        ===
+                                        'calisanSayisi';
+                                    else calisanSayisiTemplate
+                                ">
+
+                <input #editInput class="inline-input" type="number" min="0" [(ngModel)]="
+                                        item.calisanSayisi
+                                    " (blur)="stopEdit()" (click)="
+                                        $event.stopPropagation()
+                                    " (keydown.enter)="
+                                        stopEdit()
+                                    " style="max-width:70px;">
+
+            </ng-container>
+
+
+            <ng-template #calisanSayisiTemplate>
+
+                <span class="inline-value" (click)="
+                                        startEdit(
+                                            i,
+                                            'calisanSayisi',
+                                            $event
+                                        )
+                                    ">
+
+                    <div class="editable-content">
+
+                        <strong>
+
+                            {{
+                            item
+                            .calisanSayisi
+                            }}
+
+                        </strong>
+
+                        <i class="
+                                                bi
+                                                bi-pencil-square
+                                                editable-icon
+                                            ">
+                        </i>
+
+                    </div>
+
+                </span>
+
+            </ng-template>
+
+        </td>
+
+    </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- ÜRÜN ÖZELLİKLERİ -->
+    <!-- ================================= -->
+
+    <div class="
+                                        product-properties-card
+                                    ">
+
+        <div class="
+                                            product-properties-header
+                                        ">
+
+            <div class="
+                                                properties-title
+                                            ">
+
+                <i class="
+                                                    bi
+                                                    bi-diagram-3
+                                                ">
+                </i>
+
+                <span>
+                    Ürün Özellikleri ve Alt Bileşenler
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="
+                                            properties-table-wrapper
+                                        ">
+
+            <table class="
+                                                properties-table
+                                            ">
+
+                <thead>
+
+                    <tr>
+
+                        <th style="
+                                                            width:40px;
+                                                        ">
+                            #
+                        </th>
+
+                        <th style="
+                                                            width:180px;
+                                                        ">
+                            Özellik
+                        </th>
+
+                        <th style="
+                                                            width:180px;
+                                                        ">
+                            Değer
+                        </th>
+
+                        <th>
+                            Açıklama
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr *ngFor="
+                                                        let ozellik
+                                                            of
+                                                            item.ozellikler;
+                                                        let j = index
+                                                    ">
+
+                        <td class="
+                                                            property-index
+                                                        ">
+
+                            {{
+                            j + 1
+                            }}
+
+                        </td>
+
+
+                        <td class="
+                                                            property-name
+                                                        ">
+
+                            <div class="
+                                                                property-tree
+                                                            ">
+
+                                <span class="
+                                                                    property-tree-line
+                                                                ">
+                                </span>
+
+                                <i class="
+                                                                    bi
+                                                                    bi-box
+                                                                ">
+                                </i>
+
+                                <span>
+
+                                    {{
+                                    ozellik
+                                    .ad
+                                    }}
+
+                                </span>
+
+                            </div>
+
+                        </td>
+
+
+                        <td class="
+                                                            property-value
+                                                        ">
+
+                            {{
+                            ozellik
+                            .deger
+                            }}
+
+                        </td>
+
+
+                        <td class="
+                                                            property-description
+                                                        ">
+
+                            {{
+                            ozellik
+                            .aciklama
+                            ||
+                            '-'
+                            }}
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr *ngIf="
+                                                        !item
+                                                            .ozellikler
+                                                            ?.length
+                                                    ">
+
+                        <td colspan="4" class="
+                                                            center-cell
+                                                        ">
+
+                            Ürün özelliği bulunamadı.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    </div>
+
+    </td>
+
+    </tr>
+
+    </ng-container>
+
+
+    <!-- ========================================== -->
+    <!-- BOŞ LİSTE -->
+    <!-- ========================================== -->
+
+    <tr *ngIf="!items?.length">
+
+        <td colspan="14" class="center-cell">
+
+            Gösterilecek ürün bulunamadı.
+
+        </td>
+
+    </tr>
+
+    </tbody>
+
+
+    <!-- ================================================= -->
+    <!-- FOOTER -->
+    <!-- ================================================= -->
+
+    </table>
+
+    </div>
+
+</app-base-card>
