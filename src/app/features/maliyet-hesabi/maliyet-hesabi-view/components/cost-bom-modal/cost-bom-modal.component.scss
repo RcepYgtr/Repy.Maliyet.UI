@@ -1,0 +1,217 @@
+:host {
+    display: block;
+    font-family: Inter, 'Segoe UI', Arial, sans-serif;
+    font-size: 11px;
+    color: #102555;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ========================================
+   MODAL BACKDROP
+======================================== */
+
+.modal-mask {
+    position: fixed;
+    inset: 0;
+
+    background: #0d1d3a99;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+/* ========================================
+   MODAL DIALOG
+======================================== */
+
+.bom-dialog {
+    display: flex;
+    flex-direction: column;
+
+    background: #fff;
+    border-radius: 10px;
+
+    box-shadow: 0 12px 44px #03193855;
+}
+
+.bom-tree-dialog {
+    width: min(1280px, 96vw);
+    max-width: 1700px;
+
+    height: 85vh;
+    max-height: 90vh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+/* ========================================
+   MODAL HEADER
+======================================== */
+
+.modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 17px 20px;
+
+    border-bottom: 1px solid #e8eff8;
+    flex-shrink: 0;
+}
+
+.modal-top h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 750;
+    color: #173764;
+}
+
+.modal-top h2 i {
+    color: #0874eb;
+    margin-right: 8px;
+}
+
+.modal-top p {
+    font-size: 11px;
+    color: #7086a7;
+    margin: 5px 0 0;
+}
+
+/* ========================================
+   TREE ACTION BUTTONS
+======================================== */
+
+.bom-tree-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 8px 12px;
+
+    border-bottom: 1px solid #ddd;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   AG GRID CONTAINER
+======================================== */
+
+.bom-grid-container {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+
+    overflow: hidden;
+}
+
+/* ========================================
+   MODAL FOOTER
+======================================== */
+
+.modal-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid #e8eff8;
+
+    padding: 12px 20px;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   AG GRID TREE STYLES
+======================================== */
+
+:host ::ng-deep {
+
+    .modal-mask {
+
+        // Kapalı grup satırı
+
+        .group-row {
+            background: #f4f6f8;
+            font-weight: 600;
+        }
+
+        // Açık grup satırı
+
+        .group-open {
+            background: #dff5e1 !important;
+
+            font-weight: 700;
+
+            border-left: 4px solid #27ae60;
+        }
+
+        // AG Grid hücreleri
+
+        .ag-cell {
+            font-size: 11px !important;
+
+            display: flex !important;
+            align-items: center !important;
+
+            padding: 0 10px !important;
+        }
+
+        .ag-layout-normal {
+            border-radius: 0 !important;
+        }
+
+        // Alt malzeme satırları
+
+        .child-row:not(.group-row):not(.group-open) {
+            background: #e9f0f7 !important;
+            color: #555;
+            font-size: 13px;
+        }
+
+        // Header
+
+        .ag-header-cell-text {
+            font-size: 12px !important;
+            font-weight: 700;
+        }
+
+    }
+
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .bom-tree-dialog {
+        width: 98vw;
+    }
+
+    .modal-mask {
+        padding: 5px;
+    }
+
+}
+
+/* ========================================
+   PRINT
+======================================== */
+
+@media print {
+
+    .modal-mask {
+        display: none !important;
+    }
+
+}

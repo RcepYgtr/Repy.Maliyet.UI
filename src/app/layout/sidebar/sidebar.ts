@@ -33,13 +33,14 @@ export const SIDEBAR_GROUPS: SidebarGroup[] = [
             { title: 'Stok Grupları', icon: '/system.png', href: '/features/stock-group', roles: ['Admin'] },
             { title: 'Ürün Ağaçları', icon: '/system.png', href: '/features/bom', roles: ['Admin'] },
             { title: 'Maliyet Hesabı', icon: '/system.png', href: '/features/maliyet', roles: ['Admin'] },
+            { title: 'Maliyet', icon: '/system.png', href: '/features/maliyet-hesabi/maliyet',roles: ['Admin'] },
             { title: 'Personeller', icon: '/system.png', href: '/features/personel', roles: ['Admin'] },
             { title: 'İşçilik Parametreleri', icon: '/system.png', href: '/features/labor', roles: ['Admin'] },
             { title: 'Yönetim', icon: '/system.png', href: '/features/yonetim', roles: ['Admin'] },
             // { title: 'Maliyet Grafik', icon: '/system.png', href: '/features/maliyet/grafik', roles: ['Admin','Satış/Pazarlama']},
             // { title: 'Fiyat Listesi', icon: '/system.png', href: '/features/maliyet/fiyat-listesi', roles: ['Admin'] },
             { title: 'Aylık Maliyet ve Satış Planlama', icon: '/system.png', href: '/features/maliyet/aylık-maliyet-ve-satis-planlama', roles: ['Admin','Muhasebe','Satış Planlama'] },
-            { title: 'Fiyat Listesi', icon: '/system.png', href: '/features/fiyat-yonetim-sistemi/fiyat-listesi', roles: ['Admin','Muhasebe','Satış/Pazarlama',] },
+            // { title: 'Fiyat Listesi', icon: '/system.png', href: '/features/fiyat-yonetim-sistemi/fiyat-listesi', roles: ['Admin','Muhasebe','Satış/Pazarlama',] },
         ]
     },
 

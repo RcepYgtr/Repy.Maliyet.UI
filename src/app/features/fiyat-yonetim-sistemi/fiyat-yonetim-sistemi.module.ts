@@ -4,16 +4,17 @@ import { FiyatYonetimSistemiComponent } from './fiyat-yonetim-sistemi.component'
 import { FiyatListesiComponent } from './fiyat-listesi/fiyat-listesi.component';
 import { FiyatYonetimSistemiRoutingModule } from './fiyat-yonetim-sistemi-router.module';
 import { BaseChartDirective } from 'ng2-charts';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { SharedModule } from '../../../libs/shared/shared.module';
 import { AgGridAngular } from 'ag-grid-angular';
+
 
 
 
 @NgModule({
   declarations: [
     FiyatYonetimSistemiComponent,
-    FiyatListesiComponent
+    FiyatListesiComponent,
   ],
   imports: [
     CommonModule,

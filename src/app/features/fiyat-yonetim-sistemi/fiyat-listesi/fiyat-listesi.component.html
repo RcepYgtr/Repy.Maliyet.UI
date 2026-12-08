@@ -20,64 +20,6 @@
 
         <div class="page-body">
 
-
-            <!-- =================================================
-                 KPI
-            ================================================== -->
-
-            <section class="kpi-grid">
-
-                @for (
-                card of kpiCards;
-                track card.title
-                ) {
-
-                <article class="kpi-card">
-
-                    <div class="kpi-icon">
-                        <i [class]="card.icon"></i>
-                    </div>
-
-
-                    <div class="kpi-content">
-
-                        <span class="kpi-title">
-                            {{ card.title }}
-                        </span>
-
-
-                        <div class="kpi-value-line">
-
-                            <strong>
-                                {{ card.value }}
-                            </strong>
-
-                            @if (card.change) {
-
-                            <span class="kpi-change">
-                                <i class="bi bi-arrow-up"></i>
-                                {{ card.change }}
-                            </span>
-
-                            }
-
-                        </div>
-
-
-                        <span class="kpi-description">
-                            {{ card.description }}
-                        </span>
-
-                    </div>
-
-                </article>
-
-                }
-
-            </section>
-
-
-
             <!-- =================================================
                  TOPLU FİYAT İŞLEMLERİ
             ================================================== -->
@@ -355,210 +297,187 @@
 
                 <!-- HEADER -->
 
-<!-- =================================================
+                <!-- =================================================
      PRODUCT TABLE HEADER
 ================================================== -->
 
-<div class="price-panel-header">
+                <div class="price-panel-header">
 
-    <!-- ÜST SATIR -->
-    <div class="price-panel-top">
+                    <!-- ÜST SATIR -->
+                    <div class="price-panel-top">
 
-        <!-- TITLE -->
-        <div class="panel-title">
+                        <!-- TITLE -->
+                        <div class="panel-title">
 
-            <div class="panel-title-icon">
-                <i class="bi bi-box"></i>
-            </div>
+                            <div class="panel-title-icon">
+                                <i class="bi bi-box"></i>
+                            </div>
 
-            <strong>
-                Ürün Fiyat Listesi
-            </strong>
+                            <strong>
+                                Ürün Fiyat Listesi
+                            </strong>
 
-            <span>
-                ({{ filteredProducts.length }} ürün)
-            </span>
+                            <span>
+                                ({{ filteredProducts.length }} ürün)
+                            </span>
 
-        </div>
+                        </div>
 
 
-        <!-- ACTIONS -->
-        <div class="product-actions">
+                        <!-- ACTIONS -->
+                        <div class="product-actions">
 
-            <!-- EXCEL IMPORT -->
-            <button
-                type="button"
-                class="action-btn action-btn-default"
-                (click)="excelFileInput.click()">
+                            <!-- EXCEL IMPORT -->
+                            <button type="button" class="action-btn action-btn-default"
+                                (click)="excelFileInput.click()">
 
-                <i class="bi bi-file-earmark-arrow-up"></i>
+                                <i class="bi bi-file-earmark-arrow-up"></i>
 
-                <span>
-                    Excel İçe Aktar
-                </span>
+                                <span>
+                                    Excel İçe Aktar
+                                </span>
 
-            </button>
+                            </button>
 
 
-            <!-- HIDDEN INPUT -->
-            <input
-                #excelFileInput
-                type="file"
-                hidden
-                accept=".xlsx,.xls"
-                (change)="importExcel($event)" />
+                            <!-- HIDDEN INPUT -->
+                            <input #excelFileInput type="file" hidden accept=".xlsx,.xls"
+                                (change)="importExcel($event)" />
 
 
-            <!-- EXCEL EXPORT -->
-            <button
-                type="button"
-                class="action-btn action-btn-default"
-                (click)="exportExcel()">
+                            <!-- EXCEL EXPORT -->
+                            <button type="button" class="action-btn action-btn-default" (click)="exportExcel()">
 
-                <i class="bi bi-file-earmark-excel"></i>
+                                <i class="bi bi-file-earmark-excel"></i>
 
-                <span>
-                    Excel Dışa Aktar
-                </span>
+                                <span>
+                                    Excel Dışa Aktar
+                                </span>
 
-            </button>
+                            </button>
 
 
-            <div class="action-divider"></div>
+                            <div class="action-divider"></div>
 
 
-            <!-- NEW PRODUCT -->
-            <button
-                type="button"
-                class="action-btn action-btn-primary"
-                (click)="createProduct()">
+                            <!-- NEW PRODUCT -->
+                            <button type="button" class="action-btn action-btn-primary" (click)="createProduct()">
 
-                <i class="bi bi-plus-lg"></i>
+                                <i class="bi bi-plus-lg"></i>
 
-                <span>
-                    Yeni Ürün
-                </span>
+                                <span>
+                                    Yeni Ürün
+                                </span>
 
-            </button>
+                            </button>
 
-        </div>
+                        </div>
 
-    </div>
+                    </div>
 
 
-    <!-- ALT SATIR / FILTER -->
-    <div class="price-panel-toolbar">
+                    <!-- ALT SATIR / FILTER -->
+                    <div class="price-panel-toolbar">
 
-        <div class="table-search">
+                        <div class="table-search">
 
-            <i class="bi bi-search"></i>
+                            <i class="bi bi-search"></i>
 
-            <input
-                type="text"
-                [(ngModel)]="tableSearch"
-                placeholder="Stok kodu veya ürün adı ara..." />
+                            <input type="text" [(ngModel)]="tableSearch" placeholder="Stok kodu veya ürün adı ara..." />
 
-        </div>
+                        </div>
 
 
-        <div class="table-toolbar-right">
+                        <div class="table-toolbar-right">
 
-            <select [(ngModel)]="selectedCategory">
+                            <select [(ngModel)]="selectedCategory">
 
-                <option value="">
-                    Tüm Kategoriler
-                </option>
+                                <option value="">
+                                    Tüm Kategoriler
+                                </option>
 
-                @for (
-                    item of categories;
-                    track item
-                ) {
+                                @for (
+                                item of categories;
+                                track item
+                                ) {
 
-                    <option [value]="item">
-                        {{ item }}
-                    </option>
+                                <option [value]="item">
+                                    {{ item }}
+                                </option>
 
-                }
+                                }
 
-            </select>
+                            </select>
 
 
-            <select [(ngModel)]="selectedType">
+                            <select [(ngModel)]="selectedType">
 
-                <option value="">
-                    Tüm Tipler
-                </option>
+                                <option value="">
+                                    Tüm Tipler
+                                </option>
 
-                @for (
-                    item of productTypes;
-                    track item
-                ) {
+                                @for (
+                                item of productTypes;
+                                track item
+                                ) {
 
-                    <option [value]="item">
-                        {{ item }}
-                    </option>
+                                <option [value]="item">
+                                    {{ item }}
+                                </option>
 
-                }
+                                }
 
-            </select>
+                            </select>
 
 
-            <select [(ngModel)]="selectedStatus">
+                            <select [(ngModel)]="selectedStatus">
 
-                <option value="">
-                    Tüm Durumlar
-                </option>
+                                <option value="">
+                                    Tüm Durumlar
+                                </option>
 
-                <option value="Aktif">
-                    Aktif
-                </option>
+                                <option value="Aktif">
+                                    Aktif
+                                </option>
 
-                <option value="Pasif">
-                    Pasif
-                </option>
+                                <option value="Pasif">
+                                    Pasif
+                                </option>
 
-                <option value="Taslak">
-                    Taslak
-                </option>
+                                <option value="Taslak">
+                                    Taslak
+                                </option>
 
-            </select>
+                            </select>
 
 
-            <button
-                type="button"
-                class="table-icon-btn"
-                title="Görünüm">
+                            <button type="button" class="table-icon-btn" title="Görünüm">
 
-                <i class="bi bi-layout-three-columns"></i>
+                                <i class="bi bi-layout-three-columns"></i>
 
-            </button>
+                            </button>
 
 
-            <button
-                type="button"
-                class="columns-btn">
+                            <button type="button" class="columns-btn">
 
-                <i class="bi bi-columns-gap"></i>
+                                <i class="bi bi-columns-gap"></i>
 
-                Sütunlar
+                                Sütunlar
 
-            </button>
+                            </button>
 
 
-            <button
-                type="button"
-                class="table-icon-btn"
-                title="Tablo Ayarları">
+                            <button type="button" class="table-icon-btn" title="Tablo Ayarları">
 
-                <i class="bi bi-gear"></i>
+                                <i class="bi bi-gear"></i>
 
-            </button>
+                            </button>
 
-        </div>
+                        </div>
 
-    </div>
+                    </div>
 
-</div>
+                </div>
 
 
 
@@ -569,7 +488,7 @@
                          TABLE AREA
                     ================================================== -->
 
-                    <div class="table-area" style="overflow: overlay; height: 540px;">
+                    <div class="table-area" style="overflow: overlay; height: 645px;">
 
                         <div class="table-wrapper">
 
@@ -1375,7 +1294,7 @@
                                                         <select>
 
                                                             <option>
-                                                                USD 
+                                                                USD
                                                             </option>
 
                                                             <option>

@@ -32,6 +32,7 @@ export class TabService {
     return this.tabs().find(t => t.id === this.activeTabId()) ?? HOME_TAB;
   });
   private persistTrigger = new Subject<void>();
+
   // constructor(private router: Router) {
 
   //   this.restore();
@@ -201,16 +202,39 @@ export class TabService {
     });
   }
 
-
   // =========================
-  // ACTIVE TAB
+  // ACTIVE TAB               
   // =========================
 
-  setActive(id: string) {
+  // setActive(id: string) {
+  //   this.activeTabId.set(id);
+
+  //   if (this.router.url !== id) {
+  //     this.router.navigateByUrl(id);
+  //   }
+  // }
+
+  async setActive(id: string): Promise<void> {
+
+    const tab = this.tabs().find(t => t.id === id);
+
+    if (!tab) {
+      return;
+    }
+
+    const targetUrl = tab.href || tab.id;
+
     this.activeTabId.set(id);
 
-    if (this.router.url !== id) {
-      this.router.navigateByUrl(id);
+    try {
+
+      const success = await this.router.navigateByUrl(targetUrl);
+
+
+    } catch (error) {
+
+      console.error('[TAB] Navigasyon hatası:', error);
+
     }
   }
 

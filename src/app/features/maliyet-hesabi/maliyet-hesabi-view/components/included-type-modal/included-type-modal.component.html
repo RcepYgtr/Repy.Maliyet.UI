@@ -1,0 +1,176 @@
+<div class="modal-mask"
+     *ngIf="vm.includedTypeModalVisible"
+     (click)="vm.closeIncludedTypeModal()">
+
+  <div class="model-dialog"
+       role="dialog"
+       aria-modal="true"
+       [attr.aria-label]="vm.includedTypeModalTitle"
+       (click)="$event.stopPropagation()">
+
+    <!-- HEADER -->
+
+    <div class="modal-header">
+
+      <div>
+
+        <h3>{{ vm.includedTypeModalTitle }}</h3>
+
+        <p>Tablodan model seçip onaylayınız.</p>
+
+      </div>
+
+      <button type="button"
+              class="btn-close"
+              aria-label="Kapat"
+              (click)="vm.closeIncludedTypeModal()">
+      </button>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="modal-toolbar">
+
+      <div class="input-group input-group-sm">
+
+        <span class="input-group-text">
+
+          <i class="bi bi-search"></i>
+
+        </span>
+
+        <input type="text"
+               class="form-control"
+               placeholder="Model ara..."
+               [value]="vm.includedTypeSearch"
+               (input)="onSearch($event)">
+
+      </div>
+
+      <span class="model-count">
+
+        {{ vm.filteredIncludedTypes.length }} model
+
+      </span>
+
+    </div>
+
+    <!-- BODY -->
+
+    <div class="modal-body">
+
+      <div class="loading-state"
+           *ngIf="vm.loadingIncludedTypes">
+
+        <div class="spinner-border text-primary"></div>
+
+        <span>Modeller yükleniyor...</span>
+
+      </div>
+
+      <div class="alert alert-danger"
+           *ngIf="vm.includedTypeError">
+
+        {{ vm.includedTypeError }}
+
+        <button type="button"
+                class="btn btn-outline-danger btn-sm"
+                (click)="vm.reloadIncludedTypes()">
+
+          Tekrar Dene
+
+        </button>
+
+      </div>
+
+      <table class="table table-hover align-middle model-table"
+             *ngIf="!vm.loadingIncludedTypes
+                    && !vm.includedTypeError">
+
+        <thead>
+
+          <tr>
+
+            <th style="width: 40px;"></th>
+
+            <th style="width: 80px;">ID</th>
+
+            <th>Model / Tip</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of vm.filteredIncludedTypes"
+              [class.selected]="
+                vm.pendingIncludedTypeId === item.id
+              "
+              (click)="selectModel(item.id)"
+              tabindex="0"
+              (keydown.enter)="selectModel(item.id)"
+              (dblclick)="vm.applyIncludedTypeSelection()">
+
+            <td>
+
+              <input type="radio"
+                     name="includedSelection"
+                     [checked]="vm.pendingIncludedTypeId === item.id"
+                     [attr.aria-label]="item.name">
+
+            </td>
+
+            <td>{{ item.id }}</td>
+
+            <td><strong>{{ item.name }}</strong></td>
+
+          </tr>
+
+          <tr *ngIf="!vm.filteredIncludedTypes.length">
+
+            <td colspan="3"
+                class="text-center text-muted py-4">
+
+              Uygun model bulunamadı.
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="modal-footer">
+
+      <button type="button"
+              class="btn btn-secondary btn-sm"
+              (click)="vm.closeIncludedTypeModal()">
+
+        Vazgeç
+
+      </button>
+
+      <button type="button"
+              class="btn btn-primary btn-sm"
+              [disabled]="vm.pendingIncludedTypeId == null
+                          || vm.loadingIncludedTypes"
+              (click)="vm.applyIncludedTypeSelection()">
+
+        <i class="bi bi-check2"></i>
+
+        Seçimi Uygula
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

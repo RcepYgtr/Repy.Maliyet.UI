@@ -1,0 +1,357 @@
+<div class="alert alert-warning py-2"
+     *ngIf="vm.lastMessage">
+
+  {{ vm.lastMessage }}
+
+</div>
+
+<section class="result-surface">
+
+  <!-- HEADER -->
+
+  <div class="section-header">
+
+    <div class="section-heading">
+
+      <i class="bi bi-table"></i>
+
+      <h3>Hesaplanan Ürünler</h3>
+
+      <span class="count-pill">
+        {{ vm.rows.length }} ürün 
+      </span>
+
+    </div>
+
+    <!-- KABİN EK MALİYETLERİ -->
+
+    <div class="included-cost-options"
+         *ngIf="vm.selectedGroup === 'Kabin'">
+
+      <div class="included-cost-group">
+
+        <label class="included-cost-check">
+
+          <input type="checkbox"
+                 [checked]="vm.includeSuspansiyon"
+                 [disabled]="vm.loading"
+                 (change)="changeIncludedCost(
+                   'suspansiyon', $event
+                 )">
+
+          Süspansiyon Dahil
+
+        </label>
+
+        <button *ngIf="vm.includeSuspansiyon"
+                type="button"
+                class="btn btn-sm btn-outline-primary"
+                (click)="vm.openIncludedTypeModal('suspansiyon')">
+
+          {{ vm.selectedSuspansiyonTypeName }}
+
+          <i class="bi bi-pencil-square"></i>
+
+        </button>
+
+      </div>
+
+      <div class="included-cost-group">
+
+        <label class="included-cost-check">
+
+          <input type="checkbox"
+                 [checked]="vm.includeFren"
+                 [disabled]="vm.loading"
+                 (change)="changeIncludedCost('fren', $event)">
+
+          Fren Dahil
+
+        </label>
+
+        <button *ngIf="vm.includeFren"
+                type="button"
+                class="btn btn-sm btn-outline-primary"
+                (click)="vm.openIncludedTypeModal('fren')">
+
+          {{ vm.selectedFrenTypeName }}
+
+          <i class="bi bi-pencil-square"></i>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+
+  <div class="table-wrapper">
+
+    <div class="table-scroll">
+
+      <table class="table table-bordered table-hover cost-table">
+
+        <thead>
+
+          <tr>
+
+            <th *ngIf="vm.selectedGroup !== 'Kapı'"
+                class="radio-col">
+            </th>
+
+            <th (click)="vm.changeSort('modelTip')">
+
+              Model / Tip
+
+              <i class="bi bi-arrow-down-up"></i>
+
+            </th>
+
+            <th *ngFor="let column of vm.activeColumns"
+                (click)="vm.changeSort(column.field)">
+
+              {{ column.title }}
+
+            </th>
+
+            <th (click)="vm.changeSort('material')">
+
+              Malzeme Maliyeti
+
+            </th>
+
+            <th (click)="vm.changeSort('labor')">
+
+              İşçilik
+
+            </th>
+
+            <th (click)="vm.changeSort('total')">
+
+              Toplam Maliyet
+
+            </th>
+
+            <th (click)="vm.changeSort('price')">
+
+              Satış Fiyatı
+
+            </th>
+
+            <th>Beklenen Kâr</th>
+
+            <th>Durum</th>
+
+            <th>Aksiyon</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let node of vm.visibleProductRows;
+                      trackBy: vm.doorRowTrackBy"
+
+              [class.selected-row]="vm.isSelectedNode(node)"
+
+              [class.door-child-row]="!!node.child"
+
+              [class.door-parent-row]="
+                vm.selectedGroup === 'Kapı' && !node.child
+              "
+
+              (click)="vm.selectProductNode(node)">
+
+            <!-- RADIO -->
+
+            <td *ngIf="vm.selectedGroup !== 'Kapı'"
+                class="radio-col">
+
+              <input type="radio"
+                     name="selectedCostRow"
+                     [checked]="vm.isSelectedNode(node)">
+
+            </td>
+
+            <!-- MODEL TIP -->
+
+            <td class="product-cell"
+                [style.padding-left.px]="10 + node.level * 24">
+
+              <button *ngIf="node.expandable"
+                      class="tree-toggle"
+                      type="button"
+                      [attr.aria-expanded]="node.expanded"
+                      (click)="vm.toggleDoor(node.row, $event)">
+
+                <i class="bi"
+                   [ngClass]="node.expanded
+                      ? 'bi-chevron-down'
+                      : 'bi-chevron-right'">
+                </i>
+
+              </button>
+
+              <i *ngIf="node.child"
+                 class="bi bi-arrow-return-right text-primary me-2">
+              </i>
+
+              <strong>
+
+                {{ node.child
+                    ? vm.getDoorComponentName(node.child)
+                    : node.row.modelTip }}
+
+              </strong>
+
+            </td>
+
+            <!-- DİNAMİK SÜTUNLAR -->
+
+            <td *ngFor="let column of vm.activeColumns">
+
+              {{ node.child
+                  ? '—'
+                  : vm.getDynamicValue(node.row, column.field) }}
+
+            </td>
+
+            <!-- MALZEME -->
+
+            <td class="money-cell">
+
+              {{ vm.money(
+                node.child
+                  ? node.child.materialCost
+                  : node.row.material
+              ) }}
+
+            </td>
+
+            <!-- İŞÇİLİK -->
+
+            <td class="money-cell">
+
+              {{ vm.money(
+                node.child
+                  ? node.child.laborCost
+                  : node.row.labor
+              ) }}
+
+            </td>
+
+
+
+            <!-- TOPLAM -->
+
+            <td class="money-cell total-cell">
+
+              {{ vm.money(
+                node.child
+                  ? node.child.total
+                  : node.row.total
+              ) }}
+
+            </td>
+
+            <!-- SATIŞ FİYATI -->
+
+            <td class="money-cell price-cell">
+
+              {{ vm.money(
+                node.child
+                  ? vm.getDoorComponentPrice(node.row, node.child)
+                  : node.row.price
+              ) }}
+
+            </td>
+
+            <!-- KAR -->
+
+            <td class="money-cell profit-cell">
+
+              {{ vm.money(
+                node.child
+                  ? vm.getDoorComponentProfit(node.row, node.child)
+                  : vm.getRowProfit(node.row)
+              ) }}
+
+            </td>
+
+            <!-- DURUM -->
+
+            <td>
+
+              <span class="status-pill"
+                    [class.status-success]="
+                      node.row.status === 'Hesaplandı'
+                    "
+                    [class.status-warning]="
+                      node.row.status === 'Hesaplanıyor'
+                    "
+                    [class.status-danger]="
+                      node.row.status === 'Eksik Veri'
+                    ">
+
+                {{ node.row.status }}
+
+              </span>
+
+            </td>
+
+            <!-- ÜRÜN AĞACI -->
+
+            <td>
+
+              <button type="button"
+                      class="tree-button"
+                      (click)="openProductTree(node, $event)">
+
+                <i class="bi bi-diagram-3"></i>
+
+                Ürün Ağacı
+
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="!vm.rows.length && !vm.loading">
+
+            <td class="empty-row"
+                [attr.colspan]="
+                  9 + vm.activeColumns.length +
+                  (vm.selectedGroup === 'Kapı' ? 0 : 1)
+                ">
+
+              Hesaplanan ürün bulunamadı.
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- LOADER -->
+
+    <div class="table-loader"
+         *ngIf="vm.loading">
+
+      <div class="spinner-border text-primary"></div>
+
+      <span>Maliyetler hesaplanıyor...</span>
+
+    </div>
+
+  </div>
+
+</section>

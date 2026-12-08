@@ -1,0 +1,42 @@
+<div class="cost-page">
+
+  <!-- TOOLBAR -->
+
+  <app-cost-toolbar>
+  </app-cost-toolbar>
+
+  <!-- PARAMETER FORM -->
+
+  <app-cost-parameter-form>
+  </app-cost-parameter-form>
+
+  <!-- PRODUCT TABLE -->
+
+  <app-cost-result-table>
+  </app-cost-result-table>
+
+  <!-- COST ANALYSIS -->
+
+  <app-cost-analysis></app-cost-analysis>
+
+  <!-- SÜSPANSİYON / FREN MODEL MODALI -->
+
+   <app-included-type-modal></app-included-type-modal>
+
+  <!-- ÜRÜN AĞACI MODALI -->
+
+  <app-cost-bom-modal
+
+    *ngIf="vm.bomVisible"
+
+    [items]="vm.activeBomItems"
+
+    [title]="vm.activeBomTitle"
+
+    [total]="vm.bomModalTotal"
+
+    (closed)="vm.closeBom()">
+
+  </app-cost-bom-modal>
+
+</div>

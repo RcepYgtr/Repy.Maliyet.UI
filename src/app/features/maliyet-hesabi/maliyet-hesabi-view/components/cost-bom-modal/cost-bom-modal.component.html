@@ -1,0 +1,96 @@
+<div class="modal-mask" (click)="closeModal()">
+
+  <div class="bom-dialog bom-tree-dialog"
+       (click)="$event.stopPropagation()">
+
+    <div class="modal-top">
+
+      <div>
+
+        <h2>Ürün Ağacı / Malzeme Detayları</h2>
+
+        <p>{{ title }}</p>
+
+      </div>
+
+      <button type="button"
+              class="btn-close"
+              (click)="closeModal()"
+              style="font-size: 23px;">
+      </button>
+
+    </div>
+
+    <div class="bom-tree-actions">
+
+      <button type="button"
+              class="btn btn-sm btn-outline-secondary"
+              (click)="expandAllBom()">
+
+        Tümünü Aç
+
+      </button>
+
+      <button type="button"
+              class="btn btn-sm btn-outline-secondary"
+              (click)="collapseAllBom()">
+
+        Tümünü Kapat
+
+      </button>
+
+    </div>
+
+    <div class="bom-grid-container">
+
+      <ag-grid-angular
+
+        style="height: 100%; width: 100%;"
+
+        class="ag-theme-quartz"
+
+        [rowData]="rowData"
+
+        [columnDefs]="columnDefs"
+
+        [defaultColDef]="defaultColDef"
+
+        [rowSelection]="rowSelection"
+
+        [rowHeight]="22"
+
+        [headerHeight]="35"
+
+        (rowDoubleClicked)="onRowDoubleClick($event)"
+
+        [rowClassRules]="rowClassRules"
+
+        [getRowId]="getRowId">
+
+      </ag-grid-angular>
+
+    </div>
+
+    <div class="modal-bottom">
+
+      <span>
+
+        Malzeme Toplamı:
+
+        <strong>{{ money(total) }}</strong>
+
+      </span>
+
+      <button type="button"
+              class="btn btn-primary btn-sm"
+              (click)="closeModal()">
+
+        Kapat
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

@@ -7,7 +7,7 @@ import {
   GiderDagitimiService
 } from '../../../../libs/core/api/gider-dagitimi.service';
 import { AuthService } from '../../../../libs/core/auth/auth.service';
-
+import * as XLSX from 'xlsx';
 type AylikMaliyetBolumu =
   | 'sirketCirosu'
   | 'ortalamaMaas'
@@ -132,7 +132,6 @@ export class AylikMaliyetVeSatisPlanlamaComponent implements OnInit {
   canViewRoles(
     roles: string[] | undefined
   ): boolean {
-console.log(roles);
     if (!roles || roles.length === 0) {
       return true;
     }
@@ -591,9 +590,53 @@ console.log(roles);
   // ======================================================
   // ACTIONS
   // ======================================================
+excelColumns = [
+  { key: 'kod', header: 'kod' },
+  { key: 'ad', header: 'ad' },
+  { key: 'birimSatisFiyati', header: 'birimSatisFiyati' },
+  { key: 'standartMaliyet', header: 'standartMaliyet' },
+];
+exportExcel(): void {
 
-  exportExcel(): void {
+  if (!this.getPlanVeKarlilik?.length) {
+    alert('Aktarılacak veri bulunamadı.');
+    return;
   }
+
+  const excelData = this.getPlanVeKarlilik.map((item: any) => {
+
+    const row: Record<string, any> = {};
+
+    this.excelColumns.forEach(column => {
+      row[column.header] = item[column.key] ?? '';
+    });
+
+    return row;
+
+  });
+
+  const worksheet = XLSX.utils.json_to_sheet(excelData);
+
+  worksheet['!cols'] = this.excelColumns.map(column => ({
+    wch: Math.max(18, column.header.length + 5)
+  }));
+
+  const workbook = XLSX.utils.book_new();
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    worksheet,
+    'Aylık Maliyet Planı'
+  );
+
+  const date = new Date().toISOString().slice(0, 10);
+
+  XLSX.writeFile(
+    workbook,
+    `Aylik_Maliyet_Raporu_${date}.xlsx`
+  );
+
+}
 
 
   exportPdf(): void {

@@ -18,6 +18,7 @@ import {
   AylikGiderTablosuComponent
 } from '../aylik-gider-tablosu/aylik-gider-tablosu.component';
 import { AuthService } from '../../../../../libs/core/auth/auth.service';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 
 // ======================================================
@@ -219,62 +220,62 @@ export class AylikPlanVeKarlilikTablosuComponent {
    * Burayı değiştirerek bütün ekranın
    * rol yetkisini yönetebiliriz.
    */
-private readonly goruntulemeRolleri:
-  Record<AylikMaliyetBolumu, string[]> = {
+  private readonly goruntulemeRolleri:
+    Record<AylikMaliyetBolumu, string[]> = {
 
-  sirketCirosu: [
-    'Admin',
-    'Muhasebe'
-  ],
+      sirketCirosu: [
+        'Admin',
+        'Muhasebe'
+      ],
 
-  ortalamaMaas: [
-    'Admin',
-    'Muhasebe'
-  ],
+      ortalamaMaas: [
+        'Admin',
+        'Muhasebe'
+      ],
 
-  satis: [
-    'Admin',
-    'Muhasebe',
-    'Satış/Pazarlama'
-  ],
+      satis: [
+        'Admin',
+        'Muhasebe',
+        'Satış/Pazarlama'
+      ],
 
-  giderler: [
-    'Admin',
-    'Muhasebe'
-  ],
+      giderler: [
+        'Admin',
+        'Muhasebe'
+      ],
 
-  planlananMaliyet: [
-    'Admin',
-    'Muhasebe'
-  ],
+      planlananMaliyet: [
+        'Admin',
+        'Muhasebe'
+      ],
 
-  gerceklesenMaliyet: [
-    'Admin',
-    'Muhasebe'
-  ],
+      gerceklesenMaliyet: [
+        'Admin',
+        'Muhasebe'
+      ],
 
-  katki: [
-    'Admin',
-    'Muhasebe',
-    'Satış/Pazarlama'
-  ],
+      katki: [
+        'Admin',
+        'Muhasebe',
+        'Satış/Pazarlama'
+      ],
 
-  basabas: [
-    'Admin',
-    'Muhasebe',
-    'Satış/Pazarlama'
-  ],
+      basabas: [
+        'Admin',
+        'Muhasebe',
+        'Satış/Pazarlama'
+      ],
 
-  aylikSonuc: [
-    'Admin',
-    'Muhasebe'
-  ],
+      aylikSonuc: [
+        'Admin',
+        'Muhasebe'
+      ],
 
-  giderDagitimi: [
-    'Admin',
-    'Muhasebe'
-  ]
-};
+      giderDagitimi: [
+        'Admin',
+        'Muhasebe'
+      ]
+    };
 
   // ====================================================
   // INPUT / OUTPUT
@@ -317,8 +318,7 @@ private readonly goruntulemeRolleri:
     calisanSayisi: number;
     alan: number;
 
-  } | null =
-    null;
+  } | null = null;
 
 
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
@@ -339,9 +339,54 @@ private readonly goruntulemeRolleri:
   // ====================================================
 
   giderler: any = null;
+  parameterForm: any
 
+  constructor(private giderDagitimService: GiderDagitimiService, private authService: AuthService, private fb: FormBuilder) {
+    this.parameterForm = this.fb.group({
 
-  constructor(private giderDagitimService: GiderDagitimiService, private authService: AuthService,) { }
+      group: ['Kabin', Validators.required],
+
+      // Model ve tipler
+      kabinTypeId: [1],
+      suspensionTypeId: [1],
+      makineSasesiTypeId: [1],
+      agirlikSasesiTypeId: [1],
+      askiTipi: ['2/1'],
+      motorTypeId: [1],
+      frenTypeId: [1],
+      hidrolikTamponTypeId: [1],
+      poliuretanTamponTypeTypeId: [1],
+      kasnakTypeId: [1],
+      tekerlekliPatenTypeId: [1],
+
+      // Teknik parametreler
+      capacity: [800, Validators.required],
+      width: [1340, Validators.required],
+      depth: [1520, Validators.required],
+      height: [2380, Validators.required],
+      rayArasi: [1100, Validators.required],
+
+      doorWidth: [900],
+      doorHeight: [2100],
+
+      kasnakCap: [320],
+      kasnakKonumu: ['Üst'],
+      makineDairesiVarMi: ['Evet'],
+
+      kuyuGenisligi: [2000],
+      kuyuDerinligi: [1800],
+
+      // Kapı ve buton parametreleri
+      floorCount: [2],
+      panelSayisi: ['2 Panel'],
+      yon: ['Teleskobik'],
+      kaplama: ['Satine Paslanmaz'],
+      kapiTipi: ['en81-20'],
+      fotoselVarmi: ['YOK'],
+      machineCostPerHour: [2000]
+
+    });
+  }
 
   canView(allowedRoles: string[]): boolean {
     return allowedRoles.some(
@@ -948,5 +993,327 @@ private readonly goruntulemeRolleri:
   yenile() {
 
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* ==============================================
+     PARAMETRİK MALİYET MODALI
+  ============================================== */
+
+  parameterModalVisible = false;
+
+  selectedParameterProduct: AylikPlanVeKarlilikItem | null = null;
+
+  // Örnek seçenekler.
+  // Gerçek model ve ID bilgileri API'den getirilmeli.
+  readonly parameterModels = [
+    { id: 1, name: 'Beluga Model' },
+    { id: 2, name: 'Satine Paslanmaz Model' },
+    { id: 3, name: 'Lagos Model' },
+    { id: 4, name: 'Orfoz Model' },
+    { id: 5, name: 'Javo Model' },
+    { id: 6, name: 'Litrinos Model' },
+  ];
+  readonly suspensionTypes = [
+    { id: 1, name: 'Direk Askı' },
+    { id: 2, name: 'P Plakalı' },
+    { id: 3, name: 'Çapraz' },
+    { id: 4, name: 'Ray Ekseninde' },
+  ];
+  readonly agirlikSasesiTypes = [
+    { id: 1, name: '1/1 Tek Sıra' },
+    { id: 2, name: '1/1 Çift Sıra' },
+    { id: 3, name: '2/1 Tek Sıra' },
+    { id: 4, name: '2/1 Çift Sıra' },
+    { id: 5, name: '2/1 Duble Tek Sıra' },
+    { id: 6, name: '2/1 Duble Çift Sıra' },
+  ];
+  readonly makineSasesiTypes = [
+    { id: 1, name: "Ray'a Bağlı" },
+    { id: 2, name: 'Duvardan Şase' },
+    { id: 4, name: 'Ağırlık Arkada Duvardan Şase' },
+  ];
+  readonly regulatorTypes = [
+    { id: 1, name: "Y-OSG10 (1 m/sn)" },
+  ];
+  readonly motorTypes = [
+    { id: 1, name: "Standart" },
+  ];
+  readonly frenTypes = [
+    { id: 1, name: "Standart" },
+  ];
+  readonly hidrolikTamponTypes = [
+    { id: 1, name: "Standart" },
+  ];
+  readonly poliuretanTamponTypes = [
+    { id: 1, name: "Standart" },
+  ];
+  readonly tekerlekliPatenTypes = [
+    { id: 1, name: "Standart" },
+  ];
+  readonly kasnakTypes = [
+    { id: 1, name: "Standart" },
+  ];
+  readonly parameterGroups = [
+    'Kabin',
+    'Kapı',
+    'Buton',
+    'Süspansiyon',
+    'Kasnak',
+    'Motor',
+    'Regülatör',
+    'Makine Şasesi',
+    'Ağırlık Şasesi',
+    'Fren'
+  ];
+
+  private createParameterForm(): FormGroup {
+    return this.fb.group({
+
+      group: ['Kabin', Validators.required],
+
+      kabinTypeId: [1],
+      suspensionTypeId: [1],
+      makineSasesiTypeId: [1],
+      agirlikSasesiTypeId: [1],
+      askiTipi: ['2/1'],
+      motorTypeId: [1],
+      frenTypeId: [1],
+      hidrolikTamponTypeId: [1],
+      poliuretanTamponTypeTypeId: [1],
+      kasnakTypeId: [1],
+      tekerlekliPatenTypeId: [1],
+
+      capacity: [800, [Validators.required, Validators.min(1)]],
+      width: [1340, [Validators.required, Validators.min(1)]],
+      depth: [1520, [Validators.required, Validators.min(1)]],
+      height: [2380, [Validators.required, Validators.min(1)]],
+      rayArasi: [1100, [Validators.required, Validators.min(1)]],
+
+      doorWidth: [900],
+      doorHeight: [2100],
+
+      kasnakCap: [320],
+      kasnakKonumu: ['Üst'],
+      makineDairesiVarMi: ['Evet'],
+
+      kuyuGenisligi: [2000],
+      kuyuDerinligi: [1800],
+
+      floorCount: [2],
+      panelSayisi: ['2 Panel'],
+      yon: ['Teleskobik'],
+      kaplama: ['Satine Paslanmaz'],
+      kapiTipi: ['en81-20'],
+      fotoselVarmi: ['YOK'],
+      machineCostPerHour: [2000]
+
+    });
+  }
+
+  // Modali aç
+  openParameterModal(item?: AylikPlanVeKarlilikItem): void {
+
+    this.selectedParameterProduct = item ?? null;
+
+    this.parameterForm.reset({
+      group: item?.urunGrubuAdi || 'Kabin',
+
+      kabinTypeId: item?.urunGrubuAdi === 'Kabin'
+        ? (item.urunType || 1)
+        : 1,
+
+      suspensionTypeId: 1,
+      makineSasesiTypeId: 1,
+      agirlikSasesiTypeId: 1,
+      askiTipi: '2/1',
+      motorTypeId: 1,
+      frenTypeId: 1,
+      hidrolikTamponTypeId: 1,
+      poliuretanTamponTypeTypeId: 1,
+      kasnakTypeId: 1,
+      tekerlekliPatenTypeId: 1,
+
+      capacity: 800,
+      width: 1340,
+      depth: 1520,
+      height: 2380,
+      rayArasi: 1100,
+
+      doorWidth: 900,
+      doorHeight: 2100,
+
+      kasnakCap: 320,
+      kasnakKonumu: 'Üst',
+      makineDairesiVarMi: 'Evet',
+
+      kuyuGenisligi: 2000,
+      kuyuDerinligi: 1800,
+
+      floorCount: 2,
+      panelSayisi: '2 Panel',
+      yon: 'Teleskobik',
+      kaplama: 'Satine Paslanmaz',
+      kapiTipi: 'en81-20',
+      fotoselVarmi: 'YOK',
+      machineCostPerHour: 2000
+    });
+
+    this.parameterModalVisible = true;
+  }
+
+  // Modalı kapat
+  closeParameterModal(): void {
+    this.parameterModalVisible = false;
+  }
+
+  // Seçili ürün grubu
+  get parameterGroup(): string {
+    return this.parameterForm.get('group')?.value || 'Kabin';
+  }
+
+  // API isteği için veri hazırla
+  buildParameterPayload(): Record<string, unknown> {
+
+    const v = this.parameterForm.getRawValue();
+
+    const common = {
+      Capacity: Number(v.capacity),
+      Width: Number(v.width),
+      Depth: Number(v.depth),
+      Height: Number(v.height),
+      RayArasi: Number(v.rayArasi),
+
+      DoorWidth: Number(v.doorWidth),
+      DoorHeight: Number(v.doorHeight),
+
+      KasnakCap: Number(v.kasnakCap),
+      KasnakKonumu: v.kasnakKonumu,
+      MakineDairesiVarMi: v.makineDairesiVarMi,
+
+      KuyuGenisligi: Number(v.kuyuGenisligi),
+      KuyuDerinligi: Number(v.kuyuDerinligi)
+    };
+
+    switch (v.group) {
+
+      case 'Kabin':
+        return {
+          KabinTypeId: Number(v.kabinTypeId),
+          ...common
+        };
+
+      case 'Kapı':
+        return {
+          DoorCategory: 1,
+          ...common,
+          PanelSayisi: v.panelSayisi,
+          Yon: v.yon,
+          Kaplama: v.kaplama,
+          KapiTipi: v.kapiTipi,
+          FotoselVarmi: v.fotoselVarmi,
+          MachineCostPerHour: Number(v.machineCostPerHour)
+        };
+
+      case 'Buton':
+        return {
+          ButonTypeId: 1,
+          FloorCount: Number(v.floorCount),
+          ...common
+        };
+
+      case 'Süspansiyon':
+        return {
+          SuspensionTypeId: Number(v.suspensionTypeId),
+          AskiTipi: v.askiTipi,
+          ...common
+        };
+      case 'Makine Şasesi':
+        return {
+          MakineSasesiTypeId: Number(v.makineSasesiTypeId),
+          AskiTipi: v.askiTipi,
+          ...common
+        };
+      case 'Agırlık Şasesi':
+        return {
+          AgirlikSasesiTypeId: Number(v.agirlikSasesiTypeId),
+          AskiTipi: v.askiTipi,
+          ...common
+        };
+
+      case 'Motor':
+        return {
+          MotorTypeId: Number(v.motorTypeId),
+          ...common
+        };
+      case 'Fren':
+        return {
+          FrenTypeId: Number(v.frenTypeId),
+          ...common
+        };
+      case 'Hidrolik Tampon':
+        return {
+          HidrolikTamponTypeId: Number(v.hidrolikTamponTypeId),
+          ...common
+        };
+      case 'Poliüretan Tampon':
+        return {
+          PoliuretanTamponTypeId: Number(v.poliuretanTamponTypeId),
+          ...common
+        };
+      case 'Tekerlekli Paten':
+        return {
+          TekerlekliPatenTypeId: Number(v.tekerlekliPatenTypeId),
+          ...common
+        };
+      case 'Kasnak':
+        return {
+          KasnakTypeId: Number(v.kasnakTypeId),
+          ...common
+        };
+
+
+
+      default:
+        return common;
+    }
+  }
+
+  // Modalın hesapla butonu
+  submitParameterCalculation(): void {
+
+    if (this.parameterForm.invalid) {
+      this.parameterForm.markAllAsTouched();
+      return;
+    }
+
+    const payload = this.buildParameterPayload();
+
+    console.log('Parametrik maliyet isteği:', payload);
+
+    // Gerçek API çağrısı burada bağlanacak.
+  }
+
+
 
 }

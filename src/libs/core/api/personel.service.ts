@@ -9,6 +9,20 @@ export interface PersonelQuery {
   search?: string;
   projeType?: number;
 }
+export interface PersonelSalaryUpdateDto {
+  id: number;
+  totalMonthlyCost: number;
+}
+
+export interface UpdatePersonelSalariesRequest {
+  personels: PersonelSalaryUpdateDto[];
+}
+
+export interface UpdatePersonelSalariesResponse {
+  success: boolean;
+  message: string;
+  updatedCount: number;
+}
 @Injectable({
   providedIn: 'root'
 })
@@ -141,4 +155,17 @@ export class PersonelService {
     );
   }
 
+
+  
+
+async updateSalaries(dto: UpdatePersonelSalariesRequest): Promise<any> {
+  return await firstValueFrom(
+    this.apiService.put({
+      controller: 'Personels',
+      action: 'update-salaries'
+    }, dto)
+  );
+}
+
+  
 }

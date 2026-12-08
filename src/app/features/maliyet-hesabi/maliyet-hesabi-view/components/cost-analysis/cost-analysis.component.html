@@ -1,0 +1,456 @@
+<!-- =========================================
+
+       SEÇİLİ SATIR MALİYET ANALİZİ
+
+  ========================================== -->
+
+  <section class="surface analysis-surface" *ngIf="selectedRow as r">
+
+    <div class="section-header analysis-heading">
+
+      <div class="analysis-title">
+
+        <span class="section-icon info-icon">
+
+          <i class="bi bi-info-circle-fill"></i>
+
+        </span>
+
+        <div>
+
+          <div class="title-line">
+
+            <h2>
+
+              Seçili Satır Detaylı Maliyet Analizi
+
+            </h2>
+
+            <span class="selection-pill">
+
+              {{ r.code }} - {{ r.modelTip }}
+
+            </span>
+
+          </div>
+
+          <p>
+
+            Seçili ürünün maliyet detayları ve analizleri
+
+            aşağıda gösterilmektedir.
+
+          </p>
+
+        </div>
+
+      </div>
+
+      <button class="btn btn-light app-button" type="button" (click)="openBom(r)">
+
+        <i class="bi bi-eye"></i>
+
+        Ürün Detayını Gör
+
+      </button>
+
+    </div>
+
+    <!-- KPI KARTLARI -->
+
+    <div *ngIf="r.warnings.length" class="alert alert-warning m-3" role="alert">
+
+      <div *ngFor="let warning of r.warnings">{{ warning }}</div>
+
+    </div>
+
+    <div class="summary-cards">
+
+      <!-- MALZEME -->
+
+      <div class="metric">
+
+        <span class="metric-icon blue">
+
+          <i class="bi bi-layers"></i>
+
+        </span>
+
+        <div>
+
+          <span>Malzeme Maliyeti</span>
+
+          <div class="metric-values">
+
+            <strong>{{ money(r.material) }}</strong>
+
+            <b>
+
+              %{{ pct(r.material, r.total) }}
+
+            </b>
+
+          </div>
+
+          <small>Toplam maliyet içinde</small>
+
+        </div>
+
+      </div>
+
+      <!-- İŞÇİLİK MALİYETİ -->
+      <div class="metric">
+
+        <span class="metric-icon orange">
+          <i class="bi bi-person-workspace"></i>
+        </span>
+
+        <div>
+          <span>İşçilik Maliyeti</span>
+
+          <div class="metric-values">
+
+            <strong>
+              {{ money(r.labor) }}
+            </strong>
+
+            <b>
+              %{{ pct(r.labor, r.total) }}
+            </b>
+
+          </div>
+
+          <small>Toplam maliyet içinde</small>
+        </div>
+
+      </div>
+
+
+
+      <!-- TOPLAM -->
+
+      <div class="metric">
+
+        <span class="metric-icon purple">
+
+          <i class="bi bi-calculator"></i>
+
+        </span>
+
+        <div>
+
+          <span>Toplam Maliyet</span>
+
+          <div class="metric-values">
+
+            <strong>{{ money(r.total) }}</strong>
+
+            <b>%100</b>
+
+          </div>
+
+          <small>Tüm maliyet kalemleri</small>
+
+        </div>
+
+      </div>
+
+      <!-- SATIŞ FİYATI -->
+
+      <div class="metric">
+
+        <span class="metric-icon green">
+
+          <i class="bi bi-tag"></i>
+
+        </span>
+
+        <div>
+
+          <span>Önerilen Satış Fiyatı</span>
+
+          <div class="metric-values">
+
+            <strong>{{ money(r.price) }}</strong>
+
+            <b class="green-text">
+
+              %{{ pct(saleProfit, r.total) }}
+
+            </b>
+
+          </div>
+
+          <small>Maliyet üzerine kâr ekleme oranı</small>
+
+        </div>
+
+      </div>
+
+      <!-- KÂR -->
+
+      <div class="metric">
+
+        <span class="metric-icon green">
+
+          <i class="bi bi-bar-chart-line"></i>
+
+        </span>
+
+        <div>
+
+          <span>Beklenen Kâr</span>
+
+          <div class="metric-values">
+
+            <strong class="green-text">
+
+              {{ money(saleProfit) }}
+
+            </strong>
+
+            <b class="green-text">
+
+              %{{ pct(saleProfit, r.total) }}
+
+            </b>
+
+          </div>
+
+          <small>Toplam maliyete göre</small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- DETAYLI ANALİZ PANELLERİ -->
+
+    <div class="analysis-panels">
+
+      <!-- MALİYET DAĞILIMI -->
+
+      <div class="analysis-panel donut-panel">
+
+        <h3>Maliyet Dağılımı</h3>
+
+        <div class="donut-layout">
+
+          <div class="donut" [style.background]="donutStyle">
+
+            <div class="donut-hole">
+
+              <strong>{{ money(r.total) }}</strong>
+
+              <span>Toplam Maliyet</span>
+
+            </div>
+
+          </div>
+
+          <div class="legend">
+
+            <div>
+
+              <span>
+
+                <i class="dot material"></i>
+
+                Malzeme Maliyeti
+
+              </span>
+
+              <strong>{{ money(r.material) }}</strong>
+
+              <b>%{{ pct(r.material, r.total) }}</b>
+
+            </div>
+
+            <div>
+
+              <span>
+
+                <i class="dot labor"></i>
+
+                İşçilik Maliyeti
+
+              </span>
+
+              <strong>{{ money(r.labor) }}</strong>
+
+              <b>%{{ pct(r.labor, r.total) }}</b>
+
+            </div>
+
+            <div>
+
+              <span>
+
+                <i class="dot overhead"></i>
+
+                Genel Gider
+
+              </span>
+
+              <strong>{{ money(r.overhead) }}</strong>
+
+              <b>%{{ pct(r.overhead, r.total) }}</b>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- MALİYET ORANLARI -->
+
+      <div class="analysis-panel ratio-panel">
+
+        <h3>
+
+          Maliyet Oranları
+
+          <small>(Toplam Maliyet İçinde)</small>
+
+        </h3>
+
+        <div class="ratio-content">
+
+          <div class="ratio-bar">
+
+            <span class="ratio-material" [style.width.%]="fraction(r.material, r.total)">
+
+              %{{ pct(r.material, r.total) }}
+
+            </span>
+
+            <span class="ratio-labor" [style.width.%]="fraction(r.labor, r.total)">
+
+              %{{ pct(r.labor, r.total) }}
+
+            </span>
+
+            <span class="ratio-overhead" [style.width.%]="fraction(r.overhead, r.total)">
+
+              %{{ pct(r.overhead, r.total) }}
+
+            </span>
+
+          </div>
+
+          <div class="ratio-legend">
+
+            <span>
+
+              <i class="dot material"></i>
+
+              Malzeme Maliyeti
+
+            </span>
+
+            <span>
+
+              <i class="dot labor"></i>
+
+              İşçilik Maliyeti
+
+            </span>
+
+            <span>
+
+              <i class="dot overhead"></i>
+
+              Genel Gider
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- DEĞERLENDİRME -->
+
+      <div class="analysis-panel recommendation-panel">
+
+        <h3>
+
+          <i class="bi bi-patch-check-fill"></i>
+
+          Değerlendirme ve Öneriler
+
+        </h3>
+
+        <div class="recommendation orange-note">
+
+          <i class="bi bi-fire"></i>
+
+          <span>
+
+            En yüksek maliyet kalemi
+
+            <strong>{{ highestPart?.name }}</strong>
+
+            (%{{ pct(highestPart?.value || 0, r.total) }}).
+
+            Tedarikçi fiyatları incelenebilir.
+
+          </span>
+
+        </div>
+
+        <div class="recommendation">
+
+          <i class="bi bi-check-circle-fill green-text"></i>
+
+          <span>
+
+            Önerilen satış fiyatı maliyet üzerine
+
+            %30 ilave edilerek oluşturuldu.
+
+          </span>
+
+        </div>
+
+        <div class="recommendation">
+
+          <i class="bi bi-shield-check blue-text"></i>
+
+          <span>
+
+            Benzer ürünlerin maliyetleriyle karşılaştırmalı
+
+            inceleme yapılabilir.
+
+          </span>
+
+        </div>
+
+        <div class="recommendation">
+
+          <i class="bi bi-lightbulb purple-text"></i>
+
+          <span>
+
+            Maliyetin %{{ pct(r.material, r.total) }}
+
+            kadarı malzemeden oluşuyor.
+
+            Alternatif malzeme seçenekleri değerlendirilebilir.
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+

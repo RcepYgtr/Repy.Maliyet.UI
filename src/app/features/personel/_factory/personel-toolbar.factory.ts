@@ -74,6 +74,14 @@ export class PersonelToolbarFactory {
           label: 'Sil',
           action: () => ctx.headerActions?.delete?.()
         },
+        {
+          type: 'button',
+          key: 'guncelle',
+          icon: 'edit.svg',
+          title: 'toplu güncelle',
+          label: 'Toplu Güncelle',
+          action: () => ctx.headerActions?.topluGuncelle?.()
+        },
         
        
         {

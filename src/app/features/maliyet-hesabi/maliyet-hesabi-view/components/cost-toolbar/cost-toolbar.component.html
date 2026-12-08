@@ -1,0 +1,55 @@
+<header class="page-head">
+
+  <div class="headline">
+
+    <div class="head-icon">
+      <i class="bi bi-box-seam"></i>
+    </div>
+
+    <div>
+
+      <h2>Ürün Grubuna Göre Maliyet Hesaplama</h2>
+
+      <p>Ürün maliyetlerini hesaplayın ve analiz edin.</p>
+
+    </div>
+
+  </div>
+
+  <div class="head-actions">
+
+    <button type="button"
+            class="btn btn-light app-button"
+            (click)="vm.printReport()">
+
+      <i class="bi bi-printer"></i>
+
+      Rapor Oluştur
+
+    </button>
+
+    <button type="button"
+            class="btn btn-light app-button"
+            [disabled]="!vm.rows.length"
+            (click)="vm.exportCsv()">
+
+      <i class="bi bi-file-earmark-excel excel-icon"></i>
+
+      Excel'e Aktar
+
+    </button>
+
+    <!-- <button type="button"
+            class="btn btn-primary app-button"
+            [disabled]="vm.loading"
+            (click)="vm.calculate()">
+
+      <i class="bi bi-arrow-clockwise"></i>
+
+      Maliyetleri Güncelle
+
+    </button> -->
+
+  </div>
+
+</header>

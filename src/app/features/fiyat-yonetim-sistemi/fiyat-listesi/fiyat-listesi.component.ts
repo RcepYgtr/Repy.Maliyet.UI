@@ -11,146 +11,74 @@ export type TermUnit = | 'Day' | 'Month';
 export interface TermPrice {
 
   id: number;
-
-  /**
-   * Peşin satırı mı?
-   */
-  isCash: boolean;
-
-  /**
-   * Kullanıcının belirlediği vade değeri.
-   *
-   * Örnek:
-   * 30 Gün  => 30
-   * 45 Gün  => 45
-   * 2 Ay    => 2
-   * 18 Ay   => 18
-   */
-  termValue: number;
-
-  /**
-   * Gün veya Ay
-   */
+  isCash: boolean; // Peşin satırı mı?
+  termValue: number;//Kullanıcının belirlediği vade değeri.
   termUnit: TermUnit;
-
-  /**
-   * Peşin fiyat üzerine uygulanacak artış oranı.
-   */
-  rate: number;
-
-  /**
-   * Hesaplanmış satış fiyatı.
-   */
-  price: number;
+  rate: number;// Peşin fiyat üzerine uygulanacak artış oranı.
+  price: number; //Hesaplanmış satış fiyatı.
 }
 
 export interface PriceProduct {
 
   id: number;
-
   stockCode: string;
-
   name: string;
-
   description: string;
-
   type: string;
-
   category: string;
-
   standardCost: number;
 
 
   /* ========================================================
      İÇ SATIŞ
   ======================================================== */
-
   cashPrice: number;
-
-  /**
-   * Ana tabloda göstermek istediğin
-   * standart fiyat kolonları.
-   *
-   * İleride bunları da tamamen
-   * product.terms üzerinden türetebiliriz.
-   */
   price3Month: number;
-
   price6Month: number;
-
   price12Month: number;
-
   domesticDiscount: number;
 
 
   /* ========================================================
      DIŞ TİCARET
   ======================================================== */
-
   exportUsdPrice: number;
-
   exportEurPrice: number;
-
   exportTryPrice: number;
-
   exportDiscount: number;
 
 
   /* ========================================================
      LIFTGROSS
   ======================================================== */
-
   liftGrossOnlinePrice: number;
-
   liftGrossMarketPrice: number;
-
   liftGrossOnlineDiscount: number;
-
   liftGrossMarketDiscount: number;
 
 
   /* ========================================================
      MARJ
   ======================================================== */
-
   targetMargin: number;
 
 
   /* ========================================================
      UPDATE
   ======================================================== */
-
   updatedDate: string;
-
   updatedTime: string;
-
   updatedBy: string;
-
   status: ProductStatus;
 
 
   /* ========================================================
      VADELER
   ======================================================== */
-
-  terms: TermPrice[];
-
-
-  /**
-  * Maliyetin son değiştiği tarih.
-  * API'den ISO tarih gelmesini öneririm.
-  */
-  costUpdatedAt?: string;
-
-  /**
-   * Satış fiyatlarının en son kaydedildiği tarih.
-   */
-  priceUpdatedAt?: string;
-
-  /**
-   * Manuel taslak varsa.
-   */
-  hasDraftChanges?: boolean;
+  terms: TermPrice[]; //Vadeler
+  costUpdatedAt?: string; //Maliyetin son değiştiği tarih.
+  priceUpdatedAt?: string; // Satış fiyatlarının en son kaydedildiği tarih.
+  hasDraftChanges?: boolean; //Manuel taslak varsa.
 
 }
 
@@ -447,7 +375,7 @@ export class FiyatListesiComponent {
   */
 
   get productTypes(): string[] {
-
+ 
     return [...new Set(this.products.map(x => x.type))];
 
   }
@@ -2950,9 +2878,7 @@ export class FiyatListesiComponent {
 
 
   priceFreshnessDayLimit = 30;
-  getPriceFreshness(
-    product: PriceProduct
-  ): any {
+  getPriceFreshness(    product: PriceProduct  ): any {
 
     if (product.hasDraftChanges) {
       return 'draft';
@@ -2992,9 +2918,7 @@ export class FiyatListesiComponent {
     return 'current';
   }
 
-  getPriceFreshnessLabel(
-    product: PriceProduct
-  ): string {
+  getPriceFreshnessLabel(    product: PriceProduct  ): string {
 
     switch (
     this.getPriceFreshness(product)
@@ -3016,9 +2940,7 @@ export class FiyatListesiComponent {
         return '-';
     }
   }
-  getPriceFreshnessDescription(
-    product: PriceProduct
-  ): string {
+  getPriceFreshnessDescription(    product: PriceProduct  ): string {
 
     switch (
     this.getPriceFreshness(product)

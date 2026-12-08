@@ -42,6 +42,7 @@ export interface PersonelToolbarState {
         print?: () => void;
         showChart?: () => void;
         createImalatFormu?: () => void;
+        topluGuncelle?: () => void;
     };
 
 

@@ -73,7 +73,8 @@
 
             <div class="header-input-group" [class.role-restricted]="!canView(['Admin', 'Muhasebe'])">
 
-                <button type="button" class="header-btn success">
+                <button type="button" class="header-btn success" [disabled]="loading || !getPlanVeKarlilik.length"
+                    (click)="exportExcel()">
 
                     <i class="bi bi-file-earmark-excel"></i>
 
@@ -98,7 +99,8 @@
     margin-bottom:5px;
   ">
 
-        <div *ngFor="let card of cards" class="kpi-role-wrapper" [class.role-restricted]="!canView(['Admin', 'Satış/Pazarlama'])">
+        <div *ngFor="let card of cards" class="kpi-role-wrapper"
+            [class.role-restricted]="!canView(['Admin', 'Satış/Pazarlama'])">
 
             <app-header-kpi [card]="card">
             </app-header-kpi>

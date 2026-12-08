@@ -1,0 +1,644 @@
+:host {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    font-family: Inter, 'Segoe UI', Arial, sans-serif;
+    color: #102555;
+    font-size: 11px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* ========================================
+   SURFACE
+======================================== */
+
+.surface {
+    background: white;
+    border: 1px solid #e6eef8;
+    box-shadow: 0 2px 12px #17386509;
+    border-radius: 9px;
+}
+
+.analysis-surface {
+    padding: 8px 7px 9px;
+}
+
+/* ========================================
+   SECTION HEADER
+======================================== */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 0 4px 7px;
+}
+
+.analysis-heading {
+    margin-bottom: 4px;
+    padding-bottom: 3px;
+}
+
+.analysis-title,
+.title-line {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.analysis-heading h2 {
+    color: #122453;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.analysis-title {
+    gap: 8px;
+}
+
+.analysis-title > div {
+    min-width: 0;
+}
+
+.analysis-title p {
+    color: #8091b1;
+    margin-top: 3px;
+    font-size: 9px;
+}
+
+.section-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: #e0efff;
+    display: grid;
+    place-items: center;
+    color: #0979f8;
+    font-size: 15px;
+    flex: none;
+}
+
+.info-icon {
+    background: #e2f0ff;
+}
+
+.selection-pill {
+    background: #e5f2ff;
+    border-radius: 25px;
+    padding: 4px 9px;
+    color: #0668df;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ========================================
+   ÜRÜN DETAYINI GÖR BUTTON
+======================================== */
+
+.app-button {
+    border: 1px solid #e4ebf5 !important;
+    background: white !important;
+    box-shadow: 0 1px 5px #16264c08;
+    color: #0067df !important;
+    font-size: 10px;
+    font-weight: 600;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+    padding: 7px 11px;
+
+    white-space: nowrap;
+    border-radius: 5px;
+}
+
+.app-button i {
+    font-size: 13px;
+}
+
+/* ========================================
+   KPI SUMMARY CARDS
+======================================== */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 7px;
+}
+
+.metric {
+    min-height: 60px;
+    padding: 7px 7px;
+    border: 1px solid #e4edf8;
+    border-radius: 5px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+/* ========================================
+   METRIC ICONS
+======================================== */
+
+.metric-icon {
+    width: 31px;
+    height: 34px;
+    flex: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ecf6ff;
+    color: #0977fa;
+    font-size: 18px;
+    border-radius: 5px;
+}
+
+.metric-icon.orange {
+    background: #fff3eb;
+    color: #ff7126;
+}
+
+.metric-icon.purple {
+    background: #f4edff;
+    color: #8654f2;
+}
+
+.metric-icon.green {
+    background: #eafbf1;
+    color: #0aa16b;
+}
+
+/* ========================================
+   METRIC CONTENT
+======================================== */
+
+.metric > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.metric > div > span {
+    display: block;
+    color: #637ca6;
+    font-size: 8.5px;
+    margin-bottom: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.metric-values {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    justify-content: space-between;
+}
+
+.metric-values strong {
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    color: #142758;
+}
+
+.metric-values b {
+    font-size: 8px;
+    font-weight: 800;
+    color: #0d49a8;
+    white-space: nowrap;
+}
+
+.metric small {
+    display: block;
+    font-size: 8px;
+    color: #93a3bd;
+    white-space: nowrap;
+    margin-top: 2px;
+}
+
+.green-text,
+.metric-values strong.green-text,
+.metric-values b.green-text {
+    color: #029663;
+}
+
+/* ========================================
+   ANALYSIS PANELS
+======================================== */
+
+.analysis-panels {
+    display: grid;
+    grid-template-columns: 1.14fr .83fr 1fr;
+    gap: 7px;
+    align-items: stretch;
+}
+
+.analysis-panel {
+    border: 1px solid #e4edf8;
+    border-radius: 6px;
+    padding: 9px 10px;
+    min-width: 0;
+    min-height: 126px;
+}
+
+.analysis-panel h3 {
+    font-size: 10px;
+    font-weight: 800;
+    color: #1c3468;
+    margin: 0 0 10px;
+}
+
+.analysis-panel h3 small {
+    font-size: 8px;
+    color: #567299;
+}
+
+/* ========================================
+   DONUT CHART
+======================================== */
+
+.donut-layout {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    justify-content: space-around;
+}
+
+.donut {
+    width: 108px;
+    height: 108px;
+    flex: none;
+
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.donut-hole {
+    background: white;
+
+    width: 77px;
+    height: 77px;
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    gap: 4px;
+}
+
+.donut-hole strong {
+    font-size: 12px;
+    color: #11285a;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.donut-hole span {
+    font-size: 7.5px;
+    color: #6985a8;
+}
+
+/* ========================================
+   DONUT LEGEND
+======================================== */
+
+.legend {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.legend > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+
+    gap: 6px;
+    font-size: 8px;
+    color: #4e6993;
+}
+
+.legend > div > span {
+    white-space: nowrap;
+}
+
+.legend strong,
+.legend b {
+    font-size: 8px;
+    font-weight: 800;
+    color: #0b3f98;
+    white-space: nowrap;
+}
+
+.dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.dot.material {
+    background: #147aff;
+}
+
+.dot.labor {
+    background: #ff8735;
+}
+
+.dot.overhead {
+    background: #8953f4;
+}
+
+/* ========================================
+   COST RATIO PANEL
+======================================== */
+
+.ratio-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.ratio-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    gap: 16px;
+}
+
+.ratio-bar {
+    width: 100%;
+    display: flex;
+    height: 30px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #edf4fd;
+}
+
+.ratio-bar > span {
+    display: grid;
+    place-items: center;
+
+    color: white;
+    font-size: 9px;
+    font-weight: 750;
+
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.ratio-material {
+    background: #147aff;
+}
+
+.ratio-labor {
+    background: #ff8735;
+}
+
+.ratio-overhead {
+    background: #8953f4;
+}
+
+.ratio-legend {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+
+    white-space: nowrap;
+    font-size: 8px;
+    color: #5975a0;
+}
+
+/* ========================================
+   BREAKDOWN TABLE
+======================================== */
+
+.breakdown-panel {
+    padding: 8px;
+}
+
+.breakdown-panel h3 {
+    margin-bottom: 6px;
+}
+
+.breakdown-table {
+    font-size: 8px;
+    margin: 0;
+    border-color: #ebeff5;
+    line-height: 1.1;
+}
+
+.breakdown-table td,
+.breakdown-table th {
+    padding: 3px 4px;
+    color: #304a75;
+    border: 1px solid #e5eef7;
+}
+
+.breakdown-table thead th {
+    background: #eef5ff;
+    font-weight: 700;
+}
+
+.breakdown-table td:nth-child(n+2) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.breakdown-total td {
+    font-weight: 800;
+    background: #e7f2ff;
+    color: #133b82;
+}
+
+/* ========================================
+   RECOMMENDATION PANEL
+======================================== */
+
+.recommendation-panel {
+    padding: 8px;
+}
+
+.recommendation-panel h3 {
+    margin-bottom: 5px;
+}
+
+.recommendation-panel h3 i {
+    color: #1277f6;
+    margin-right: 5px;
+}
+
+.recommendation {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 3px;
+
+    border-bottom: 1px solid #edf0f5;
+    color: #506689;
+    font-size: 8px;
+    line-height: 1.35;
+}
+
+.recommendation:last-child {
+    border: 0;
+}
+
+.recommendation > i {
+    font-size: 13px;
+    flex: none;
+}
+
+.orange-note {
+    background: #fff5ea;
+    border-radius: 4px;
+}
+
+.orange-note i {
+    color: #ef7624;
+}
+
+.blue-text {
+    color: #0876ec;
+}
+
+.purple-text {
+    color: #864cf4;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1450px) {
+
+    .metric-values strong {
+        font-size: 12px;
+    }
+
+    .metric {
+        gap: 5px;
+    }
+
+    .metric-icon {
+        width: 27px;
+    }
+
+    .analysis-panel {
+        padding: 7px;
+    }
+
+    .legend {
+        gap: 8px;
+    }
+
+    .legend > div {
+        font-size: 7.5px;
+    }
+
+}
+
+@media (max-width: 1180px) {
+
+    .summary-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .analysis-panels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 780px) {
+
+    .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analysis-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        flex-wrap: wrap;
+    }
+
+    .analysis-title {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .section-header {
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 440px) {
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .title-line {
+        flex-wrap: wrap;
+    }
+
+    .app-button {
+        font-size: 9px;
+    }
+
+}
+
+/* ========================================
+   PRINT
+======================================== */
+
+@media print {
+
+    .surface {
+        break-inside: avoid;
+    }
+
+    .analysis-panels {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}

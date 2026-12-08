@@ -39,7 +39,8 @@
                 </div>
 
 
-                <button type="button" class="toolbar-btn variable-cost-btn" (click)="openDegiskenGiderModal()" [class.role-restricted]="!canView(['Admin', 'Muhasebe'])">
+                <button type="button" class="toolbar-btn variable-cost-btn" (click)="openDegiskenGiderModal()"
+                    [class.role-restricted]="!canView(['Admin', 'Muhasebe'])">
 
                     <i class="bi bi-arrow-left-right"></i>
 
@@ -71,6 +72,13 @@
                 <button type="button" class="toolbar-icon-btn">
 
                     <i class="bi bi-three-dots-vertical"></i>
+
+                </button>
+
+                <button type="button" class="toolbar-btn" (click)="openParameterModal()">
+
+                    <i class="bi bi-sliders2"></i>
+                    Parametrik Maliyet Hesapla
 
                 </button>
 
@@ -186,7 +194,7 @@
 
             <tbody>
 
-                <ng-container *ngFor="let item of items;let i = index                    ">
+                <ng-container *ngFor="let item of items;let i = index ">
 
                     <!-- ========================================== -->
                     <!-- ANA ÜRÜN SATIRI -->
@@ -1883,3 +1891,586 @@
     </div>
 
 </app-base-card>
+
+
+
+<div *ngIf="parameterModalVisible" class="cost-modal-overlay" (click)="closeParameterModal()">
+    <div class="cost-modal" role="dialog" aria-modal="true" aria-labelledby="ortakMaliyetModalTitle"
+        (click)="$event.stopPropagation()">
+        <!-- HEADER -->
+        <div class="cost-modal-header">
+            <div class="cost-modal-title-wrap">
+                <div class="cost-modal-logo">
+                    <i class="bi bi-calculator-fill"></i>
+                </div>
+
+                <div class="cost-modal-title-group">
+                    <h2 id="ortakMaliyetModalTitle">Ortak Maliyet Hesaplama</h2>
+                    <p>Tüm ürün tipleri için detaylı parametrik maliyet hesabı</p>
+                </div>
+            </div>
+
+            <button type="button" class="cost-modal-close" (click)="closeParameterModal()" aria-label="Kapat">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <!-- BODY -->
+        <form class="cost-modal-form" [formGroup]="parameterForm" (ngSubmit)="submitParameterCalculation()">
+            <div class="cost-modal-body">
+                <!-- INFO -->
+                <div class="cost-info-box">
+                    <div class="cost-info-icon">
+                        <i class="bi bi-info-lg"></i>
+                    </div>
+
+                    <div class="cost-info-text">
+                        Bu form, Kabin, Kapı, Buton, Süspansiyon, Motor, Regülatör, Fren,
+                        Hidrolik Tampon, Poliüretan Tampon, Tekerlekli Paten, Ray Mastar,
+                        Kasnak ve diğer tüm ürün tipleri için kullanılabilir.
+                        <br />
+                        Seçilen ürün tipine göre model ve teknik parametreler değişir.
+                    </div>
+                </div>
+
+                <!-- 1. ÜRÜN TİPİ VE MODEL -->
+                <section class="cost-section-card">
+                    <div class="section-card-header">
+                        <div class="section-card-title">
+                            <div class="section-icon">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                            <h3>Ürün Tipi ve Model Seçimi</h3>
+                        </div>
+
+                        <div class="section-card-hint">
+                            Ürün tipi seçildiğinde ilgili model ve seçenekler listelenir.
+                        </div>
+                    </div>
+
+                    <div class="cost-grid two-col four-col-ozel">
+
+
+                        <div class="field-block">
+                            <label>Model (Kabin Tipi) <span>*</span></label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-layers"></i>
+                                </div>
+                                <select class="styled-control" formControlName="kabinTypeId">
+                                    <option *ngFor="let model of parameterModels" [ngValue]="model.id">
+                                        {{ model.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Süspansiyon Tipi</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-distribute-horizontal"></i>
+                                </div>
+                                <select class="styled-control" formControlName="suspensionTypeId">
+                                    <option *ngFor="let type of suspensionTypes" [ngValue]="type.id">
+                                        {{ type.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-block">
+                            <label>Makine Şasesi Tipi</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-distribute-horizontal"></i>
+                                </div>
+                                <select class="styled-control" formControlName="makineSasesiTypeId">
+                                    <option *ngFor="let type of makineSasesiTypes" [ngValue]="type.id">
+                                        {{ type.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-block">
+                            <label>Ağırlık Şasesi Tipi</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-distribute-horizontal"></i>
+                                </div>
+                                <select class="styled-control" formControlName="agirlikSasesiTypeId">
+                                    <option *ngFor="let type of agirlikSasesiTypes" [ngValue]="type.id">
+                                        {{ type.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Fren Tipi</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-distribute-horizontal"></i>
+                                </div>
+                                <select class="styled-control" formControlName="frenTypeId">
+                                    <option *ngFor="let type of frenTypes" [ngValue]="type.id">
+                                        {{ type.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Hidrolik Tampon Tipi</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-distribute-horizontal"></i>
+                                </div>
+                                <select class="styled-control" formControlName="hidrolikTamponTypeId">
+                                    <option *ngFor="let type of hidrolikTamponTypes" [ngValue]="type.id">
+                                        {{ type.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Poliüretan Tampon Tipi</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-distribute-horizontal"></i>
+                                </div>
+                                <select class="styled-control" formControlName="poliuretanTamponTypeId">
+                                    <option *ngFor="let type of poliuretanTamponTypes" [ngValue]="type.id">
+                                        {{ type.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-block">
+                            <label>Tekerlekli Paten Tipi</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-distribute-horizontal"></i>
+                                </div>
+                                <select class="styled-control" formControlName="tekerlekliPatenTypeId">
+                                    <option *ngFor="let type of tekerlekliPatenTypes" [ngValue]="type.id">
+                                        {{ type.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-block">
+                            <label>Kasnak Tipi</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-distribute-horizontal"></i>
+                                </div>
+                                <select class="styled-control" formControlName="kasnakTypeId">
+                                    <option *ngFor="let type of kasnakTypes" [ngValue]="type.id">
+                                        {{ type.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+
+
+                        <div class="field-block">
+                            <label>Motor Tipi</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-cpu"></i>
+                                </div>
+                                <select class="styled-control" formControlName="motorTypeId">
+                                    <option *ngFor="let motor of motorTypes" [ngValue]="motor.id">
+                                        {{ motor.name }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Regülatör Tipi</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-gear"></i>
+                                </div>
+                                <select class="styled-control">
+                                    <option>Standart</option>
+                                    <option>Tip 2</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. ORTAK TEKNİK PARAMETRELER -->
+                <section class="cost-section-card">
+                    <div class="section-card-header">
+                        <div class="section-card-title">
+                            <div class="section-icon">
+                                <i class="bi bi-gear-wide-connected"></i>
+                            </div>
+                            <h3>Ortak Teknik Parametreler</h3>
+                        </div>
+
+                        <div class="section-card-hint">
+                            Tüm ürün tipleri için geçerli temel ölçü ve kapasite bilgileri.
+                        </div>
+                    </div>
+
+                    <div class="cost-grid two-col ">
+                        <div class="field-block">
+                            <label>Kapasite (kg) <span>*</span></label>
+                            <div class="input-shell unit-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-bag"></i>
+                                </div>
+                                <input class="styled-control" type="number" formControlName="capacity" />
+                                <div class="input-unit">kg</div>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Ray Arası (mm) <span>*</span></label>
+                            <div class="input-shell unit-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-arrow-left-right"></i>
+                                </div>
+                                <input class="styled-control" type="number" formControlName="rayArasi" />
+                                <div class="input-unit">mm</div>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Genişlik (mm) <span>*</span></label>
+                            <div class="input-shell unit-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-arrow-left-right"></i>
+                                </div>
+                                <input class="styled-control" type="number" formControlName="width" />
+                                <div class="input-unit">mm</div>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Derinlik (mm) <span>*</span></label>
+                            <div class="input-shell unit-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-arrow-down-up"></i>
+                                </div>
+                                <input class="styled-control" type="number" formControlName="depth" />
+                                <div class="input-unit">mm</div>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Yükseklik (mm) <span>*</span></label>
+                            <div class="input-shell unit-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-arrows-vertical"></i>
+                                </div>
+                                <input class="styled-control" type="number" formControlName="height" />
+                                <div class="input-unit">mm</div>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Kapı Genişliği (mm) <span>*</span></label>
+                            <div class="input-shell unit-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-layout-sidebar-inset"></i>
+                                </div>
+                                <input class="styled-control" type="number" formControlName="doorWidth" />
+                                <div class="input-unit">mm</div>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Kapı Yüksekliği (mm) <span>*</span></label>
+                            <div class="input-shell unit-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-pause-rectangle"></i>
+                                </div>
+                                <input class="styled-control" type="number" formControlName="doorHeight" />
+                                <div class="input-unit">mm</div>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Kasnak Çapı (mm)</label>
+                            <div class="input-shell unit-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-record-circle"></i>
+                                </div>
+                                <input class="styled-control" type="number" formControlName="kasnakCap" />
+                                <div class="input-unit">mm</div>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Kasnak Konumu</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-record-circle"></i>
+                                </div>
+                                <select class="styled-control" formControlName="kasnakKonumu">
+                                    <option value="Üst">Üst</option>
+                                    <option value="Alt">Alt</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Makine Dairesi Var mı?</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-building"></i>
+                                </div>
+                                <select class="styled-control" formControlName="makineDairesiVarMi">
+                                    <option value="Evet">Evet</option>
+                                    <option value="Hayır">Hayır</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Kuyu Genişliği (mm)</label>
+                            <div class="input-shell unit-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-arrow-left-right"></i>
+                                </div>
+                                <input class="styled-control" type="number" formControlName="kuyuGenisligi" />
+                                <div class="input-unit">mm</div>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Kuyu Derinliği (mm)</label>
+                            <div class="input-shell unit-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-arrow-down-up"></i>
+                                </div>
+                                <input class="styled-control" type="number" formControlName="kuyuDerinligi" />
+                                <div class="input-unit">mm</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. ÜRÜNE ÖZEL -->
+                <section class="cost-section-card">
+                    <div class="section-card-header">
+                        <div class="section-card-title">
+                            <div class="section-icon">
+                                <i class="bi bi-sliders"></i>
+                            </div>
+                            <h3>Özel Ek Parametreler</h3>
+                        </div>
+
+                        <div class="section-card-hint">
+                            Seçilen ürün tipine göre ek parametreler gösterilir.
+                        </div>
+                    </div>
+
+                    <div class="cost-grid three-col">
+                        <div class="field-block">
+                            <label>Kat Sayısı</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-building"></i>
+                                </div>
+                                <input class="styled-control" type="number" formControlName="floorCount" />
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Panel Sayısı</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-file-earmark"></i>
+                                </div>
+                                <select class="styled-control" formControlName="panelSayisi">
+                                    <option value="2 Panel">2 Panel</option>
+                                    <option value="3 Panel">3 Panel</option>
+                                    <option value="4 Panel">4 Panel</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Yön</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-arrow-left-right"></i>
+                                </div>
+                                <select class="styled-control" formControlName="yon">
+                                    <option value="Teleskobik">Teleskobik</option>
+                                    <option value="Merkezi">Merkezi</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Kaplama</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-bag"></i>
+                                </div>
+                                <select class="styled-control" formControlName="kaplama">
+                                    <option value="Satine Paslanmaz">Satine Paslanmaz</option>
+                                    <option value="Boyalı">Boyalı</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Kapı Tipi</label>
+                            <div class="input-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-calculator"></i>
+                                </div>
+                                <select class="styled-control" formControlName="kapiTipi">
+                                    <option value="EN81-20">EN81-20</option>
+                                    <option value="EN81-50">EN81-50</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label>Fotoek Var mı?</label>
+                            <div class="input-shell unit-shell">
+                                <div class="input-icon">
+                                    <i class="bi bi-stack"></i>
+                                </div>
+                                <select class="styled-control" formControlName="fotoselVarmi">
+                                    <option value="YOK">YOK</option>
+                                    <option value="VAR">VAR</option>
+                                </select>
+                                <div class="input-unit">₺/saat</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. PREVIEW -->
+                <section class="cost-preview-card">
+                    <div class="preview-header">
+                        <div class="preview-title">
+                            <i class="bi bi-send"></i>
+                            <h3>API'ye Gönderilecek Parametreler</h3>
+                        </div>
+
+                        <div class="preview-hint">
+                            Alan adları seçilen ürüne göre değişir.
+                        </div>
+                    </div>
+
+                    <div class="preview-content">
+                        <div class="preview-col">
+
+                            <div class="preview-row">
+                                <span>Model</span>
+                                <strong>Satine Paslanmaz</strong>
+                            </div>
+
+                            <div class="preview-row">
+                                <span>Süspansiyon Tipi</span>
+                                <strong>Çapraz</strong>
+                            </div>
+
+                            <div class="preview-row">
+                                <span>Askı Tipi</span>
+                                <strong>{{ parameterForm.get('askiTipi')?.value || '2/1' }}</strong>
+                            </div>
+
+                            <div class="preview-row">
+                                <span>Motor Tipi</span>
+                                <strong>Standart</strong>
+                            </div>
+
+                            <div class="preview-row">
+                                <span>Kapasite</span>
+                                <strong>{{ parameterForm.get('capacity')?.value || 800 }} kg</strong>
+                            </div>
+
+                            <div class="preview-row">
+                                <span>Ölçüler (G×D×Y)</span>
+                                <strong>
+                                    {{ parameterForm.get('width')?.value || 1340 }}
+                                    ×
+                                    {{ parameterForm.get('depth')?.value || 1520 }}
+                                    ×
+                                    {{ parameterForm.get('height')?.value || 2380 }} mm
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="preview-col">
+                            <div class="preview-row">
+                                <span>Ray Arası</span>
+                                <strong>{{ parameterForm.get('rayArasi')?.value || 1100 }} mm</strong>
+                            </div>
+                            <div class="preview-row">
+                                <span>Kapı Ölçüsü</span>
+                                <strong>
+                                    {{ parameterForm.get('doorWidth')?.value || 900 }}
+                                    ×
+                                    {{ parameterForm.get('doorHeight')?.value || 2100 }} mm
+                                </strong>
+                            </div>
+                            <div class="preview-row">
+                                <span>Kasnak Çapı</span>
+                                <strong>{{ parameterForm.get('kasnakCap')?.value || 320 }} mm</strong>
+                            </div>
+                            <div class="preview-row">
+                                <span>Kasnak Konumu</span>
+                                <strong>{{ parameterForm.get('kasnakKonumu')?.value || 'Üst' }}</strong>
+                            </div>
+                            <div class="preview-row">
+                                <span>Kuyu Ölçüsü</span>
+                                <strong>
+                                    {{ parameterForm.get('kuyuGenisligi')?.value || 2000 }}
+                                    ×
+                                    {{ parameterForm.get('kuyuDerinligi')?.value || 1800 }} mm
+                                </strong>
+                            </div>
+                            <div class="preview-row">
+                                <span>Makine Dairesi</span>
+                                <strong>{{ parameterForm.get('makineDairesiVarMi')?.value || 'Evet' }}</strong>
+                            </div>
+                            <div class="preview-row">
+                                <span>Kat Sayısı</span>
+                                <strong>{{ parameterForm.get('floorCount')?.value || 2 }}</strong>
+                            </div>
+                        </div>
+
+                        <button type="button" class="copy-preview-btn">
+                            <i class="bi bi-copy"></i>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="cost-modal-footer">
+                <button type="button" class="footer-btn footer-btn-light" (click)="parameterForm.reset()">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Temizle
+                </button>
+
+                <button type="button" class="footer-btn footer-btn-outline">
+                    <i class="bi bi-send"></i>
+                    API'ye Gönder
+                </button>
+
+                <button type="submit" class="footer-btn footer-btn-primary">
+                    <i class="bi bi-calculator"></i>
+                    Hesapla
+                </button>
+            </div>
+
+
+        </form>
+    </div>
+</div>
