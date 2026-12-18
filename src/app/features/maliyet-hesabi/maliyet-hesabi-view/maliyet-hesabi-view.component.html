@@ -1,42 +1,36 @@
-<div class="cost-page">
+<div class="cost-page" [class.sales-layout]="!showCostAnalysis">
 
-  <!-- TOOLBAR -->
+    <!-- TOOLBAR -->
 
-  <app-cost-toolbar>
-  </app-cost-toolbar>
+    <app-cost-toolbar>
+    </app-cost-toolbar>
 
-  <!-- PARAMETER FORM -->
+    <!-- PARAMETER FORM -->
 
-  <app-cost-parameter-form>
-  </app-cost-parameter-form>
+    <app-cost-parameter-form>
+    </app-cost-parameter-form>
 
-  <!-- PRODUCT TABLE -->
+    <!-- PRODUCT TABLE -->
 
-  <app-cost-result-table>
-  </app-cost-result-table>
+    <app-cost-result-table [showCostDetails]="showCostAnalysis">
+    </app-cost-result-table>
 
-  <!-- COST ANALYSIS -->
+    <!-- COST ANALYSIS -->
+    <!-- Satış kullanıcısına gösterilmez. -->
 
-  <app-cost-analysis></app-cost-analysis>
+    <app-cost-analysis *ngIf="showCostAnalysis">
+    </app-cost-analysis>
 
-  <!-- SÜSPANSİYON / FREN MODEL MODALI -->
+    <!-- SÜSPANSİYON / FREN MODEL MODALI -->
 
-   <app-included-type-modal></app-included-type-modal>
+    <app-included-type-modal>
+    </app-included-type-modal>
 
-  <!-- ÜRÜN AĞACI MODALI -->
+    <!-- ÜRÜN AĞACI MODALI -->
 
-  <app-cost-bom-modal
+    <app-cost-bom-modal *ngIf="vm.bomVisible" [items]="vm.activeBomItems" [title]="vm.activeBomTitle"
+        [total]="vm.bomModalTotal" (closed)="vm.closeBom()">
 
-    *ngIf="vm.bomVisible"
-
-    [items]="vm.activeBomItems"
-
-    [title]="vm.activeBomTitle"
-
-    [total]="vm.bomModalTotal"
-
-    (closed)="vm.closeBom()">
-
-  </app-cost-bom-modal>
+    </app-cost-bom-modal>
 
 </div>

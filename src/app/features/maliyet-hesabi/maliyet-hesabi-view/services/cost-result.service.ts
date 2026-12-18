@@ -107,29 +107,29 @@ export class CostResultService {
 
     get visibleProductRows(): ProductTreeNode[] {
 
-        if (this.formService.selectedGroup === 'Kapı') {
+    if (this.formService.selectedGroup === 'Kapı') {
 
-            return this.doorService.buildTree(this.rows);
-
-        }
-
-        return this.rows.map(row => ({
-
-            key: row.id,
-
-            row,
-
-            child: null,
-
-            level: 0,
-
-            expandable: false,
-
-            expanded: false
-
-        }));
+        return this.doorService.buildTree(this.rows);
 
     }
+
+    return this.rows.map(row => ({
+
+        key: row.id,
+
+        row,
+
+        child: null,
+
+        level: 0,
+
+        expandable: false,
+
+        expanded: false
+
+    }));
+
+}
 
     // ========================================
     // SORTING
@@ -266,5 +266,7 @@ export class CostResultService {
             null;
 
     }
+
+
 
 }

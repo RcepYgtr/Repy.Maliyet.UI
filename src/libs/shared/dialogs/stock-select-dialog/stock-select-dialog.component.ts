@@ -23,9 +23,12 @@ export class StockSelectDialogComponent {
     //   headerCheckboxSelection: true,
     //   width: 40,
     // },
-    { width: 100, field: 'code', headerName: 'Kod', filter: 'agTextColumnFilter', floatingFilter: true, filterParams: { suppressFloatingFilterButton: true }, },
+    { width: 70, field: 'id', headerName: 'ID', filter: 'agTextColumnFilter', floatingFilter: true, filterParams: { suppressFloatingFilterButton: true }, },
+    // { width: 100, field: 'code', headerName: 'Kod', filter: 'agTextColumnFilter', floatingFilter: true, filterParams: { suppressFloatingFilterButton: true }, },
     { width: 300, field: 'name', headerName: 'Malzeme', filter: 'agTextColumnFilter', floatingFilter: true, filterParams: { suppressFloatingFilterButton: true }, },
     { width: 100, field: 'unitCode', headerName: 'Birim', },
+    { width: 100, field: 'unitCost', headerName: 'Birim Fiyat', },
+    { width: 50, field: 'currencyType', headerName: 'Para Birimi', },
   ];
 
   constructor(public activeModal: NgbActiveModal, private stockService: StockService) { }

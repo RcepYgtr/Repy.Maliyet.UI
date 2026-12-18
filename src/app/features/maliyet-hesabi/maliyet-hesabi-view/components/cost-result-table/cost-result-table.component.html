@@ -1,3 +1,4 @@
+
 <div class="alert alert-warning py-2"
      *ngIf="vm.lastMessage">
 
@@ -18,7 +19,7 @@
       <h3>Hesaplanan Ürünler</h3>
 
       <span class="count-pill">
-        {{ vm.rows.length }} ürün 
+        {{ vm.rows.length }} ürün
       </span>
 
     </div>
@@ -27,6 +28,8 @@
 
     <div class="included-cost-options"
          *ngIf="vm.selectedGroup === 'Kabin'">
+
+      <!-- SÜSPANSİYON -->
 
       <div class="included-cost-group">
 
@@ -56,6 +59,8 @@
 
       </div>
 
+      <!-- FREN -->
+
       <div class="included-cost-group">
 
         <label class="included-cost-check">
@@ -63,7 +68,9 @@
           <input type="checkbox"
                  [checked]="vm.includeFren"
                  [disabled]="vm.loading"
-                 (change)="changeIncludedCost('fren', $event)">
+                 (change)="changeIncludedCost(
+                   'fren', $event
+                 )">
 
           Fren Dahil
 
@@ -86,21 +93,36 @@
 
   </div>
 
+  <!-- ======================================== -->
   <!-- TABLE -->
+  <!-- ======================================== -->
 
   <div class="table-wrapper">
 
     <div class="table-scroll">
 
-      <table class="table table-bordered table-hover cost-table">
+      <table class="table table-bordered table-hover cost-table"
+             [class.sales-only-table]="!showCostDetails">
+
+        <!-- ======================================== -->
+        <!-- TABLE HEADER -->
+        <!-- ======================================== -->
 
         <thead>
 
           <tr>
 
-            <th *ngIf="vm.selectedGroup !== 'Kapı'"
+            <!-- RADIO -->
+
+            <th *ngIf="
+                  showCostDetails &&
+                  vm.selectedGroup !== 'Kapı'
+                "
                 class="radio-col">
             </th>
+
+            <!-- MODEL / TİP -->
+            <!-- HERKES GÖREBİLİR -->
 
             <th (click)="vm.changeSort('modelTip')">
 
@@ -110,53 +132,98 @@
 
             </th>
 
-            <th *ngFor="let column of vm.activeColumns"
-                (click)="vm.changeSort(column.field)">
+            <!-- DİNAMİK KOLONLAR -->
 
-              {{ column.title }}
+            <ng-container *ngIf="showCostDetails">
 
-            </th>
+              <th *ngFor="let column of vm.activeColumns"
+                  (click)="vm.changeSort(column.field)">
 
-            <th (click)="vm.changeSort('material')">
+                {{ column.title }}
+
+              </th>
+
+            </ng-container>
+
+            <!-- MALZEME MALİYETİ -->
+
+            <th *ngIf="showCostDetails"
+                (click)="vm.changeSort('material')">
 
               Malzeme Maliyeti
 
             </th>
 
-            <th (click)="vm.changeSort('labor')">
+            <!-- İŞÇİLİK -->
+
+            <th *ngIf="showCostDetails"
+                (click)="vm.changeSort('labor')">
 
               İşçilik
 
             </th>
 
-            <th (click)="vm.changeSort('total')">
+            <!-- TOPLAM MALİYET -->
+
+            <th *ngIf="showCostDetails"
+                (click)="vm.changeSort('total')">
 
               Toplam Maliyet
 
             </th>
 
-            <th (click)="vm.changeSort('price')">
+            <!-- SATIŞ FİYATI -->
+            <!-- HERKES GÖREBİLİR -->
+
+            <th class="sales-price-heading"
+                (click)="vm.changeSort('price')">
 
               Satış Fiyatı
 
+              <i class="bi bi-arrow-down-up"></i>
+
             </th>
 
-            <th>Beklenen Kâr</th>
+            <!-- BEKLENEN KAR -->
 
-            <th>Durum</th>
+            <th *ngIf="showCostDetails">
 
-            <th>Aksiyon</th>
+              Beklenen Kâr
+
+            </th>
+
+            <!-- DURUM -->
+
+            <th *ngIf="showCostDetails">
+
+              Durum
+
+            </th>
+
+            <!-- AKSİYON -->
+
+            <th *ngIf="showCostDetails">
+
+              Aksiyon
+
+            </th>
 
           </tr>
 
         </thead>
+
+        <!-- ======================================== -->
+        <!-- TABLE BODY -->
+        <!-- ======================================== -->
 
         <tbody>
 
           <tr *ngFor="let node of vm.visibleProductRows;
                       trackBy: vm.doorRowTrackBy"
 
-              [class.selected-row]="vm.isSelectedNode(node)"
+              [class.selected-row]="
+                vm.isSelectedNode(node)
+              "
 
               [class.door-child-row]="!!node.child"
 
@@ -166,9 +233,14 @@
 
               (click)="vm.selectProductNode(node)">
 
+            <!-- ======================================== -->
             <!-- RADIO -->
+            <!-- ======================================== -->
 
-            <td *ngIf="vm.selectedGroup !== 'Kapı'"
+            <td *ngIf="
+                  showCostDetails &&
+                  vm.selectedGroup !== 'Kapı'
+                "
                 class="radio-col">
 
               <input type="radio"
@@ -177,12 +249,18 @@
 
             </td>
 
-            <!-- MODEL TIP -->
+            <!-- ======================================== -->
+            <!-- MODEL / TİP -->
+            <!-- ======================================== -->
 
             <td class="product-cell"
-                [style.padding-left.px]="10 + node.level * 24">
+                [style.padding-left.px]="
+                  10 + node.level * 24
+                ">
 
-              <button *ngIf="node.expandable"
+              <button *ngIf="
+                        showCostDetails && node.expandable
+                      "
                       class="tree-toggle"
                       type="button"
                       [attr.aria-expanded]="node.expanded"
@@ -210,19 +288,31 @@
 
             </td>
 
+            <!-- ======================================== -->
             <!-- DİNAMİK SÜTUNLAR -->
+            <!-- ======================================== -->
 
-            <td *ngFor="let column of vm.activeColumns">
+            <ng-container *ngIf="showCostDetails">
 
-              {{ node.child
-                  ? '—'
-                  : vm.getDynamicValue(node.row, column.field) }}
+              <td *ngFor="let column of vm.activeColumns">
 
-            </td>
+                {{ node.child
+                    ? '—'
+                    : vm.getDynamicValue(
+                        node.row,
+                        column.field
+                      ) }}
 
+              </td>
+
+            </ng-container>
+
+            <!-- ======================================== -->
             <!-- MALZEME -->
+            <!-- ======================================== -->
 
-            <td class="money-cell">
+            <td *ngIf="showCostDetails"
+                class="money-cell">
 
               {{ vm.money(
                 node.child
@@ -232,9 +322,12 @@
 
             </td>
 
+            <!-- ======================================== -->
             <!-- İŞÇİLİK -->
+            <!-- ======================================== -->
 
-            <td class="money-cell">
+            <td *ngIf="showCostDetails"
+                class="money-cell">
 
               {{ vm.money(
                 node.child
@@ -244,11 +337,12 @@
 
             </td>
 
+            <!-- ======================================== -->
+            <!-- TOPLAM MALİYET -->
+            <!-- ======================================== -->
 
-
-            <!-- TOPLAM -->
-
-            <td class="money-cell total-cell">
+            <td *ngIf="showCostDetails"
+                class="money-cell total-cell">
 
               {{ vm.money(
                 node.child
@@ -258,41 +352,58 @@
 
             </td>
 
+            <!-- ======================================== -->
             <!-- SATIŞ FİYATI -->
+            <!-- HERKES GÖREBİLİR -->
+            <!-- ======================================== -->
 
             <td class="money-cell price-cell">
 
               {{ vm.money(
                 node.child
-                  ? vm.getDoorComponentPrice(node.row, node.child)
+                  ? vm.getDoorComponentPrice(
+                      node.row,
+                      node.child
+                    )
                   : node.row.price
               ) }}
 
             </td>
 
-            <!-- KAR -->
+            <!-- ======================================== -->
+            <!-- BEKLENEN KAR -->
+            <!-- ======================================== -->
 
-            <td class="money-cell profit-cell">
+            <td *ngIf="showCostDetails"
+                class="money-cell profit-cell">
 
               {{ vm.money(
                 node.child
-                  ? vm.getDoorComponentProfit(node.row, node.child)
+                  ? vm.getDoorComponentProfit(
+                      node.row,
+                      node.child
+                    )
                   : vm.getRowProfit(node.row)
               ) }}
 
             </td>
 
+            <!-- ======================================== -->
             <!-- DURUM -->
+            <!-- ======================================== -->
 
-            <td>
+            <td *ngIf="showCostDetails">
 
               <span class="status-pill"
+
                     [class.status-success]="
                       node.row.status === 'Hesaplandı'
                     "
+
                     [class.status-warning]="
                       node.row.status === 'Hesaplanıyor'
                     "
+
                     [class.status-danger]="
                       node.row.status === 'Eksik Veri'
                     ">
@@ -303,9 +414,11 @@
 
             </td>
 
+            <!-- ======================================== -->
             <!-- ÜRÜN AĞACI -->
+            <!-- ======================================== -->
 
-            <td>
+            <td *ngIf="showCostDetails">
 
               <button type="button"
                       class="tree-button"
@@ -321,12 +434,18 @@
 
           </tr>
 
+          <!-- ======================================== -->
+          <!-- EMPTY STATE -->
+          <!-- ======================================== -->
+
           <tr *ngIf="!vm.rows.length && !vm.loading">
 
             <td class="empty-row"
                 [attr.colspan]="
-                  9 + vm.activeColumns.length +
-                  (vm.selectedGroup === 'Kapı' ? 0 : 1)
+                  showCostDetails
+                    ? 8 + vm.activeColumns.length +
+                      (vm.selectedGroup === 'Kapı' ? 0 : 1)
+                    : 2
                 ">
 
               Hesaplanan ürün bulunamadı.
@@ -341,14 +460,22 @@
 
     </div>
 
+    <!-- ======================================== -->
     <!-- LOADER -->
+    <!-- ======================================== -->
 
     <div class="table-loader"
          *ngIf="vm.loading">
 
       <div class="spinner-border text-primary"></div>
 
-      <span>Maliyetler hesaplanıyor...</span>
+      <span>
+
+        {{ showCostDetails
+            ? 'Maliyetler hesaplanıyor...'
+            : 'Satış fiyatları hesaplanıyor...' }}
+
+      </span>
 
     </div>
 

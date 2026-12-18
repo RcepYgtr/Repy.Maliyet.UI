@@ -15,7 +15,7 @@ export const groups: ProductGroup[] = [
   'Ağırlık Şasesi', 'Fren', 'Buton', 'Kapı'
 ];
 
-export const capacities = [320, 400,480, 630, 800, 1000, 1250, 1400, 1600];
+export const capacities = [400,480, 630, 800, 1000, 1250, 1600,2000];
 
 export const dimensions: DimensionOption[] = [
   { id: '900  x 1000 x 2380', capacity: 400, width: 900, depth: 900, height: 2380 },

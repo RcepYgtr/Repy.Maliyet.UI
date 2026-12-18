@@ -1,7 +1,9 @@
+
 import { Injectable } from '@angular/core';
 
 import {
     CalculateProductGroupCostRequest,
+    DoorRuleParameters,
     ProductGroupCostItemDto,
     ProductRow,
     ProductTreeNode
@@ -19,18 +21,22 @@ export class DoorCostService {
     // ========================================
 
     buildRequest(
-        doorDimension: string
+        doorDimension: string,
+        parameters: DoorRuleParameters
     ): CalculateProductGroupCostRequest | null {
 
         const parts = String(doorDimension ?? '')
-            .split(/\s*x\s*/i)
+            .trim()
+            .split(/\s*[x×]\s*/i)
             .map(Number);
 
         if (
             parts.length !== 2 ||
             parts.some(n => !Number.isFinite(n) || n <= 0)
         ) {
+
             return null;
+
         }
 
         return {
@@ -39,9 +45,28 @@ export class DoorCostService {
 
             doorCategory: 'Floor',
 
+            // KAPI ÖLÇÜLERİ
+
             doorWidth: parts[0],
 
-            doorHeight: parts[1]
+            doorHeight: parts[1],
+
+            // KURAL PARAMETRELERİ
+
+            panelSayisi: parameters.panelSayisi,
+
+            yon: parameters.yon,
+
+            kaplama: parameters.kaplama,
+
+            kapiTipi: parameters.kapiTipi,
+
+            fotoselVarmi: parameters.fotoselVarmi,
+
+            // MAKİNE MALİYETİ
+
+            machineCostPerHour:
+                parameters.machineCostPerHour
 
         };
 

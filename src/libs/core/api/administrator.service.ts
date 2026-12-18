@@ -3,7 +3,6 @@ import { Inject, Injectable } from '@angular/core';
 import { firstValueFrom, Observable, tap } from 'rxjs';
 import { ApiClientService } from './_api-client.service';
 import { Paginate } from './models/Paginate';
-import { AuthStore } from '../auth/auth.store';
 import { environment } from '../../../environment';
 
 

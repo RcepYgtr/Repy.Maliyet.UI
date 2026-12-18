@@ -1,7 +1,9 @@
+
 import { Injectable, inject } from '@angular/core';
 
 import {
-    CalculateProductGroupCostRequest
+    CalculateProductGroupCostRequest,
+    DoorRuleParameters
 } from '../../../../../libs/core/models/maliyet.model';
 
 import { CostFormService } from './cost-form.service';
@@ -15,8 +17,7 @@ export class CostRequestService {
 
     private readonly doorService = inject(DoorCostService);
 
-    private readonly includedService =
-        inject(IncludedTypeService);
+    private readonly includedService = inject(IncludedTypeService);
 
     errorMessage = '';
 
@@ -36,18 +37,7 @@ export class CostRequestService {
 
         if (group === 'Kapı') {
 
-            const request = this.doorService.buildRequest(
-                raw.doorDimension
-            );
-
-            if (!request) {
-
-                this.errorMessage =
-                    'Geçerli kapı ölçüsü seçiniz.';
-
-            }
-
-            return request;
+            return this.buildDoorRequest();
 
         }
 
@@ -68,6 +58,69 @@ export class CostRequestService {
     }
 
     // ========================================
+    // DOOR REQUEST
+    // ========================================
+
+    private buildDoorRequest():
+        CalculateProductGroupCostRequest | null {
+
+        const raw = this.formService.getRawValue();
+
+        const machineCostPerHour =
+            this.optionalNumber(raw.machineCostPerHour);
+
+        if (
+            machineCostPerHour == null ||
+            machineCostPerHour < 0
+        ) {
+
+            this.errorMessage =
+                'Geçerli saatlik makine maliyeti giriniz.';
+
+            return null;
+
+        }
+
+        const parameters: DoorRuleParameters = {
+
+            panelSayisi:
+                this.optionalText(raw.panelSayisi),
+
+            yon:
+                this.optionalText(raw.yon),
+
+            kaplama:
+                this.optionalText(raw.kaplama),
+
+            kapiTipi:
+                this.optionalText(raw.kapiTipi),
+
+            fotoselVarmi:
+                this.optionalText(raw.fotoselVarmi),
+
+            machineCostPerHour
+
+        };
+
+        const request = this.doorService.buildRequest(
+            String(raw.doorDimension ?? ''),
+            parameters
+        );
+
+        if (!request) {
+
+            this.errorMessage =
+                'Geçerli kapı ölçüsü seçiniz.';
+
+            return null;
+
+        }
+
+        return request;
+
+    }
+
+    // ========================================
     // BUTTON REQUEST
     // ========================================
 
@@ -77,7 +130,11 @@ export class CostRequestService {
 
         const floorCount = this.optionalNumber(value);
 
-        if (floorCount == null || floorCount <= 0) {
+        if (
+            floorCount == null ||
+            !Number.isInteger(floorCount) ||
+            floorCount <= 0
+        ) {
 
             this.errorMessage =
                 'Geçerli kat sayısı seçiniz.';
@@ -107,11 +164,20 @@ export class CostRequestService {
 
         const group = this.formService.selectedGroup;
 
-        const dimension = this.formService.selectedDimension;
+        const dimension =
+            this.formService.selectedDimension;
 
-        const capacity = this.optionalNumber(raw.capacity);
+        const capacity =
+            this.optionalNumber(raw.capacity);
 
-        const rail = this.optionalNumber(raw.rail);
+        const rail =
+            this.optionalNumber(raw.rail);
+
+        const isKabin = group === 'Kabin';
+
+        // ========================================
+        // KAPASİTE KONTROLÜ
+        // ========================================
 
         if (
             this.formService.showCapacity &&
@@ -125,7 +191,11 @@ export class CostRequestService {
 
         }
 
-        if (group === 'Kabin' && !dimension) {
+        // ========================================
+        // KABİN ÖLÇÜ KONTROLÜ
+        // ========================================
+
+        if (isKabin && !dimension) {
 
             this.errorMessage =
                 'Geçerli kabin ölçüsü seçiniz.';
@@ -133,6 +203,10 @@ export class CostRequestService {
             return null;
 
         }
+
+        // ========================================
+        // RAY ARASI KONTROLÜ
+        // ========================================
 
         if (
             this.formService.showRail &&
@@ -146,9 +220,83 @@ export class CostRequestService {
 
         }
 
-        const isKabin = group === 'Kabin';
+        // ========================================
+        // DAHİL EDİLECEK MALİYETLER
+        // ========================================
 
-        return {
+        const includeSuspansiyon =
+            isKabin &&
+            this.includedService.includeSuspansiyon;
+
+        const includeFren =
+            isKabin &&
+            this.includedService.includeFren;
+
+        const suspansiyonTypeId =
+            includeSuspansiyon
+
+                ? this.optionalNumber(
+                    this.includedService
+                        .selectedSuspansiyonTypeId
+                )
+
+                : null;
+
+        const frenTypeId =
+            includeFren
+
+                ? this.optionalNumber(
+                    this.includedService
+                        .selectedFrenTypeId
+                )
+
+                : null;
+
+        // ========================================
+        // SÜSPANSİYON MODEL KONTROLÜ
+        // ========================================
+
+        if (
+            includeSuspansiyon &&
+            !this.isValidId(suspansiyonTypeId)
+        ) {
+
+            this.errorMessage =
+                this.includedService.loadingIncludedTypes
+
+                    ? 'Süspansiyon modeli yükleniyor.'
+
+                    : 'Geçerli süspansiyon modeli seçiniz.';
+
+            return null;
+
+        }
+
+        // ========================================
+        // FREN MODEL KONTROLÜ
+        // ========================================
+
+        if (
+            includeFren &&
+            !this.isValidId(frenTypeId)
+        ) {
+
+            this.errorMessage =
+                this.includedService.loadingIncludedTypes
+
+                    ? 'Fren modeli yükleniyor.'
+
+                    : 'Geçerli fren modeli seçiniz.';
+
+            return null;
+
+        }
+
+        // ========================================
+        // REQUEST OLUŞTUR
+        // ========================================
+
+        const request: CalculateProductGroupCostRequest = {
 
             productGroup: group,
 
@@ -157,13 +305,19 @@ export class CostRequestService {
             rayArasi: rail,
 
             width:
-                isKabin ? dimension?.width ?? null : null,
+                isKabin
+                    ? dimension?.width ?? null
+                    : null,
 
             depth:
-                isKabin ? dimension?.depth ?? null : null,
+                isKabin
+                    ? dimension?.depth ?? null
+                    : null,
 
             height:
-                isKabin ? dimension?.height ?? null : null,
+                isKabin
+                    ? dimension?.height ?? null
+                    : null,
 
             doorWidth:
                 this.optionalNumber(raw.doorWidth) ?? 900,
@@ -179,8 +333,11 @@ export class CostRequestService {
 
             kasnakKonumu:
                 String(raw.kasnakKonumu ?? '')
+                    .trim()
                     .toLocaleLowerCase('tr-TR') === 'altta'
+
                     ? null
+
                     : this.optionalText(raw.kasnakKonumu),
 
             makineDairesiVarMi:
@@ -192,42 +349,66 @@ export class CostRequestService {
             kasnakSayisi:
                 this.optionalText(raw.kasnakSayisi),
 
-            includeSuspansiyon:
-                isKabin && this.includedService.includeSuspansiyon,
+            // ========================================
+            // SÜSPANSİYON
+            // ========================================
 
-            includeFren:
-                isKabin && this.includedService.includeFren,
+            includeSuspansiyon,
 
-            suspansiyonTypeId:
+            suspansiyonTypeId,
 
-                isKabin && this.includedService.includeSuspansiyon
+            // ========================================
+            // FREN
+            // ========================================
 
-                    ? this.includedService.selectedSuspansiyonTypeId
+            includeFren,
 
-                    : null,
-
-            frenTypeId:
-
-                isKabin && this.includedService.includeFren
-
-                    ? this.includedService.selectedFrenTypeId
-
-                    : null
+            frenTypeId
 
         };
+
+        return request;
 
     }
 
     // ========================================
-    // VALUE HELPERS
+    // ID VALIDATION
     // ========================================
 
-    private optionalNumber(value: unknown): number | null {
+    private isValidId(
+        value: number | null
+    ): boolean {
+
+        return value !== null &&
+            Number.isInteger(value) &&
+            value > 0;
+
+    }
+
+    // ========================================
+    // NUMBER HELPER
+    // ========================================
+
+    private optionalNumber(
+        value: unknown
+    ): number | null {
 
         if (
             value === undefined ||
             value === null ||
-            value === ''
+            (
+                typeof value === 'string' &&
+                value.trim() === ''
+            )
+        ) {
+
+            return null;
+
+        }
+
+        if (
+            typeof value !== 'number' &&
+            typeof value !== 'string'
         ) {
 
             return null;
@@ -237,12 +418,20 @@ export class CostRequestService {
         const number = Number(value);
 
         return Number.isFinite(number)
+
             ? number
+
             : null;
 
     }
 
-    private optionalText(value: unknown): string | null {
+    // ========================================
+    // TEXT HELPER
+    // ========================================
+
+    private optionalText(
+        value: unknown
+    ): string | null {
 
         const text = String(value ?? '').trim();
 

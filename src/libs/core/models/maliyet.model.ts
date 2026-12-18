@@ -28,6 +28,17 @@ export interface CalculateProductGroupCostRequest {
   suspansiyonTypeId?: number | null;
   frenTypeId?: number | null;
   kasnakSayisi?: string | null;
+  panelSayisi?: string | null;
+
+  yon?: string | null;
+
+  kaplama?: string | null;
+
+  kapiTipi?: string | null;
+
+  fotoselVarmi?: string | null;
+
+  machineCostPerHour?: number;
 }
 
 export interface ProductGroupCostItemDto {
@@ -46,7 +57,7 @@ export interface ProductGroupCostItemDto {
   thickness?: number | null;
   stockGroupName?: string | null;
   materialCost?: number;
-laborCost?: number;
+  laborCost?: number;
 
 }
 
@@ -95,7 +106,21 @@ export interface ProductRow {
   bomItems: ProductGroupCostItemDto[];
 }
 
+export interface DoorRuleParameters {
 
+    panelSayisi: string | null;
+
+    yon: string | null;
+
+    kaplama: string | null;
+
+    kapiTipi: string | null;
+
+    fotoselVarmi: string | null;
+
+    machineCostPerHour: number;
+
+}
 
 export interface ProductTreeNode {
 

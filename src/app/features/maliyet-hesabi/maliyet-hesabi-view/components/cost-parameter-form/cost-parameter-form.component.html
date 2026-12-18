@@ -1,6 +1,4 @@
-<form class="filter-surface"
-      [formGroup]="vm.form"
-      (ngSubmit)="vm.calculate()">
+<form class="filter-surface" [formGroup]="vm.form" (ngSubmit)="vm.calculate()">
 
   <div class="filter-header">
 
@@ -16,14 +14,19 @@
 
     <label class="field">
 
-      <span>Ürün Grubu</span>
+      <span>
 
-      <select class="form-select"
-              formControlName="group"
-              (change)="vm.onGroupChange()">
+        Ürün Grubu
 
-        <option *ngFor="let group of vm.groups"
-                [value]="group">
+        <i *ngIf="vm.form.get('group')?.disabled" class="bi bi-lock-fill text-danger ms-1"
+          title="Ürün grubu değiştirme yetkiniz bulunmamaktadır.">
+        </i>
+
+      </span>
+
+      <select class="form-select" formControlName="group" (change)="vm.onGroupChange()">
+
+        <option *ngFor="let group of vm.groups" [value]="group">
 
           {{ group }}
 
@@ -35,17 +38,13 @@
 
     <!-- KAPASİTE -->
 
-    <label class="field"
-           *ngIf="vm.showCapacity">
+    <label class="field" *ngIf="vm.showCapacity">
 
       <span>Kapasite</span>
 
-      <select class="form-select"
-              formControlName="capacity"
-              (change)="vm.onCapacityChange()">
+      <select class="form-select" formControlName="capacity" (change)="vm.onCapacityChange()">
 
-        <option *ngFor="let c of vm.capacities"
-                [ngValue]="c">
+        <option *ngFor="let c of vm.capacities" [ngValue]="c">
 
           {{ c }} kg
 
@@ -57,17 +56,13 @@
 
     <!-- KABİN ÖLÇÜSÜ -->
 
-    <label class="field dimension-field"
-           *ngIf="vm.showDimensions">
+    <label class="field dimension-field" *ngIf="vm.showDimensions">
 
       <span>Kabin Ölçüsü (G × D × Y)</span>
 
-      <select class="form-select"
-              formControlName="dimensionId"
-              (change)="vm.onFilterChange()">
+      <select class="form-select" formControlName="dimensionId" (change)="vm.onFilterChange()">
 
-        <option *ngFor="let d of vm.filteredDimensions"
-                [value]="d.id">
+        <option *ngFor="let d of vm.filteredDimensions" [value]="d.id">
 
           {{ d.width }} x {{ d.depth }} x {{ d.height }} mm
 
@@ -79,18 +74,13 @@
 
     <!-- RAY ARASI -->
 
-    <label class="field"
-           *ngIf="vm.showRail">
+    <label class="field" *ngIf="vm.showRail">
 
       <span>Ray Arası</span>
 
       <div class="input-group">
 
-        <input type="number"
-               class="form-control"
-               formControlName="rail"
-               min="1"
-               (input)="vm.onFilterChange()">
+        <input type="number" class="form-control" formControlName="rail" min="1" (input)="vm.onFilterChange()">
 
         <span class="input-group-text">mm</span>
 
@@ -100,17 +90,13 @@
 
     <!-- KASNAK KONUMU -->
 
-    <label class="field"
-           *ngIf="vm.showKasnakKonum">
+    <label class="field" *ngIf="vm.showKasnakKonum">
 
       <span>Kasnak Konumu</span>
 
-      <select class="form-select"
-              formControlName="kasnakKonumu"
-              (change)="vm.onFilterChange()">
+      <select class="form-select" formControlName="kasnakKonumu" (change)="vm.onFilterChange()">
 
-        <option *ngFor="let value of vm.kasnakKonums"
-                [ngValue]="value">
+        <option *ngFor="let value of vm.kasnakKonums" [ngValue]="value">
 
           {{ value }}
 
@@ -122,17 +108,13 @@
 
     <!-- MAKİNE DAİRESİ -->
 
-    <label class="field"
-           *ngIf="vm.showMakineDairesi">
+    <label class="field" *ngIf="vm.showMakineDairesi">
 
       <span>Makine Dairesi</span>
 
-      <select class="form-select"
-              formControlName="makineDairesiVarMi"
-              (change)="vm.onFilterChange()">
+      <select class="form-select" formControlName="makineDairesiVarMi" (change)="vm.onFilterChange()">
 
-        <option *ngFor="let value of vm.makineDaires"
-                [ngValue]="value">
+        <option *ngFor="let value of vm.makineDaires" [ngValue]="value">
 
           {{ value }}
 
@@ -144,17 +126,13 @@
 
     <!-- KASNAK ÇAPI -->
 
-    <label class="field"
-           *ngIf="vm.showKasnakCapi">
+    <label class="field" *ngIf="vm.showKasnakCapi">
 
       <span>Kasnak Çapı</span>
 
-      <select class="form-select"
-              formControlName="kasnakCap"
-              (change)="vm.onFilterChange()">
+      <select class="form-select" formControlName="kasnakCap" (change)="vm.onFilterChange()">
 
-        <option *ngFor="let item of vm.kasnakCaps"
-                [ngValue]="item.value">
+        <option *ngFor="let item of vm.kasnakCaps" [ngValue]="item.value">
 
           {{ item.label }}
 
@@ -166,17 +144,13 @@
 
     <!-- KASNAK SAYISI -->
 
-    <label class="field"
-           *ngIf="vm.showKasnakSayisi">
+    <label class="field" *ngIf="vm.showKasnakSayisi">
 
       <span>Kasnak Sayısı</span>
 
-      <select class="form-select"
-              formControlName="kasnakSayisi"
-              (change)="vm.onFilterChange()">
+      <select class="form-select" formControlName="kasnakSayisi" (change)="vm.onFilterChange()">
 
-        <option *ngFor="let item of vm.kasnakSayilari"
-                [ngValue]="item.value">
+        <option *ngFor="let item of vm.kasnakSayilari" [ngValue]="item.value">
 
           {{ item.label }}
 
@@ -188,17 +162,13 @@
 
     <!-- KAT SAYISI -->
 
-    <label class="field"
-           *ngIf="vm.showFloorCount">
+    <label class="field" *ngIf="vm.showFloorCount">
 
       <span>Kat Sayısı</span>
 
-      <select class="form-select"
-              formControlName="floorCount"
-              (change)="vm.onFilterChange()">
+      <select class="form-select" formControlName="floorCount" (change)="vm.onFilterChange()">
 
-        <option *ngFor="let count of vm.floorCounts"
-                [ngValue]="count">
+        <option *ngFor="let count of vm.floorCounts" [ngValue]="count">
 
           {{ count }} Kat
 
@@ -210,17 +180,13 @@
 
     <!-- KAPI ÖLÇÜSÜ -->
 
-    <label class="field"
-           *ngIf="vm.showDoorFields">
+    <label class="field" *ngIf="vm.showDoorFields">
 
       <span>Kapı Ölçüsü</span>
 
-      <select class="form-select"
-              formControlName="doorDimension"
-              (change)="vm.onKapiOlcusuChange()">
+      <select class="form-select" formControlName="doorDimension" (change)="vm.onKapiOlcusuChange()">
 
-        <option *ngFor="let d of vm.doorDimensions"
-                [value]="d">
+        <option *ngFor="let d of vm.doorDimensions" [value]="d">
 
           {{ d }} mm
 
@@ -229,20 +195,106 @@
       </select>
 
     </label>
+    <!-- ====================================== -->
+    <!-- KAPI KURAL PARAMETRELERİ -->
+    <!-- ====================================== -->
+
+    <ng-container *ngIf="vm.form.get('group')?.value === 'Kapı'">
+
+      <!-- PANEL SAYISI -->
+
+      <!-- <label class="field">
+
+        <span>Panel Sayısı</span>
+
+        <input type="text" class="form-control" formControlName="panelSayisi" placeholder="Panel sayısı"
+          (input)="vm.onFilterChange()">
+
+      </label> -->
+
+      <!-- KAPI YÖNÜ -->
+
+      <!-- <label class="field">
+
+        <span>Kapı Yönü</span>
+
+        <input type="text" class="form-control" formControlName="yon" placeholder="Kapı yönü"
+          (input)="vm.onFilterChange()">
+
+      </label> -->
+
+      <!-- KAPLAMA -->
+
+      <label class="field">
+
+        <span>Kaplama</span>
+
+        <select class="form-select" formControlName="kaplama" (change)="vm.onKapiOlcusuChange()">
+
+          <option value="Satine Paslanmaz">
+            Satine Paslanmaz
+          </option>
+
+          <option value="ESB">
+            ESB
+          </option>
+
+        </select>
+
+      </label>
+
+      <!-- KAPI TİPİ -->
+
+      <!-- <label class="field">
+
+        <span>Kapı Tipi</span>
+
+        <input type="text" class="form-control" formControlName="kapiTipi" placeholder="Kapı tipi"
+          (input)="vm.onFilterChange()">
+
+      </label> -->
+
+      <!-- FOTOSEL -->
+
+      <!-- <label class="field">
+
+        <span>Fotosel</span>
+
+        <input type="text" class="form-control" formControlName="fotoselVarmi" placeholder="Fotosel durumu"
+          (input)="vm.onFilterChange()">
+
+      </label> -->
+
+      <!-- MAKİNE SAATLİK MALİYETİ -->
+
+      <label class="field">
+
+        <span>Saatlik Makine Maliyeti</span>
+
+        <div class="input-group">
+
+          <input type="number" class="form-control" formControlName="machineCostPerHour" min="0" step="0.01"
+            (input)="vm.onFilterChange()">
+
+          <span class="input-group-text">
+            ₺ / saat
+          </span>
+
+        </div>
+
+      </label>
+
+    </ng-container>
 
     <!-- KASNAK TÜRÜ -->
 
-    <label class="field"
-           *ngIf="vm.showKasnakType">
+    <label class="field" *ngIf="vm.showKasnakType">
 
       <span>Kasnak Türü</span>
 
-      <select class="form-select"
-              formControlName="kasnakType"
-              (change)="vm.onKasnakTypeChange()">
+      <select class="form-select" formControlName="kasnakType" (change)="vm.onKasnakTypeChange()">
 
-        <option *ngFor="let type of vm.kasnakTypes"
-                [value]="type.value">
+        <option *ngFor="let type of vm.kasnakTypes" [value]="type.value">
 
           {{ type.label }}
 
@@ -254,16 +306,12 @@
 
     <!-- HESAPLA -->
 
-    <button type="submit"
-            class="btn btn-primary calculate-button"
-            [disabled]="vm.loading">
+    <button type="submit" class="btn btn-primary calculate-button" [disabled]="vm.loading">
 
-      <span *ngIf="vm.loading"
-            class="spinner-border spinner-border-sm">
+      <span *ngIf="vm.loading" class="spinner-border spinner-border-sm">
       </span>
 
-      <i *ngIf="!vm.loading"
-         class="bi bi-calculator"></i>
+      <i *ngIf="!vm.loading" class="bi bi-calculator"></i>
 
       {{ vm.loading ? 'Hesaplanıyor...' : 'Hesapla' }}
 
